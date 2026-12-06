@@ -1,10 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { z } from "zod";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { DetectionResult, type Detector } from "./types";
 import { SYSTEM_PROMPT, buildUserPrompt } from "./prompt";
 
-// Forcing a tool call is a reliable way to get JSON that matches the schema
-const inputSchema = z.toJSONSchema(DetectionResult) as Anthropic.Tool.InputSchema;
+// Structured outputs: the API guarantees the reply matches the DetectionResult schema
+const format = zodOutputFormat(DetectionResult);
 
 export function claudeDetector(): Detector {
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY
@@ -13,17 +13,25 @@ export function claudeDetector(): Detector {
   return {
     name: `claude (${model})`,
     async detect(lines, trackedKeys) {
-      const res = await client.messages.create({
-        model,
-        max_tokens: 8000,
-        system: SYSTEM_PROMPT,
-        tools: [{ name: "report_findings", description: "Report findings for this chat chunk", input_schema: inputSchema }],
-        tool_choice: { type: "tool", name: "report_findings" },
-        messages: [{ role: "user", content: buildUserPrompt(lines, trackedKeys) }],
-      });
-      const block = res.content.find((b) => b.type === "tool_use");
-      if (!block || block.type !== "tool_use") return [];
-      const parsed = DetectionResult.safeParse(block.input);
+      let res;
+      try {
+        res = await client.messages.parse({
+          model,
+          max_tokens: 16000,
+          system: SYSTEM_PROMPT,
+          output_config: { format },
+          messages: [{ role: "user", content: buildUserPrompt(lines, trackedKeys) }],
+        });
+      } catch (e) {
+        // API errors (bad key, overloaded) should stop the import; a reply that fails
+        // local validation (e.g. confidence 1.2) just skips this batch
+        if (e instanceof Anthropic.APIError) throw e;
+        console.warn("Detector output failed validation; skipping batch", e);
+        return [];
+      }
+      if (res.stop_reason === "max_tokens") console.warn("Detector output was cut off (max_tokens)");
+      // Re-validate: the schema's numeric bounds aren't enforced by the API
+      const parsed = DetectionResult.safeParse(res.parsed_output);
       if (!parsed.success) {
         console.warn("Detector returned invalid output", parsed.error.issues.slice(0, 3));
         return [];
