@@ -31,6 +31,28 @@ export async function importChat(opts: { text: string; selfName: string; partner
   if (!parsed.length) throw new Error("No messages found. Is this a WhatsApp export (.txt)?");
   if (!parsed.some((m) => m.sender === opts.selfName)) throw new Error(`No messages from "${opts.selfName}" in this file.`);
 
+  return importMessages({
+    partnerLabel: opts.partnerLabel,
+    selfName: opts.selfName,
+    source: "whatsapp",
+    messages: parsed.map((m) => ({
+      sender: m.sender === opts.selfName ? "self" : "partner",
+      sentAt: m.sentAt,
+      body: m.body,
+    })),
+  });
+}
+
+export type IncomingMessage = { sender: "self" | "partner"; sentAt: string; body: string };
+
+// Shared by WhatsApp upload and the Mac iMessage sync. Safe to call repeatedly with
+// overlapping messages: duplicates are ignored and only new messages are analyzed.
+export async function importMessages(opts: {
+  partnerLabel: string;
+  selfName?: string;
+  source: "whatsapp" | "imessage";
+  messages: IncomingMessage[];
+}): Promise<ImportSummary> {
   const user = await getDemoUser();
 
   let [conv] = await db
@@ -40,13 +62,13 @@ export async function importChat(opts: { text: string; selfName: string; partner
   if (!conv) {
     [conv] = await db
       .insert(conversations)
-      .values({ userId: user.id, partnerLabel: opts.partnerLabel, selfName: opts.selfName })
+      .values({ userId: user.id, partnerLabel: opts.partnerLabel, selfName: opts.selfName ?? "me", source: opts.source })
       .returning();
   }
 
-  const rows = parsed.map((m) => ({
+  const rows = opts.messages.map((m) => ({
     conversationId: conv.id,
-    sender: (m.sender === opts.selfName ? "self" : "partner") as "self" | "partner",
+    sender: m.sender,
     sentAt: m.sentAt,
     body: m.body,
     bodyHash: createHash("sha1").update(m.body).digest("hex"),
@@ -59,7 +81,7 @@ export async function importChat(opts: { text: string; selfName: string; partner
   }
 
   const { analyzed, findings, detector } = await analyzeConversation(user.id, conv.id);
-  return { parsed: parsed.length, inserted, analyzed, findings, detector };
+  return { parsed: rows.length, inserted, analyzed, findings, detector };
 }
 
 // Runs the detector over unanalyzed messages in time order, so progress ("correct_use")

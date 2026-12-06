@@ -4,6 +4,10 @@
 
 Code-switching isn't treated as a mistake. English is only flagged when it looks like the Spanish word was missing ("¿cómo se dice appointment?"), not when you switch for style.
 
+## Get your chats in
+- **WhatsApp:** export a chat and upload the `.txt` on the home page.
+- **iMessage (Mac):** `mac-sync/` syncs one chosen chat automatically every day. See [mac-sync/README.md](mac-sync/README.md).
+
 ## Stack
 Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Claude for detection · Tailwind
 
@@ -50,6 +54,8 @@ Mastery: an error or gap means −0.2 and review again soon. A correct use means
 | `src/app/` | Upload page, dashboard, server actions |
 | `fixtures/` | Sample chat + hand-labeled answer key (29 findings, 11 traps) |
 | `scripts/eval.ts` | Scores the detector against the answer key |
+| `src/app/api/ingest/` | Token-protected endpoint the Mac sync posts to |
+| `mac-sync/` | Mac iMessage sync (no dependencies) + fake `chat.db` for testing |
 
 ## Tests and evals
 
@@ -62,6 +68,7 @@ The traps are things a careless detector flags wrongly. Examples: "esta mañana"
 
 ## Roadmap
 - [x] Week 1: import, detect, dashboard
+- [x] iMessage sync for Mac
 - [ ] Week 2: mini lessons from your own sentences, an interests quiz, spaced repetition, **auth** (currently one demo user)
 - [ ] Week 3: speaking practice (OpenAI Realtime) that steers toward your weak spots
 - [ ] Week 4: song/show recommendations (Spotify, TMDB)
