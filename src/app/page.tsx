@@ -11,7 +11,7 @@ export default function Home() {
           you already speak.
         </h1>
         <p className="max-w-xl text-lg text-stone-600">
-          Import your chats with family. Herencia finds the words you reach for in English, the spellings that trip you
+          Import your chats with family. No Sabo finds the words you reach for in English, the spellings that trip you
           up, and the grammar you avoid, then teaches you from your own sentences.
         </p>
       </section>

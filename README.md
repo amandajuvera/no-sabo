@@ -1,6 +1,6 @@
-# Herencia
+# No Sabo
 
-**Learn from the Spanish you already speak.** A Duolingo for heritage speakers: import your WhatsApp chats with family, and Herencia finds the words you reach for in English, the spellings that trip you up and the grammar you avoid, then teaches you from your own sentences.
+**Learn from the Spanish you already speak.** A Duolingo for heritage speakers: import your WhatsApp chats with family, and No Sabo finds the words you reach for in English, the spellings that trip you up and the grammar you avoid, then teaches you from your own sentences.
 
 Code-switching isn't treated as a mistake. English is only flagged when it looks like the Spanish word was missing ("¿cómo se dice appointment?"), not when you switch for style.
 

@@ -6,7 +6,7 @@ import { parseWhatsApp } from "./whatsapp";
 import { getDetector, cleanFindings, type ChatLine, type Finding } from "./detect";
 
 // No auth yet: everything belongs to one demo user. Swap for Supabase Auth / Clerk later.
-const DEMO_EMAIL = "demo@herencia.local";
+const DEMO_EMAIL = "demo@nosabo.local";
 const BATCH_SIZE = 60; // messages per detector call (both senders, for context)
 
 export async function getDemoUser() {

@@ -5,7 +5,7 @@ import "@fontsource-variable/fraunces";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Herencia: Spanish for heritage speakers",
+  title: "No Sabo: Spanish for heritage speakers",
   description: "Learn from the Spanish you already speak with your family.",
 };
 
@@ -15,7 +15,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
           <Link href="/" className="font-serif text-2xl font-semibold tracking-tight">
-            Herencia<span className="text-terracotta">.</span>
+            No Sabo<span className="text-terracotta">.</span>
           </Link>
           <nav className="flex gap-5 text-sm text-stone-600">
             <Link href="/" className="hover:text-ink">Import</Link>
