@@ -13,9 +13,13 @@ git clone https://github.com/amandajuvera/no-sabo.git && cd no-sabo
 bash setup-mac.sh
 ```
 
-The script installs Postgres and dependencies, asks for your Anthropic API key, builds the app and opens it on **Conectar**. Run the same command whenever you want to start No Sabo; it skips anything already done.
+The script installs Postgres and dependencies, asks for your Anthropic API key, and installs **No Sabo.app** in your Applications folder. It's a menu bar app (a speech bubble at the top right of your screen): it starts No Sabo in the background and opens it in your browser. After setup you can close Terminal.
 
-**One permission:** give **Terminal** Full Disk Access (System Settings → Privacy & Security → Full Disk Access) so the app can read Messages. Quit and reopen Terminal afterwards.
+- **Open it later:** search "No Sabo" in Spotlight, or turn on **Abrir al iniciar sesión** in its menu so it starts when you log in.
+- **The menu:** Abrir No Sabo, Reiniciar, Abrir al iniciar sesión, Ver registro (log at `~/Library/Logs/NoSabo.log`), Salir de No Sabo.
+- **Update:** `cd ~/no-sabo && git pull && bash setup-mac.sh`
+
+**One permission:** the first time, macOS asks you to turn on **No Sabo** in Privacy & Security, under Full Disk Access, so the app can read Messages. Then choose **Reiniciar** in its menu. (The app is only rebuilt when its own code changes, because a rebuild makes macOS ask again.)
 
 Then, in the app:
 1. **Create your account.** Your chats, lessons and progress belong to your account. The first account on a Mac takes over anything imported before accounts existed.
@@ -23,7 +27,7 @@ Then, in the app:
 3. **Lecciones:** up to 5 short lessons a day, weakest topics first, each built from a real message you sent.
 4. **Mi español:** everything it found, with your original message, the natural version, and how often it came up.
 
-New texts sync automatically whenever you open the app (or tap **Sincronizar**).
+New texts sync automatically whenever you open the app (or tap **Actualizar** on the Chats page).
 
 ## Privacy
 - It reads **only the chat you pick**, on your Mac. Other chats are listed by name in the picker (locally) and never read.
@@ -70,7 +74,8 @@ lessons ── written ahead of time in the background, from your real messages
 | `src/components/ui.tsx` | Bubbles, the highlighter, logo |
 | `src/db/schema.ts` · `drizzle/` | Tables and migrations |
 | `src/app/` | Conectar, Lecciones, Mi español |
-| `setup-mac.sh` | One-command install and start |
+| `setup-mac.sh` | One-command install and update |
+| `mac-app/` | Menu bar app (`main.swift`, built with `swiftc` by `build-app.sh`), `serve.sh` that it runs, icon |
 | `mac-sync/` | Optional command-line sync, plus a fake `chat.db` and Contacts for testing without a Mac |
 | `fixtures/` | Sample chat + hand-labeled answer key (29 findings, 11 traps) for evals and the demo |
 | `scripts/eval.ts` | Scores the detector against the answer key |
@@ -84,7 +89,7 @@ Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Bette
 npm install
 cp .env.example .env.local      # DATABASE_URL, DETECTOR, ANTHROPIC_API_KEY, BETTER_AUTH_SECRET
 npm run db:migrate              # create / update tables
-npm run dev                     # http://localhost:3000   (or: DEV=1 bash setup-mac.sh)
+npm run dev                     # http://localhost:3000   (or: DEV=1 bash setup-mac.sh, which skips the menu bar app)
 ```
 
 - `DETECTOR=claude` + `ANTHROPIC_API_KEY`: the real detector and lesson writer.
@@ -114,7 +119,7 @@ The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it of
 - [ ] Interests quiz so examples are about your life (sports, your major, music)
 - [x] Accounts (email and password, via Better Auth), each person's data kept separate
 - [x] Redesign: the app speaks the language of a text thread
-- [ ] Mac menu bar app, so you don't need Terminal to start it
+- [x] Mac menu bar app, so you don't need Terminal to start it
 - [ ] Speaking practice that steers toward your weak spots
 - [ ] Song and show recommendations at your level
 - [ ] Later: WhatsApp, and other ways in for people who don't use a Mac

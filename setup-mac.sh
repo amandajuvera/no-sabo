@@ -1,10 +1,11 @@
 #!/bin/bash
-# One-command local setup for No Sabo on a Mac. Installs everything, starts the app and opens it;
-# you then pick who to connect on the Conectar page.
+# One-command setup and update for No Sabo on a Mac. Installs everything and puts the
+# No Sabo app in ~/Applications; it lives in the menu bar and starts No Sabo for you.
 #
-#   bash setup-mac.sh
+#   bash setup-mac.sh          # install or update, then open the menu bar app
+#   DEV=1 bash setup-mac.sh    # developers: run in this Terminal window with live reload
 #
-# Safe to run again (it's also how you start No Sabo later): every step skips what's already done.
+# Safe to run again: every step skips what's already done.
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -65,32 +66,30 @@ step "Creando las tablas"
 npm run db:migrate
 
 # ---- start the app ----
-step "Iniciando No Sabo en http://localhost:$PORT"
-if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
-  die "Ya hay algo corriendo en el puerto $PORT. Ciérralo (o la ventana vieja de No Sabo) y vuelve a correr esto."
-fi
-LOG=".nosabo-dev.log"
 if [ "${DEV:-}" = "1" ]; then
-  # Development mode (DEV=1 bash setup-mac.sh): reloads on code changes, but slower pages
-  npx next dev -p $PORT > "$LOG" 2>&1 &
-else
-  # Fast mode: build an optimized version, only when the code changed since the last build
-  REV="$(git rev-parse HEAD 2>/dev/null || echo none)$( [ -n "$(git status --porcelain -- src package.json 2>/dev/null)" ] && echo -dirty)"
-  if [ ! -f .next/BUILD_ID ] || [ "$(cat .next/.nosabo-rev 2>/dev/null)" != "$REV" ] || [[ "$REV" == *-dirty ]]; then
-    echo "Preparando la versión rápida (solo cuando hay cambios, tarda un minuto)…"
-    npx next build > "$LOG" 2>&1 || { tail -30 "$LOG"; die "No se pudo preparar la app (mira el log de arriba)."; }
-    echo "$REV" > .next/.nosabo-rev
+  # Development mode: runs here, reloads on code changes, slower pages
+  step "Iniciando No Sabo (modo desarrollo) en http://localhost:$PORT"
+  if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
+    die "Ya hay algo corriendo en el puerto $PORT. Sal de No Sabo en la barra de menú y vuelve a correr esto."
   fi
-  npx next start -p $PORT > "$LOG" 2>&1 &
+  ( sleep 6 && open "http://localhost:$PORT" ) &
+  exec npx next dev -p $PORT
 fi
-SERVER=$!
-trap 'kill $SERVER 2>/dev/null' EXIT
-for _ in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$PORT" && break; sleep 1; done
-curl -s -o /dev/null "http://localhost:$PORT" || { tail -20 "$LOG"; die "La app no arrancó (mira el log de arriba)."; }
-echo "Corriendo."
 
-open "http://localhost:$PORT/connect"
-printf "\n\033[1;32m✓ ¡Listo! No Sabo está abierto en tu navegador.\033[0m\n"
-echo "No Sabo sigue corriendo mientras esta ventana esté abierta. Presiona Ctrl+C para pararlo."
-echo "La próxima vez, ábrelo con: cd ~/no-sabo && bash setup-mac.sh"
-wait $SERVER
+step "Preparando la versión rápida"
+./mac-app/build-web.sh
+
+step "Instalando la app No Sabo (barra de menú)"
+./mac-app/build-app.sh
+
+if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 && ! pgrep -x NoSabo >/dev/null; then
+  die "Ya hay algo corriendo en el puerto $PORT (¿una ventana vieja de No Sabo en Terminal?). Ciérrala con Ctrl+C y vuelve a correr esto."
+fi
+open "$HOME/Applications/No Sabo.app"
+
+printf "\n\033[1;32m✓ ¡Listo! No Sabo está en tu barra de menú (el globito de arriba a la derecha).\033[0m\n"
+echo "Se abre solo en tu navegador en unos segundos. Ya puedes cerrar Terminal."
+echo
+echo "• Para abrirlo después: busca “No Sabo” en Spotlight (⌘ espacio), o activa “Abrir al iniciar sesión” en su menú."
+echo "• La primera vez, macOS te va a pedir activar “No Sabo” en Acceso total al disco, para leer el chat que elijas."
+echo "• Para actualizar: cd ~/no-sabo && git pull && bash setup-mac.sh"

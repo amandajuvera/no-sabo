@@ -6,7 +6,8 @@ export function FullDiskAccessHelp() {
   return (
     <section className="space-y-4">
       <ThemBubble>
-        macOS protege tus Mensajes. Para leer el chat que elijas, dale a <strong>Terminal</strong> acceso total al disco.
+        macOS protege tus Mensajes. Para leer el chat que elijas, dale a la app <strong>No Sabo</strong> acceso total al
+        disco.
       </ThemBubble>
       <ol className="list-decimal space-y-1.5 pl-6 text-ink-soft">
         <li>
@@ -19,9 +20,10 @@ export function FullDiskAccessHelp() {
           </a>
         </li>
         <li>
-          Activa <strong className="text-ink">Terminal</strong>
+          Activa <strong className="text-ink">No Sabo</strong> (o <strong className="text-ink">Terminal</strong>, si lo
+          abriste desde ahí)
         </li>
-        <li>Cierra Terminal (⌘Q), ábrela y vuelve a iniciar No Sabo</li>
+        <li>En la barra de menú, abre No Sabo y elige “Reiniciar”</li>
       </ol>
       <a href="" className="btn btn-ink">
         Ya lo hice, revisar otra vez
