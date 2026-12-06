@@ -97,6 +97,9 @@ function mockLessons(): LessonGenerator {
   return {
     name: "mock",
     async generate(i) {
+      // For testing: pretend to be as slow as a real model
+      const delay = Number(process.env.NOSABO_MOCK_DELAY_MS || 0);
+      if (delay) await new Promise((r) => setTimeout(r, delay));
       const ev = i.evidence.filter((e) => e.suggestion);
       const first = ev[0] ?? i.evidence[0];
       const isGap = i.struggle.category === "vocab_gap";

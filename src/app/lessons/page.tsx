@@ -5,7 +5,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db, struggleOccurrences, messages } from "@/db";
 import { getDemoUser } from "@/lib/importChat";
 import { autoSyncIfDue } from "@/lib/imessageSync";
-import { todaysQueue } from "@/lib/lessons";
+import { prewriteLessons, todaysQueue } from "@/lib/lessons";
 import { relabelInSpanish } from "@/lib/relabel";
 import { CATEGORY_TAG } from "@/lib/labels";
 
@@ -19,8 +19,12 @@ export default function LessonsPage() {
 
 async function Lessons() {
   await connection();
-  after(autoSyncIfDue);
   const user = await getDemoUser();
+  // In the background: pull in new texts, then write today's lessons so they open instantly
+  after(async () => {
+    await autoSyncIfDue();
+    await prewriteLessons(user.id);
+  });
   await relabelInSpanish(user.id); // one-time: older labels were in English
   const { due, nextAt, total } = await todaysQueue(user.id, 5);
 

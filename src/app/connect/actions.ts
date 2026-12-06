@@ -1,10 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { refresh } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db, conversations } from "@/db";
 import { connectChat, syncConversation } from "@/lib/imessageSync";
+import { getDemoUser } from "@/lib/importChat";
+import { prewriteLessons } from "@/lib/lessons";
 
 export type ConnectState = { error?: string } | undefined;
 
@@ -26,6 +29,8 @@ export async function connectAction(_prev: ConnectState, form: FormData): Promis
   if (!label) return { error: "Ponle un nombre, como Mamá." };
   try {
     await connectChat({ chatId, label, sinceLocalIso: sinceIso(since) });
+    const user = await getDemoUser();
+    after(() => prewriteLessons(user.id)); // start writing lessons right away
   } catch (e) {
     return { error: e instanceof Error ? e.message : "No pudimos leer ese chat." };
   }

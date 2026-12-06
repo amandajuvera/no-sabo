@@ -44,9 +44,39 @@ async function evidenceFor(struggleId: string) {
     .limit(5);
 }
 
+type LessonResult = NonNullable<Awaited<ReturnType<typeof loadOrGenerate>>>;
+
+// Lessons being written right now, so a click and a background pre-write share one request
+const inflight = new Map<string, Promise<LessonResult | null>>();
+
+export function getOrCreateLesson(userId: string, struggleId: string): Promise<LessonResult | null> {
+  const key = `${userId}:${struggleId}`;
+  const existing = inflight.get(key);
+  if (existing) return existing;
+  const p = loadOrGenerate(userId, struggleId).finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+
+// Writes today's lessons in the background (a few at a time) so they're ready when opened
+export async function prewriteLessons(userId: string, count = 5, concurrency = 3) {
+  try {
+    const { due } = await todaysQueue(userId, count);
+    const queue = due.map((s) => s.id);
+    const worker = async () => {
+      for (let id = queue.shift(); id; id = queue.shift()) {
+        await getOrCreateLesson(userId, id).catch((e) => console.error("prewrite failed", id, e));
+      }
+    };
+    await Promise.all(Array.from({ length: concurrency }, worker));
+  } catch (e) {
+    console.error("prewrite failed", e);
+  }
+}
+
 // Reuses the latest lesson unless new evidence came in, the user reported an exercise,
 // or the lesson prompts changed since it was written
-export async function getOrCreateLesson(userId: string, struggleId: string) {
+async function loadOrGenerate(userId: string, struggleId: string) {
   const [s] = await db
     .select()
     .from(struggles)

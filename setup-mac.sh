@@ -68,7 +68,19 @@ if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
   die "Ya hay algo corriendo en el puerto $PORT. Ciérralo (o la ventana vieja de No Sabo) y vuelve a correr esto."
 fi
 LOG=".nosabo-dev.log"
-npx next dev -p $PORT > "$LOG" 2>&1 &
+if [ "${DEV:-}" = "1" ]; then
+  # Development mode (DEV=1 bash setup-mac.sh): reloads on code changes, but slower pages
+  npx next dev -p $PORT > "$LOG" 2>&1 &
+else
+  # Fast mode: build an optimized version, only when the code changed since the last build
+  REV="$(git rev-parse HEAD 2>/dev/null || echo none)$( [ -n "$(git status --porcelain -- src package.json 2>/dev/null)" ] && echo -dirty)"
+  if [ ! -f .next/BUILD_ID ] || [ "$(cat .next/.nosabo-rev 2>/dev/null)" != "$REV" ] || [[ "$REV" == *-dirty ]]; then
+    echo "Preparando la versión rápida (solo cuando hay cambios, tarda un minuto)…"
+    npx next build > "$LOG" 2>&1 || { tail -30 "$LOG"; die "No se pudo preparar la app (mira el log de arriba)."; }
+    echo "$REV" > .next/.nosabo-rev
+  fi
+  npx next start -p $PORT > "$LOG" 2>&1 &
+fi
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 for _ in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$PORT" && break; sleep 1; done

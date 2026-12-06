@@ -6,6 +6,7 @@ import { db, struggles, struggleOccurrences, messages, conversations } from "@/d
 import { getDemoUser } from "@/lib/importChat";
 import { autoSyncIfDue } from "@/lib/imessageSync";
 import { relabelInSpanish } from "@/lib/relabel";
+import { prewriteLessons } from "@/lib/lessons";
 import { clearDataAction } from "../actions";
 import { CATEGORY_INFO } from "@/lib/labels";
 
@@ -21,8 +22,11 @@ export default function DashboardPage() {
 
 async function Dashboard() {
   await connection(); // always fresh per request
-  after(autoSyncIfDue); // pull in new texts in the background
   const user = await getDemoUser();
+  after(async () => {
+    await autoSyncIfDue(); // pull in new texts in the background
+    await prewriteLessons(user.id);
+  });
   await relabelInSpanish(user.id); // one-time: older labels were in English
 
   const items = await db
