@@ -1,13 +1,23 @@
-import { drizzle } from "drizzle-orm/postgres-js";
+import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
 
-if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set (see .env.example)");
+type DB = PostgresJsDatabase<typeof schema>;
 
 // Reuse one connection pool across hot reloads in dev
-const g = globalThis as unknown as { pg?: ReturnType<typeof postgres> };
-const client = g.pg ?? postgres(process.env.DATABASE_URL, { max: 5 });
-if (process.env.NODE_ENV !== "production") g.pg = client;
+const g = globalThis as unknown as { db?: DB };
 
-export const db = drizzle(client, { schema, casing: "snake_case" });
+// Connect lazily, on first query, so the app can build before a database is attached
+function getDb(): DB {
+  if (g.db) return g.db;
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL is not set (see .env.example)");
+  g.db = drizzle(postgres(url, { max: 5 }), { schema, casing: "snake_case" });
+  return g.db;
+}
+
+export const db = new Proxy({} as DB, {
+  get: (_t, prop) => Reflect.get(getDb(), prop),
+});
+
 export * from "./schema";

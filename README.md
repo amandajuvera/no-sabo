@@ -12,7 +12,7 @@ Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Claud
 ```bash
 npm install
 cp .env.example .env.local      # set DATABASE_URL (Neon/Supabase free tier, or local Postgres)
-npm run db:push                 # create the tables
+npm run db:migrate              # create the tables
 npm run dev                     # http://localhost:3000
 ```
 
@@ -20,6 +20,10 @@ Click **"Try it with a sample chat"** on the home page to see the full flow.
 
 - `DETECTOR=mock` (default with no API key) replays `fixtures/answer_key.json`. It works offline but only for the sample chat.
 - `DETECTOR=claude` + `ANTHROPIC_API_KEY` runs the real detector on any chat.
+
+## Deploying (Vercel)
+
+Import the repo on Vercel and attach a Neon Postgres database from the project's **Storage** tab. `vercel.json` runs `npm run vercel-build`, which applies the migrations in `drizzle/` before `next build`, so the tables are created on deploy. After changing `src/db/schema.ts`, run `npm run db:generate` and commit the new migration.
 
 ## How it works
 

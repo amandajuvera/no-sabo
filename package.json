@@ -9,7 +9,10 @@
     "lint": "eslint",
     "db:push": "drizzle-kit push",
     "test": "tsx --test src/**/*.test.ts",
-    "eval": "tsx --env-file=.env.local scripts/eval.ts"
+    "eval": "tsx --env-file=.env.local scripts/eval.ts",
+    "vercel-build": "node scripts/migrate.mjs && next build",
+    "db:migrate": "drizzle-kit migrate",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
