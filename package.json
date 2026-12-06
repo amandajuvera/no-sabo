@@ -7,12 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:push": "drizzle-kit push",
+    "db:push": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs push",
     "test": "tsx --test src/**/*.test.ts",
     "eval": "tsx --env-file=.env.local scripts/eval.ts",
     "vercel-build": "node scripts/migrate.mjs && next build",
-    "db:migrate": "drizzle-kit migrate",
-    "db:generate": "drizzle-kit generate"
+    "db:migrate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "db:generate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs generate"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

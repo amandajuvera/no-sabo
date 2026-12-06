@@ -31,7 +31,8 @@ const DEFAULT_DB = path.join(homedir(), "Library", "Messages", "chat.db");
 const LAUNCH_LABEL = "app.nosabo.sync";
 const PLIST = path.join(homedir(), "Library", "LaunchAgents", `${LAUNCH_LABEL}.plist`);
 const APPLE_EPOCH = 978307200; // 2001-01-01 in Unix seconds
-const CHUNK = 2000;
+// Small batches: each request is analyzed before it returns, and long requests time out
+const CHUNK = 200;
 
 const [cmd = "help", ...rest] = process.argv.slice(2);
 const args = parseArgs(rest);
