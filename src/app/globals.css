@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #fbf8f3;
+  --color-ink: #1f1b16;
+  --color-terracotta: #c2410c;
+  --color-sage: #4d7c5a;
+  --font-sans: var(--font-geist-sans);
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}

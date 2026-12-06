@@ -1,0 +1,86 @@
+import {
+  pgTable, uuid, text, timestamp, integer, real, jsonb, uniqueIndex, index,
+} from "drizzle-orm/pg-core";
+
+export const users = pgTable("users", {
+  id: uuid().primaryKey().defaultRandom(),
+  email: text().notNull().unique(),
+  displayName: text(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+// One imported chat, e.g. "Mamá" on WhatsApp
+export const conversations = pgTable("conversations", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: uuid().notNull().references(() => users.id, { onDelete: "cascade" }),
+  partnerLabel: text().notNull(),
+  selfName: text().notNull(), // the user's name as it appears in the export
+  source: text().notNull().default("whatsapp"),
+  importedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+// Partner messages are kept only as context for the detector and are never analyzed
+export const messages = pgTable(
+  "messages",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    conversationId: uuid().notNull().references(() => conversations.id, { onDelete: "cascade" }),
+    sender: text({ enum: ["self", "partner"] }).notNull(),
+    sentAt: timestamp({ mode: "string" }).notNull(), // local time, no timezone in exports
+    body: text().notNull(),
+    bodyHash: text().notNull(),
+    analyzedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    // Re-importing the same export doesn't create duplicates
+    uniqueIndex("messages_dedupe").on(t.conversationId, t.sentAt, t.sender, t.bodyHash),
+    index("messages_conv_time").on(t.conversationId, t.sentAt),
+  ],
+);
+
+export const CATEGORIES = ["vocab_gap", "spelling", "accent", "grammar", "register"] as const;
+
+// One row per thing the user struggles with, e.g. "vocab:deadline", "accent:esta"
+export const struggles = pgTable(
+  "struggles",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid().notNull().references(() => users.id, { onDelete: "cascade" }),
+    key: text().notNull(),
+    category: text({ enum: CATEGORIES }).notNull(),
+    label: text().notNull(),
+    explanation: text(),
+    occurrences: integer().notNull().default(0),
+    correctUses: integer().notNull().default(0),
+    mastery: real().notNull().default(0),
+    firstSeenAt: timestamp({ mode: "string" }).notNull(),
+    lastSeenAt: timestamp({ mode: "string" }).notNull(),
+    nextReviewAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("struggles_user_key").on(t.userId, t.key),
+    index("struggles_due").on(t.userId, t.nextReviewAt),
+  ],
+);
+
+// Evidence: which message showed the struggle (or showed it fixed)
+export const struggleOccurrences = pgTable("struggle_occurrences", {
+  id: uuid().primaryKey().defaultRandom(),
+  struggleId: uuid().notNull().references(() => struggles.id, { onDelete: "cascade" }),
+  messageId: uuid().notNull().references(() => messages.id, { onDelete: "cascade" }),
+  kind: text({ enum: ["error", "gap", "correct_use"] }).notNull(),
+  originalSpan: text().notNull(),
+  suggestion: text(),
+  confidence: real().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+// Week 2: generated mini lessons
+export const lessons = pgTable("lessons", {
+  id: uuid().primaryKey().defaultRandom(),
+  struggleId: uuid().notNull().references(() => struggles.id, { onDelete: "cascade" }),
+  content: jsonb().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp({ withTimezone: true }),
+  score: real(),
+});

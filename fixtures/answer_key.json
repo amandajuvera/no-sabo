@@ -1,0 +1,51 @@
+{
+  "about": "Labels for the fake chat in _chat.txt. 'expected' = findings a good detector should produce. 'should_not_flag' = traps; flagging these is a false positive. 'ambiguous' = don't score either way. Times match the [M/D/YY, h:mm:ss AM] stamps.",
+  "expected": [
+    {"time": "11/16/26, 8:40:52 AM", "span": "soy muy cansada", "kind": "error", "key": "grammar:ser_estar", "suggestion": "estoy muy cansada"},
+    {"time": "11/16/26, 8:42:05 AM", "span": "deadline", "kind": "gap", "key": "vocab:deadline", "suggestion": "fecha de entrega"},
+    {"time": "11/16/26, 12:17:10 PM", "span": "esta bien", "kind": "error", "key": "accent:esta", "suggestion": "está bien"},
+    {"time": "11/17/26, 7:51:44 PM", "span": "appointment", "kind": "gap", "key": "vocab:appointment", "suggestion": "cita"},
+    {"time": "11/17/26, 7:53:31 PM", "span": "cita", "kind": "correct_use", "key": "vocab:appointment", "suggestion": null, "note": "Only detectable if vocab:appointment is already tracked (i.e. found in an earlier batch)"},
+    {"time": "11/17/26, 7:55:02 PM", "span": "insurance", "kind": "gap", "key": "vocab:insurance", "suggestion": "llamar al seguro"},
+    {"time": "11/17/26, 7:56:15 PM", "span": "mas tarde", "kind": "error", "key": "accent:mas", "suggestion": "más tarde"},
+    {"time": "11/18/26, 6:30:21 PM", "span": "olbido", "kind": "error", "key": "spelling:b_v", "suggestion": "olvidó"},
+    {"time": "11/18/26, 6:30:21 PM", "span": "tube", "kind": "error", "key": "spelling:b_v", "suggestion": "tuve"},
+    {"time": "11/18/26, 6:31:45 PM", "span": "front desk", "kind": "gap", "key": "vocab:front desk", "suggestion": "la recepción"},
+    {"time": "11/18/26, 6:33:15 PM", "span": "ay que", "kind": "error", "key": "spelling:h", "suggestion": "hay que"},
+    {"time": "11/18/26, 6:33:15 PM", "span": "aser", "kind": "error", "key": "spelling:s_c_z", "suggestion": "hacer"},
+    {"time": "11/19/26, 9:12:30 PM", "span": "la problema", "kind": "error", "key": "grammar:gender_agreement", "suggestion": "el problema"},
+    {"time": "11/19/26, 9:14:02 PM", "span": "cuando llego a casa", "kind": "error", "key": "grammar:subjunctive", "suggestion": "cuando llegue a casa"},
+    {"time": "11/20/26, 4:45:50 PM", "span": "the thing, o sea el... whatever", "kind": "gap", "key": "vocab:filling", "suggestion": "un empaste"},
+    {"time": "11/20/26, 4:47:15 PM", "span": "insurance", "kind": "gap", "key": "vocab:insurance", "suggestion": "el seguro"},
+    {"time": "11/20/26, 4:48:20 PM", "span": "esta bien", "kind": "error", "key": "accent:esta", "suggestion": "está bien"},
+    {"time": "11/21/26, 10:22:30 AM", "span": "boy", "kind": "error", "key": "spelling:b_v", "suggestion": "voy"},
+    {"time": "11/21/26, 10:23:01 AM", "span": "cuando estoy alla", "kind": "error", "key": "grammar:subjunctive", "suggestion": "cuando esté allá"},
+    {"time": "11/22/26, 11:32:20 PM", "span": "cuando fui niña", "kind": "error", "key": "grammar:preterite_imperfect", "suggestion": "cuando era niña"},
+    {"time": "11/23/26, 2:15:02 PM", "span": "yamame", "kind": "error", "key": "spelling:ll_y", "suggestion": "llámame"},
+    {"time": "11/24/26, 8:17:30 PM", "span": "ya era hora", "kind": "correct_use", "key": "grammar:preterite_imperfect", "suggestion": null},
+    {"time": "11/25/26, 7:02:13 PM", "span": "aser", "kind": "error", "key": "spelling:s_c_z", "suggestion": "hacer"},
+    {"time": "11/27/26, 1:21:30 PM", "span": "hola profe me das mas tiempo?", "kind": "error", "key": "register:formal_email", "suggestion": "Estimada profesora, ¿sería posible tener más tiempo?"},
+    {"time": "11/28/26, 9:00:12 PM", "span": "ya llegue", "kind": "error", "key": "accent:preterite", "suggestion": "ya llegué", "note": "llegue (subjunctive) vs llegué (past) are different words"},
+    {"time": "11/28/26, 9:01:10 PM", "span": "cuando regrese", "kind": "correct_use", "key": "grammar:subjunctive", "suggestion": null},
+    {"time": "11/29/26, 3:31:45 PM", "span": "chills", "kind": "gap", "key": "vocab:chills", "suggestion": "escalofríos"},
+    {"time": "11/29/26, 3:33:00 PM", "span": "voy", "kind": "correct_use", "key": "spelling:b_v", "suggestion": null},
+    {"time": "11/29/26, 3:33:00 PM", "span": "hacer", "kind": "correct_use", "key": "spelling:s_c_z", "suggestion": null}
+  ],
+  "should_not_flag": [
+    {"time": "11/16/26, 8:43:40 AM", "span": "ok ok", "why": "common loanword"},
+    {"time": "11/17/26, 7:55:02 PM", "span": "checar", "why": "regional Mexican Spanish, not an error"},
+    {"time": "11/17/26, 7:55:02 PM", "span": "q", "why": "texting abbreviation"},
+    {"time": "11/18/26, 6:30:09 PM", "span": "omg ma literally the worst day", "why": "whole-sentence stylistic code-switch"},
+    {"time": "11/19/26, 9:12:01 PM", "span": "email", "why": "common loanword"},
+    {"time": "11/20/26, 4:48:41 PM", "span": "I'm just so tired honestly", "why": "whole-sentence stylistic code-switch"},
+    {"time": "11/21/26, 10:23:01 AM", "span": "tmb", "why": "texting abbreviation"},
+    {"time": "11/23/26, 2:14:37 PM", "span": "xq", "why": "texting abbreviation"},
+    {"time": "11/24/26, 8:15:44 PM", "span": "landlord", "why": "Mom uses 'landlord' herself (11/19) - it's family vocabulary, not a gap"},
+    {"time": "11/25/26, 7:11:05 PM", "span": "thanksgiving potluck", "why": "cultural term with no everyday Spanish equivalent"},
+    {"time": "11/30/26, 10:10:10 AM", "span": "esta mañana", "why": "'esta' (this) is CORRECT here - classic false-positive trap for accent:esta"},
+    {"time": "any", "span": "Mamá's messages", "why": "partner messages are never analyzed"}
+  ],
+  "ambiguous": [
+    {"span": "si / se / mande / compre / comi / todavia / atras / te (té)", "why": "Amanda drops these accents consistently as a texting habit; reasonable to flag or not"}
+  ]
+}
