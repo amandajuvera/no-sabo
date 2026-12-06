@@ -1,8 +1,10 @@
 # No Sabo
 
-**Learn from the Spanish you already speak.** A Duolingo for heritage speakers: import your WhatsApp chats with family, and No Sabo finds the words you reach for in English, the spellings that trip you up and the grammar you avoid, then teaches you from your own sentences.
+**Aprende del español que ya hablas.** No Sabo is a Spanish coach for heritage speakers: people who grew up with Spanish at home, understand it well, and text family in it, but have gaps.
 
-Code-switching isn't treated as a mistake. English is only flagged when it looks like the Spanish word was missing ("¿cómo se dice appointment?"), not when you switch for style.
+It reads your iMessages with the person you text in Spanish (say, your mom), finds the words you reach for in English, the spellings that trip you up and the grammar you avoid, and turns them into two-minute lessons built from your own sentences. The whole app is in Spanish, for immersion.
+
+**Spanglish isn't a mistake.** English is only flagged when it looks like the Spanish word was missing ("¿cómo se dice appointment?"), not when you switch for style. Everyday spoken Spanish ("me acuerdo cuando…", regional words) isn't "corrected" either.
 
 ## Run it on your Mac
 
@@ -10,60 +12,83 @@ Code-switching isn't treated as a mistake. English is only flagged when it looks
 git clone https://github.com/amandajuvera/no-sabo.git && cd no-sabo
 bash setup-mac.sh
 ```
-It installs Postgres and dependencies, asks for your Anthropic API key, starts the app and opens **Conectar**, where you pick who you text in Spanish (names come from your Contacts). New texts sync whenever you open the app. Terminal needs **Full Disk Access** so the app can read Messages.
 
-The interface and lessons are in Spanish, for immersion.
+The script installs Postgres and dependencies, asks for your Anthropic API key, builds the app and opens it on **Conectar**. Run the same command whenever you want to start No Sabo; it skips anything already done.
 
-## Stack
-Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Claude for detection · Tailwind
+**One permission:** give **Terminal** Full Disk Access (System Settings → Privacy & Security → Full Disk Access) so the app can read Messages. Quit and reopen Terminal afterwards.
 
-## Run it locally
+Then, in the app:
+1. **Conectar:** pick the person you text in Spanish. Names come from your Contacts, with a preview of the last message. Choose how far back to start.
+2. **Lecciones:** up to 5 short lessons a day, weakest topics first, each built from a real message you sent.
+3. **Mi español:** everything it found, with your original message, the natural version, and how often it came up.
 
-```bash
-npm install
-cp .env.example .env.local      # set DATABASE_URL (Neon/Supabase free tier, or local Postgres)
-npm run db:migrate              # create the tables
-npm run dev                     # http://localhost:3000
-```
+New texts sync automatically whenever you open the app (or tap **Sincronizar**).
 
-Click **"Try it with a sample chat"** on the home page to see the full flow.
-
-- `DETECTOR=mock` (default with no API key) replays `fixtures/answer_key.json`. It works offline but only for the sample chat.
-- `DETECTOR=claude` + `ANTHROPIC_API_KEY` runs the real detector on any chat.
-
-## Deploying (Vercel)
-
-Import the repo on Vercel and attach a Neon Postgres database from the project's **Storage** tab. `vercel.json` runs `npm run vercel-build`, which applies the migrations in `drizzle/` before `next build`, so the tables are created on deploy. After changing `src/db/schema.ts`, run `npm run db:generate` and commit the new migration.
+## Privacy
+- It reads **only the chat you pick**, on your Mac. Other chats are listed by name in the picker (locally) and never read.
+- Only **your** messages are analyzed. The other person's messages are used as context; that's how it knows "landlord" is family vocabulary when your mom uses it too.
+- Your messages are stored in a local Postgres database. They leave your Mac only to be analyzed by Claude.
+- **Desconectar** stops syncing. "Borrar todos mis mensajes" on Mi español deletes everything.
 
 ## How it works
 
 ```
-WhatsApp .txt ──► parser (runs in browser to pick "which one is you", then on server)
-              ──► messages table (deduped, so re-importing is safe)
-              ──► detector, in time order, 60 messages per batch
-                   • only YOUR messages are analyzed; partner messages are context
-                   • gets your tracked struggles, so it can spot correct uses (= progress)
-              ──► cleanFindings: drop low-confidence results, invented quotes, partner messages
-              ──► struggles (+ mastery) and struggle_occurrences (the evidence)
-              ──► dashboard
+Messages (~/Library/Messages/chat.db, read-only)
+  │  one chosen chat; names from Contacts; decodes newer macOS "attributedBody" text;
+  │  skips tapbacks, attachments, group events
+  ▼
+messages table ── deduped, incremental by Messages row id
+  ▼
+detector (Claude, structured outputs), in time order, 60 messages per batch
+  • analyzes only your messages; theirs are context
+  • knows your tracked struggles, so it can spot correct uses (= progress)
+  • never flags struggles you dismissed ("esto no es un error")
+  ▼
+cleanFindings ── drops low-confidence results, invented quotes, anything on their messages
+  ▼
+struggles (+ mastery) and struggle_occurrences (the evidence)
+  ▼
+lessons ── written ahead of time in the background, from your real messages
+  • exercises: choice, fill in the blank, rewrite your own message
+  • score → spaced repetition (tomorrow if missed, then 3 / 7 / 21 days)
+  • "¿Algo está mal?" reports an exercise; the next lesson is told to avoid it
 ```
 
-Mastery: an error or gap means −0.2 and review again soon. A correct use means +0.15 and the review interval doubles.
+**Mastery:** a mistake in your texts means −0.2 and review soon; using it correctly later means +0.15. A passed lesson raises mastery and pushes the next review further out.
 
 | Path | What |
 |---|---|
-| `src/lib/whatsapp.ts` | Parser for iPhone and Android exports, any date locale, multi-line messages |
-| `src/lib/detect/prompt.ts` | The detection prompt: heritage-speaker rules and the struggle taxonomy |
-| `src/lib/detect/` | Claude detector, mock detector, `cleanFindings` guardrails |
-| `src/lib/importChat.ts` | Import, batched analysis, mastery updates |
-| `src/db/schema.ts` | Tables |
-| `src/app/` | Upload page, dashboard, server actions |
-| `fixtures/` | Sample chat + hand-labeled answer key (29 findings, 11 traps) |
-| `scripts/eval.ts` | Scores the detector against the answer key |
 | `src/lib/imessage.ts` | Reads one chosen chat (+ Contacts names) from Messages on the Mac |
-| `src/lib/lessons/` | Lesson generator (Claude / offline) and spaced repetition |
-| `src/app/api/ingest/` | Token-protected endpoint for the optional CLI sync |
-| `mac-sync/` | Optional CLI sync + fake `chat.db` and Contacts for testing |
+| `src/lib/imessageSync.ts` | Connect, sync now, auto-sync when the app opens |
+| `src/lib/detect/prompt.ts` | The detection prompt: heritage-speaker rules and the struggle taxonomy |
+| `src/lib/detect/` | Claude detector, offline mock detector, `cleanFindings` guardrails |
+| `src/lib/importChat.ts` | Batched, time-ordered analysis and mastery updates |
+| `src/lib/lessons/` | Lesson writer (Claude / offline), pre-writing, spaced repetition, feedback |
+| `src/lib/relabel.ts` | One-time translation of labels saved before the app switched to Spanish |
+| `src/db/schema.ts` · `drizzle/` | Tables and migrations |
+| `src/app/` | Conectar, Lecciones, Mi español |
+| `setup-mac.sh` | One-command install and start |
+| `mac-sync/` | Optional command-line sync, plus a fake `chat.db` and Contacts for testing without a Mac |
+| `fixtures/` | Sample chat + hand-labeled answer key (29 findings, 11 traps) for evals and the demo |
+| `scripts/eval.ts` | Scores the detector against the answer key |
+
+## Stack
+Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Claude (structured outputs) · Tailwind · Node's built-in `node:sqlite` for reading Messages
+
+## Development
+
+```bash
+npm install
+cp .env.example .env.local      # DATABASE_URL, DETECTOR, ANTHROPIC_API_KEY
+npm run db:migrate              # create / update tables
+npm run dev                     # http://localhost:3000   (or: DEV=1 bash setup-mac.sh)
+```
+
+- `DETECTOR=claude` + `ANTHROPIC_API_KEY`: the real detector and lesson writer.
+- `DETECTOR=mock`: offline. It only understands the sample chat (it replays `fixtures/answer_key.json`) and writes simple template lessons.
+- **No Mac?** Point the app at fake data: `NOSABO_CHAT_DB` and `NOSABO_CONTACTS_DB` (build them with the scripts in `mac-sync/dev/`).
+- After changing `src/db/schema.ts`: `npm run db:generate` and commit the new migration.
+- After changing the lesson prompts: bump `LESSON_VERSION` in `src/lib/lessons/types.ts` so saved lessons get rewritten.
 
 ## Tests and evals
 
@@ -74,12 +99,18 @@ DETECTOR=claude npm run eval      # recall / precision / traps against the answe
 
 The traps are things a careless detector flags wrongly. Examples: "esta mañana" (correct, *esta* means "this"), "landlord" (Mamá uses it too, so it's family vocabulary), whole English sentences, "checar", "xq".
 
+## Hosted demo
+
+The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it offers a demo with the sample chat instead. `vercel.json` runs the database migrations before each build. There are no accounts yet, so don't put real conversations on the hosted site.
+
 ## Roadmap
-- [x] Week 1: import, detect, dashboard
-- [x] iMessage sync for Mac
-- [x] In-app iMessage connect (no terminal), Spanish interface
-- [x] Mini lessons from your own sentences + spaced repetition
-- [ ] Interests quiz to personalize examples, **auth** (currently one demo user)
-- [ ] Week 3: speaking practice (OpenAI Realtime) that steers toward your weak spots
-- [ ] Week 4: song/show recommendations (Spotify, TMDB)
-- [ ] Move analysis to a background job (Inngest) for very long chats
+- [x] Find heritage-speaker struggles in real texts (detector + evals)
+- [x] iMessage on Mac: connect from the app, auto-sync, names from Contacts
+- [x] Spanish interface
+- [x] Mini lessons from your own sentences, spaced repetition, report / dismiss
+- [ ] Interests quiz so examples are about your life (sports, your major, music)
+- [ ] Accounts, so the hosted site can be used safely
+- [ ] Mac menu bar app, so you don't need Terminal to start it
+- [ ] Speaking practice that steers toward your weak spots
+- [ ] Song and show recommendations at your level
+- [ ] Later: WhatsApp, and other ways in for people who don't use a Mac
