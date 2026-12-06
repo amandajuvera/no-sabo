@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, timestamp, integer, real, jsonb, uniqueIndex, index,
+  pgTable, uuid, text, timestamp, integer, real, jsonb, boolean, uniqueIndex, index,
 } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
@@ -17,6 +17,11 @@ export const conversations = pgTable("conversations", {
   selfName: text().notNull(), // the user's name as it appears in the export
   source: text().notNull().default("whatsapp"),
   importedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  // iMessage connection (set when connected from the Connect page)
+  chatIds: text().array(), // Messages chat identifiers (phone numbers / emails)
+  lastRowId: integer().notNull().default(0), // last Messages row synced
+  autoSync: boolean().notNull().default(true), // sync whenever the app is opened
+  lastSyncedAt: timestamp({ withTimezone: true }),
 });
 
 // Partner messages are kept only as context for the detector and are never analyzed

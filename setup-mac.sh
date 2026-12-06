@@ -1,24 +1,20 @@
 #!/bin/bash
-# One-command local setup for No Sabo on a Mac, plus the first iMessage sync.
+# One-command local setup for No Sabo on a Mac. Installs everything, starts the app and opens it;
+# you then pick who to connect on the Conectar page.
 #
-#   bash setup-mac.sh +15551234567 "Mamá"       # chat id from: node mac-sync/sync.mjs list
-#   SINCE=2026-06-01 bash setup-mac.sh          # sync further back (default: 2026-11-01)
+#   bash setup-mac.sh
 #
-# Safe to run again: every step skips what's already done.
+# Safe to run again (it's also how you start No Sabo later): every step skips what's already done.
 
 set -euo pipefail
 cd "$(dirname "$0")"
 
-CHAT="${1:-}"
-LABEL="${2:-Family}"
-SINCE="${SINCE:-2026-11-01}"
 PORT=3000
 
 step() { printf "\n\033[1;33m==> %s\033[0m\n" "$1"; }
 die()  { printf "\n\033[1;31m✗ %s\033[0m\n\n" "$1"; exit 1; }
 
 # ---- requirements ----
-[ -n "$CHAT" ] || { echo 'Usage: bash setup-mac.sh <chat id> "<label>"   (find the chat id with: node mac-sync/sync.mjs list)'; exit 1; }
 command -v node >/dev/null || die "Node is not installed. Install it with: brew install node"
 command -v brew >/dev/null || die "Homebrew is not installed. Get it from https://brew.sh, then run this again."
 
@@ -79,14 +75,8 @@ for _ in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$PORT" && break;
 curl -s -o /dev/null "http://localhost:$PORT" || { tail -20 "$LOG"; die "The app didn't start (log above)."; }
 echo "Running."
 
-# ---- iMessage sync ----
-step "Syncing your chat with $LABEL ($CHAT) since $SINCE"
-node mac-sync/sync.mjs setup --chat "$CHAT" --label "$LABEL" --url "http://localhost:$PORT" \
-  --token "$(get_env INGEST_TOKEN)" --since "$SINCE"
-node mac-sync/sync.mjs sync
-
-open "http://localhost:$PORT/dashboard"
-printf "\n\033[1;32m✓ Done! Your dashboard is open in the browser.\033[0m\n"
+open "http://localhost:$PORT/connect"
+printf "\n\033[1;32m✓ ¡Listo! No Sabo is open in your browser.\033[0m\n"
 echo "No Sabo keeps running while this window is open. Press Ctrl+C to stop it."
-echo "To sync automatically every night: node mac-sync/sync.mjs install-daily"
+echo "Next time, start it again with: cd ~/no-sabo && bash setup-mac.sh"
 wait $SERVER

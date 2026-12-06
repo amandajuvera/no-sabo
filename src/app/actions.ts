@@ -7,31 +7,14 @@ import { eq } from "drizzle-orm";
 import { db, conversations, struggles } from "@/db";
 import { importChat, getDemoUser } from "@/lib/importChat";
 
-export type ImportState = { error?: string } | undefined;
-
-export async function importChatAction(_prev: ImportState, form: FormData): Promise<ImportState> {
-  const file = form.get("file");
-  const selfName = String(form.get("selfName") ?? "").trim();
-  const partnerLabel = String(form.get("partnerLabel") ?? "").trim() || "Family";
-
-  if (!(file instanceof File) || file.size === 0) return { error: "Choose your WhatsApp export (.txt) first." };
-  if (!selfName) return { error: "Pick which name is you." };
-
-  try {
-    await importChat({ text: await file.text(), selfName, partnerLabel });
-  } catch (e) {
-    return { error: e instanceof Error ? e.message : "Import failed." };
-  }
-  redirect("/dashboard");
-}
-
+// Demo: loads the bundled sample chat (works anywhere, including the hosted site)
 export async function importSampleAction() {
   const text = await readFile(path.join(process.cwd(), "fixtures", "sample_chat.txt"), "utf8");
-  await importChat({ text, selfName: "Amanda", partnerLabel: "Mamá" });
-  redirect("/dashboard");
+  await importChat({ text, selfName: "Amanda", partnerLabel: "Mamá (sample)" });
+  redirect("/lessons");
 }
 
-// Deletes everything for the user: conversations (messages cascade) and struggles (evidence cascades)
+// Deletes everything for the user: conversations (messages cascade) and struggles (evidence, lessons cascade)
 export async function clearDataAction() {
   const user = await getDemoUser();
   await db.delete(conversations).where(eq(conversations.userId, user.id));

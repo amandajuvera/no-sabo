@@ -49,7 +49,8 @@ tracked keys, or for a key you flagged as error/gap on an EARLIER message in thi
 ## Output
 - original_span must be copied EXACTLY from the message.
 - suggestion: how a native speaker would naturally text it, same casual tone. null for correct_use.
-- explanation: one short, kind sentence in English. No lecturing.
+- label: a short name for the struggle IN SPANISH (e.g. "esta vs. está", "Cómo decir “deadline”", "Subjuntivo después de cuando").
+- explanation: one short, kind sentence IN SIMPLE, CASUAL SPANISH (the app is fully in Spanish for immersion). No lecturing.
 - confidence: be honest; below 0.6 means you are guessing.
 - If nothing qualifies, return an empty findings list. Fewer, accurate findings beat many.
 `.trim();

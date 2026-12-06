@@ -1,23 +1,18 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { and, asc, count, desc, eq, isNotNull } from "drizzle-orm";
 import { db, struggles, struggleOccurrences, messages, conversations } from "@/db";
 import { getDemoUser } from "@/lib/importChat";
+import { autoSyncIfDue } from "@/lib/imessageSync";
 import { clearDataAction } from "../actions";
+import { CATEGORY_INFO } from "@/lib/labels";
 
-const CATEGORY_INFO: Record<string, { title: string; blurb: string }> = {
-  vocab_gap: { title: "Words you reached for", blurb: "Moments you switched to English because the Spanish word wasn't there yet." },
-  grammar: { title: "Grammar", blurb: "Patterns that came out a little off." },
-  spelling: { title: "Spelling", blurb: "Letters that sound the same but aren't." },
-  accent: { title: "Accents that change the word", blurb: "Only the ones that make a different word, like esta / está." },
-  register: { title: "Formality", blurb: "Tú vs. usted and sounding right for the situation." },
-};
 const ORDER = ["vocab_gap", "grammar", "spelling", "accent", "register"];
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<p className="pt-10 text-stone-500">Loading your Spanish…</p>}>
+    <Suspense fallback={<p className="pt-10 text-stone-500">Cargando tu español…</p>}>
       <Dashboard />
     </Suspense>
   );
@@ -25,6 +20,7 @@ export default function DashboardPage() {
 
 async function Dashboard() {
   await connection(); // always fresh per request
+  after(autoSyncIfDue); // pull in new texts in the background
   const user = await getDemoUser();
 
   const items = await db
@@ -57,12 +53,12 @@ async function Dashboard() {
   if (!items.length) {
     return (
       <div className="space-y-3 pt-10">
-        <h1 className="font-serif text-3xl font-semibold">Nothing here yet</h1>
+        <h1 className="font-serif text-3xl font-semibold">Todavía no hay nada</h1>
         <p className="text-stone-600">
-          {analyzed ? "We read your messages and didn't find anything to work on. ¡Qué bien!" : "Import a chat to see your Spanish."}
+          {analyzed ? "Leímos tus mensajes y no encontramos nada que corregir. ¡Qué bien!" : "Conecta un chat para ver tu español."}
         </p>
-        <Link href="/" className="inline-block text-sm font-medium text-terracotta underline underline-offset-4">
-          Import a chat
+        <Link href="/connect" className="inline-block text-sm font-medium text-terracotta underline underline-offset-4">
+          Conectar iMessage
         </Link>
       </div>
     );
@@ -74,11 +70,11 @@ async function Dashboard() {
   return (
     <div className="space-y-10 pt-4">
       <section>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">Your Spanish</h1>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight">Mi español</h1>
         <div className="mt-5 grid grid-cols-3 gap-3">
-          <Stat value={analyzed} label="of your messages read" />
-          <Stat value={items.length} label="things to work on" />
-          <Stat value={improving} label="already improving" accent />
+          <Stat value={analyzed} label="mensajes tuyos leídos" />
+          <Stat value={items.length} label="cosas por practicar" />
+          <Stat value={improving} label="ya vas mejorando" accent />
         </div>
       </section>
 
@@ -100,7 +96,7 @@ async function Dashboard() {
 
       <form action={clearDataAction} className="border-t border-stone-200 pt-6">
         <button className="text-sm text-stone-500 underline underline-offset-4 hover:text-red-700">
-          Delete all my imported messages and results
+          Borrar todos mis mensajes importados y resultados
         </button>
       </form>
     </div>
@@ -126,14 +122,17 @@ function StruggleCard({ s, evidence }: { s: typeof struggles.$inferSelect; evide
         <div>
           <h3 className="font-semibold">{s.label}</h3>
           <p className="text-xs text-stone-500">
-            Came up {s.occurrences}× {s.correctUses > 0 && <span className="text-sage">· used correctly {s.correctUses}×</span>}
+            Salió {s.occurrences}× {s.correctUses > 0 && <span className="text-sage">· bien usado {s.correctUses}×</span>}
           </p>
         </div>
         <div className="w-24 shrink-0 text-right">
           <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
             <div className="h-full rounded-full bg-sage" style={{ width: `${pct}%` }} />
           </div>
-          <span className="text-[11px] text-stone-400">mastery {pct}%</span>
+          <span className="text-[11px] text-stone-400">dominio {pct}%</span>
+          <Link href={`/lessons/${s.id}`} className="mt-1 block text-xs font-medium text-terracotta hover:underline">
+            Practicar →
+          </Link>
         </div>
       </header>
 
@@ -144,7 +143,7 @@ function StruggleCard({ s, evidence }: { s: typeof struggles.$inferSelect; evide
             <div className="mt-0.5 flex gap-2 text-xs">
               <span className="text-stone-400">{formatDate(e.sentAt)}</span>
               {e.kind === "correct_use" ? (
-                <span className="text-sage">✓ nailed it</span>
+                <span className="text-sage">✓ ¡bien!</span>
               ) : (
                 e.suggestion && (
                   <span className="text-stone-600">
@@ -175,5 +174,5 @@ function Quote({ body, span, correct }: { body: string; span: string; correct: b
 }
 
 function formatDate(iso: string) {
-  return new Date(iso.replace(" ", "T")).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return new Date(iso.replace(" ", "T")).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 }
