@@ -15,24 +15,24 @@ step() { printf "\n\033[1;33m==> %s\033[0m\n" "$1"; }
 die()  { printf "\n\033[1;31m✗ %s\033[0m\n\n" "$1"; exit 1; }
 
 # ---- requirements ----
-command -v node >/dev/null || die "Node is not installed. Install it with: brew install node"
-command -v brew >/dev/null || die "Homebrew is not installed. Get it from https://brew.sh, then run this again."
+command -v node >/dev/null || die "No tienes Node. Instálalo con: brew install node"
+command -v brew >/dev/null || die "No tienes Homebrew. Instálalo desde https://brew.sh y vuelve a correr esto."
 
 # ---- database ----
-step "Setting up the local database (Postgres)"
+step "Preparando la base de datos (Postgres)"
 brew list postgresql@17 >/dev/null 2>&1 || brew install postgresql@17
 brew services start postgresql@17 >/dev/null
 PGBIN="$(brew --prefix postgresql@17)/bin"
 for _ in $(seq 1 30); do "$PGBIN/pg_isready" -q && break; sleep 1; done
-"$PGBIN/pg_isready" -q || die "Postgres didn't start. Try: brew services restart postgresql@17"
-"$PGBIN/createdb" nosabo 2>/dev/null && echo "Created database 'nosabo'" || echo "Database 'nosabo' already exists"
+"$PGBIN/pg_isready" -q || die "Postgres no arrancó. Prueba: brew services restart postgresql@17"
+"$PGBIN/createdb" nosabo 2>/dev/null && echo "Base de datos 'nosabo' creada" || echo "La base de datos 'nosabo' ya existe"
 
 # ---- dependencies ----
-step "Installing app dependencies"
+step "Instalando la app"
 npm install --no-audit --no-fund
 
 # ---- settings ----
-step "Writing settings (.env.local)"
+step "Guardando la configuración (.env.local)"
 [ -f .env.local ] || cp .env.example .env.local
 set_env() { # set_env KEY VALUE  (replace or append)
   if grep -q "^$1=" .env.local; then sed -i '' "s|^$1=.*|$1=$2|" .env.local; else echo "$1=$2" >> .env.local; fi
@@ -44,39 +44,39 @@ set_env DATABASE_URL "postgres://localhost:5432/nosabo"
 
 if [ -z "$(get_env ANTHROPIC_API_KEY)" ]; then
   echo
-  echo "Paste your Anthropic API key (from https://console.anthropic.com/settings/keys) and press Enter."
-  echo "It won't show while you paste. Press Enter without pasting to skip."
+  echo "Pega tu API key de Anthropic (de https://console.anthropic.com/settings/keys) y presiona Enter."
+  echo "No se va a ver mientras la pegas. Presiona Enter sin pegar nada para saltarte este paso."
   read -rs KEY; echo
   [ -n "$KEY" ] && set_env ANTHROPIC_API_KEY "$KEY"
 fi
 if [ -n "$(get_env ANTHROPIC_API_KEY)" ]; then
   set_env DETECTOR claude
-  echo "Using the real detector (Claude)."
+  echo "Usando el detector de verdad (Claude)."
 else
   set_env DETECTOR mock
-  echo "No API key: using mock mode, which only understands the sample chat. Run this again with a key later."
+  echo "Sin API key: modo de prueba, que solo entiende el chat de ejemplo. Vuelve a correr esto con una key después."
 fi
 chmod 600 .env.local
 
 # ---- tables ----
-step "Creating tables"
+step "Creando las tablas"
 npm run db:migrate
 
 # ---- start the app ----
-step "Starting No Sabo on http://localhost:$PORT"
+step "Iniciando No Sabo en http://localhost:$PORT"
 if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
-  die "Something is already running on port $PORT. Close it (or the old 'npm run dev' window) and run this again."
+  die "Ya hay algo corriendo en el puerto $PORT. Ciérralo (o la ventana vieja de No Sabo) y vuelve a correr esto."
 fi
 LOG=".nosabo-dev.log"
 npx next dev -p $PORT > "$LOG" 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 for _ in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$PORT" && break; sleep 1; done
-curl -s -o /dev/null "http://localhost:$PORT" || { tail -20 "$LOG"; die "The app didn't start (log above)."; }
-echo "Running."
+curl -s -o /dev/null "http://localhost:$PORT" || { tail -20 "$LOG"; die "La app no arrancó (mira el log de arriba)."; }
+echo "Corriendo."
 
 open "http://localhost:$PORT/connect"
-printf "\n\033[1;32m✓ ¡Listo! No Sabo is open in your browser.\033[0m\n"
-echo "No Sabo keeps running while this window is open. Press Ctrl+C to stop it."
-echo "Next time, start it again with: cd ~/no-sabo && bash setup-mac.sh"
+printf "\n\033[1;32m✓ ¡Listo! No Sabo está abierto en tu navegador.\033[0m\n"
+echo "No Sabo sigue corriendo mientras esta ventana esté abierta. Presiona Ctrl+C para pararlo."
+echo "La próxima vez, ábrelo con: cd ~/no-sabo && bash setup-mac.sh"
 wait $SERVER

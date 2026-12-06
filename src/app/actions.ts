@@ -10,7 +10,7 @@ import { importChat, getDemoUser } from "@/lib/importChat";
 // Demo: loads the bundled sample chat (works anywhere, including the hosted site)
 export async function importSampleAction() {
   const text = await readFile(path.join(process.cwd(), "fixtures", "sample_chat.txt"), "utf8");
-  await importChat({ text, selfName: "Amanda", partnerLabel: "Mamá (sample)" });
+  await importChat({ text, selfName: "Amanda", partnerLabel: "Mamá (ejemplo)" });
   redirect("/lessons");
 }
 

@@ -106,9 +106,16 @@ export async function analyzeConversation(userId: string, conversationId: string
     const lines: ChatLine[] = batch.map((m, j) => ({ id: `m${j + 1}`, sender: m.sender, sentAt: m.sentAt.replace(" ", "T"), body: m.body }));
     const idMap = new Map(lines.map((l, j) => [l.id, batch[j]]));
 
-    const tracked = (await db.select({ key: struggles.key }).from(struggles).where(eq(struggles.userId, userId))).map((r) => r.key);
+    const known = await db
+      .select({ key: struggles.key, dismissed: struggles.dismissedAt })
+      .from(struggles)
+      .where(eq(struggles.userId, userId));
+    const tracked = known.filter((k) => !k.dismissed).map((k) => k.key);
+    const dismissed = new Set(known.filter((k) => k.dismissed).map((k) => k.key));
     const raw = await detector.detect(lines, tracked);
     const findings = cleanFindings(raw, lines, tracked)
+      // the user said these aren't mistakes: never bring them back
+      .filter((f) => !dismissed.has(f.key))
       // only findings on messages that weren't analyzed before (avoids double counting on re-runs)
       .filter((f) => !idMap.get(f.message_id)!.analyzedAt)
       .sort((a, b) => idMap.get(a.message_id)!.sentAt.localeCompare(idMap.get(b.message_id)!.sentAt));
@@ -155,6 +162,7 @@ async function applyFinding(userId: string, msg: typeof messages.$inferSelect, f
         explanation: f.explanation,
         occurrences: 1,
         firstSeenAt: msg.sentAt,
+        labelsEs: true,
         lastSeenAt: msg.sentAt,
       })
       .onConflictDoUpdate({

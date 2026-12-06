@@ -21,9 +21,21 @@ Rules:
 - Exercises: 4-5 total. Mix choice and fill, and end with a rewrite of one of their messages.
   For choice, "answer" must match one option exactly. For fill, put ___ in the prompt.
 - Accents matter: when the struggle is about accents or spelling, answers must be exact.
-- LANGUAGE: the app is fully in Spanish for immersion. Write title, why, rule, explanations and
-  try_it in simple, casual, warm Spanish (tú). Short sentences, everyday words. In examples,
-  "en" is a short English gloss of the Spanish.
+- LANGUAGE: the app is fully in Spanish for immersion. Write EVERYTHING (title, why, rule,
+  examples, exercises, explanations, try_it) in simple, casual, warm Spanish (tú). Short
+  sentences, everyday words. No English translations anywhere.
+
+Be accurate about real, spoken Spanish (this matters most):
+- Teach only what a native speaker from the family's region would actually notice as wrong in
+  casual texting. Do NOT treat as errors things natives commonly say in everyday speech, e.g.
+  "me acuerdo cuando…" (without "de"), queísmo/dequeísmo, leísmo, "habían muchos", "más mejor"
+  in jokes, regional vocabulary. If the flagged item is one of these, say plainly that both are
+  normal and that the other form is more formal, and make no exercise that marks the casual form wrong.
+- Never use absolutes like "siempre" or "nunca" unless the rule truly has no exceptions.
+- Fill-in blanks must have exactly ONE natural answer. Never blank out a word that could also
+  be left out. Put every acceptable variant in "accept".
+- In choice exercises, exactly one option may sound right to a native speaker.
+- Double-check every answer before returning.
 - Explanations are one friendly sentence. No lecturing.
 `.trim();
 
@@ -31,11 +43,16 @@ function userPrompt(i: LessonInput) {
   const ev = i.evidence
     .map((e, n) => `${n + 1}. "${e.body}"\n   flagged: "${e.span}"${e.suggestion ? ` → better: "${e.suggestion}"` : ""}`)
     .join("\n");
+  const reported = i.reported.length
+    ? `\n\nThe user reported these earlier exercises as WRONG. Don't repeat them or their mistake:\n${i.reported
+        .map((r) => `- [${r.type}] "${r.prompt}" → "${r.answer}" (${r.explanation})`)
+        .join("\n")}`
+    : "";
   return `Struggle: ${i.struggle.label} (${i.struggle.key}, category ${i.struggle.category})
 ${i.struggle.explanation ? `Note: ${i.struggle.explanation}\n` : ""}They text: ${i.partnerLabel}
 
 The user's real messages showing this:
-${ev}`;
+${ev}${reported}`;
 }
 
 function claudeLessons(): LessonGenerator {
@@ -128,7 +145,7 @@ function mockLessons(): LessonGenerator {
           ? `Le escribiste a ${i.partnerLabel}: “${first.body}”. ${first.suggestion ? `Un nativo escribiría “${first.suggestion}”.` : ""}`
           : `Esto salió en tus mensajes con ${i.partnerLabel}.`,
         rule: RULES[i.struggle.category] ?? RULES.grammar,
-        examples: ev.slice(0, 3).map((e) => ({ es: e.body.includes(e.span) ? e.body.replace(e.span, e.suggestion!) : e.suggestion!, en: "" })),
+        examples: ev.slice(0, 3).map((e) => ({ es: e.body.includes(e.span) ? e.body.replace(e.span, e.suggestion!) : e.suggestion! })),
         exercises,
         try_it: first?.suggestion
           ? `La próxima vez que le escribas a ${i.partnerLabel}, intenta usar “${first.suggestion}”.`

@@ -18,8 +18,8 @@ export const Lesson = z.object({
   why: z.string().describe("1-2 sentences tying this to what the user actually texted"),
   rule: z.string().describe("The idea in 2-4 plain sentences, no jargon dumps"),
   examples: z
-    .array(z.object({ es: z.string(), en: z.string() }))
-    .describe("3 natural, casual examples, ideally about the user's life or interests"),
+    .array(z.object({ es: z.string() }))
+    .describe("3 natural, casual example sentences in Spanish (no translations), ideally about the user's life"),
   exercises: z.array(Exercise).describe("4-5 exercises, mixing types, ending with one rewrite of their own sentence"),
   try_it: z.string().describe("One concrete thing to try next time they text this person"),
 });
@@ -30,7 +30,11 @@ export type LessonInput = {
   partnerLabel: string;
   evidence: { body: string; span: string; suggestion: string | null }[]; // the user's real messages
   otherSuggestions: string[]; // suggestions from other struggles (for distractors)
+  reported: Exercise[]; // exercises the user said were wrong for this struggle: don't repeat them
 };
+
+// Bump when lesson prompts change, so cached lessons get rewritten
+export const LESSON_VERSION = 2;
 
 export interface LessonGenerator {
   name: string;

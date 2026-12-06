@@ -2,8 +2,9 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Lesson, Exercise } from "@/lib/lessons/types";
-import { completeLessonAction } from "../actions";
+import { completeLessonAction, dismissStruggleAction, reportExerciseAction } from "../actions";
 
 type Result = Awaited<ReturnType<typeof completeLessonAction>>;
 
@@ -12,7 +13,17 @@ const normalize = (s: string) =>
   s.toLowerCase().replace(/[¿?¡!.,;:"“”'’]/g, "").replace(/\s+/g, " ").trim();
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-export function LessonPlayer({ lessonId, lesson, mastery }: { lessonId: string; lesson: Lesson; mastery: number }) {
+export function LessonPlayer({
+  lessonId,
+  struggleId,
+  lesson,
+  mastery,
+}: {
+  lessonId: string;
+  struggleId: string;
+  lesson: Lesson;
+  mastery: number;
+}) {
   const [step, setStep] = useState(-1); // -1 = intro, then one per exercise
   const [scores, setScores] = useState<number[]>([]);
   const [result, setResult] = useState<Result>(null);
@@ -46,7 +57,6 @@ export function LessonPlayer({ lessonId, lesson, mastery }: { lessonId: string; 
               {lesson.examples.map((e, i) => (
                 <li key={i} className="rounded-xl bg-white p-4 ring-1 ring-stone-200">
                   <div className="font-medium">{e.es}</div>
-                  {e.en && <div className="text-sm text-stone-500">{e.en}</div>}
                 </li>
               ))}
             </ul>
@@ -57,11 +67,20 @@ export function LessonPlayer({ lessonId, lesson, mastery }: { lessonId: string; 
           >
             ¡A practicar! ({total} ejercicios)
           </button>
+          <NotAMistake struggleId={struggleId} />
         </section>
       )}
 
       {step >= 0 && step < total && (
-        <ExerciseCard key={step} ex={lesson.exercises[step]} n={step + 1} total={total} onDone={record} />
+        <ExerciseCard
+          key={step}
+          ex={lesson.exercises[step]}
+          n={step + 1}
+          total={total}
+          onDone={record}
+          onReport={() => reportExerciseAction(lessonId, step)}
+          struggleId={struggleId}
+        />
       )}
 
       {step === total && (
@@ -103,7 +122,23 @@ function Progress({ done, total }: { done: number; total: number }) {
   );
 }
 
-function ExerciseCard({ ex, n, total, onDone }: { ex: Exercise; n: number; total: number; onDone: (points: number) => void }) {
+function ExerciseCard({
+  ex,
+  n,
+  total,
+  onDone,
+  onReport,
+  struggleId,
+}: {
+  ex: Exercise;
+  n: number;
+  total: number;
+  onDone: (points: number) => void;
+  onReport: () => Promise<void>;
+  struggleId: string;
+}) {
+  const [reporting, setReporting] = useState(false);
+  const [thanks, setThanks] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
   const [checked, setChecked] = useState<null | "right" | "accents" | "wrong">(null);
@@ -219,9 +254,56 @@ function ExerciseCard({ ex, n, total, onDone }: { ex: Exercise; n: number; total
               Siguiente
             </button>
           )}
+
+          {thanks ? (
+            <p className="text-sm text-sage">Gracias, no te lo vamos a volver a poner así. Cuenta como bien.</p>
+          ) : !reporting ? (
+            <button onClick={() => setReporting(true)} className="block text-xs text-stone-400 underline underline-offset-4 hover:text-ink">
+              ¿Algo está mal?
+            </button>
+          ) : (
+            <div className="space-y-2 rounded-xl bg-stone-50 p-3 text-sm">
+              <button
+                onClick={async () => {
+                  await onReport();
+                  setThanks(true);
+                  setTimeout(() => onDone(1), 1200);
+                }}
+                className="block text-left font-medium hover:underline"
+              >
+                Este ejercicio está mal
+              </button>
+              <NotAMistake struggleId={struggleId} onBefore={onReport} inline />
+            </div>
+          )}
         </div>
       )}
     </section>
+  );
+}
+
+// "Así se dice en mi familia": hides this struggle and never flags it again
+function NotAMistake({ struggleId, onBefore, inline }: { struggleId: string; onBefore?: () => Promise<void>; inline?: boolean }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  return (
+    <button
+      disabled={pending}
+      onClick={() =>
+        startTransition(async () => {
+          if (onBefore) await onBefore();
+          await dismissStruggleAction(struggleId);
+          router.push("/lessons");
+        })
+      }
+      className={
+        inline
+          ? "block text-left font-medium hover:underline"
+          : "block w-full text-center text-sm text-stone-500 underline underline-offset-4 hover:text-ink"
+      }
+    >
+      {pending ? "Quitando…" : "Esto no es un error: así se dice en mi familia"}
+    </button>
   );
 }
 

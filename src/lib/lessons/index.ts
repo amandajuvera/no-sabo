@@ -1,8 +1,8 @@
 import "server-only";
-import { and, asc, desc, eq, lte, gt, isNotNull, sql } from "drizzle-orm";
-import { db, struggles, struggleOccurrences, messages, conversations, lessons } from "@/db";
+import { and, asc, desc, eq, lte, gt, isNotNull, isNull, sql } from "drizzle-orm";
+import { db, struggles, struggleOccurrences, messages, conversations, lessons, lessonFeedback } from "@/db";
 import { getLessonGenerator } from "./generate";
-import { Lesson } from "./types";
+import { Exercise, Lesson, LESSON_VERSION } from "./types";
 
 export * from "./types";
 
@@ -11,16 +11,19 @@ export async function todaysQueue(userId: string, limit = 5) {
   const due = await db
     .select()
     .from(struggles)
-    .where(and(eq(struggles.userId, userId), lte(struggles.nextReviewAt, sql`now()`)))
+    .where(and(eq(struggles.userId, userId), isNull(struggles.dismissedAt), lte(struggles.nextReviewAt, sql`now()`)))
     .orderBy(asc(struggles.mastery), desc(struggles.occurrences))
     .limit(limit);
   const [next] = await db
     .select({ at: struggles.nextReviewAt })
     .from(struggles)
-    .where(and(eq(struggles.userId, userId), gt(struggles.nextReviewAt, sql`now()`)))
+    .where(and(eq(struggles.userId, userId), isNull(struggles.dismissedAt), gt(struggles.nextReviewAt, sql`now()`)))
     .orderBy(asc(struggles.nextReviewAt))
     .limit(1);
-  const [{ total }] = await db.select({ total: sql<number>`count(*)::int` }).from(struggles).where(eq(struggles.userId, userId));
+  const [{ total }] = await db
+    .select({ total: sql<number>`count(*)::int` })
+    .from(struggles)
+    .where(and(eq(struggles.userId, userId), isNull(struggles.dismissedAt)));
   return { due, nextAt: next?.at ?? null, total };
 }
 
@@ -41,18 +44,28 @@ async function evidenceFor(struggleId: string) {
     .limit(5);
 }
 
-// Reuses the latest lesson unless new evidence has come in since it was written
+// Reuses the latest lesson unless new evidence came in, the user reported an exercise,
+// or the lesson prompts changed since it was written
 export async function getOrCreateLesson(userId: string, struggleId: string) {
-  const [s] = await db.select().from(struggles).where(and(eq(struggles.id, struggleId), eq(struggles.userId, userId)));
+  const [s] = await db
+    .select()
+    .from(struggles)
+    .where(and(eq(struggles.id, struggleId), eq(struggles.userId, userId), isNull(struggles.dismissedAt)));
   if (!s) return null;
 
   const evidence = await evidenceFor(s.id);
   const [latest] = await db.select().from(lessons).where(eq(lessons.struggleId, s.id)).orderBy(desc(lessons.createdAt)).limit(1);
   const newestEvidence = evidence.reduce((m, e) => (e.createdAt > m ? e.createdAt : m), new Date(0));
-  if (latest && latest.createdAt >= newestEvidence) {
+  const content = latest?.content as { v?: number } | undefined;
+  if (latest && !latest.flaggedAt && content?.v === LESSON_VERSION && latest.createdAt >= newestEvidence) {
     const parsed = Lesson.safeParse(latest.content);
     if (parsed.success) return { struggle: s, lessonId: latest.id, lesson: parsed.data };
   }
+
+  const reported = (await db.select({ exercise: lessonFeedback.exercise }).from(lessonFeedback).where(eq(lessonFeedback.struggleId, s.id)))
+    .map((r) => Exercise.safeParse(r.exercise))
+    .filter((r) => r.success)
+    .map((r) => r.data);
 
   const others = await db
     .select({ suggestion: struggleOccurrences.suggestion })
@@ -63,11 +76,15 @@ export async function getOrCreateLesson(userId: string, struggleId: string) {
 
   const lesson = await getLessonGenerator().generate({
     struggle: { key: s.key, label: s.label, category: s.category, explanation: s.explanation },
-    partnerLabel: evidence[0]?.partner?.replace(/ \(sample\)$/, "") ?? "tu familia",
+    partnerLabel: evidence[0]?.partner?.replace(/ \(ejemplo\)$/, "") ?? "tu familia",
     evidence: evidence.map(({ body, span, suggestion }) => ({ body, span, suggestion })),
     otherSuggestions: [...new Set(others.map((o) => o.suggestion!))],
+    reported,
   });
-  const [row] = await db.insert(lessons).values({ struggleId: s.id, content: lesson }).returning({ id: lessons.id });
+  const [row] = await db
+    .insert(lessons)
+    .values({ struggleId: s.id, content: { ...lesson, v: LESSON_VERSION } })
+    .returning({ id: lessons.id });
   return { struggle: s, lessonId: row.id, lesson };
 }
 
@@ -93,4 +110,26 @@ export async function completeLesson(userId: string, lessonId: string, score: nu
 
   const { due } = await todaysQueue(userId, 1);
   return { passed, mastery, days, nextStruggleId: due[0]?.id ?? null };
+}
+
+// "This exercise is wrong": remember it so the next lesson avoids it, and rewrite the lesson next time
+export async function reportExercise(userId: string, lessonId: string, index: number) {
+  const [row] = await db
+    .select({ lesson: lessons })
+    .from(lessons)
+    .innerJoin(struggles, eq(struggles.id, lessons.struggleId))
+    .where(and(eq(lessons.id, lessonId), eq(struggles.userId, userId)));
+  if (!row) return;
+  const ex = Lesson.safeParse(row.lesson.content).data?.exercises[index];
+  if (!ex) return;
+  await db.insert(lessonFeedback).values({ struggleId: row.lesson.struggleId, lessonId, exercise: ex });
+  await db.update(lessons).set({ flaggedAt: new Date() }).where(eq(lessons.id, lessonId));
+}
+
+// "This isn't a mistake in my Spanish": hide it everywhere and never flag it again
+export async function dismissStruggle(userId: string, struggleId: string) {
+  await db
+    .update(struggles)
+    .set({ dismissedAt: new Date() })
+    .where(and(eq(struggles.id, struggleId), eq(struggles.userId, userId)));
 }

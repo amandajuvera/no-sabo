@@ -61,6 +61,8 @@ export const struggles = pgTable(
     firstSeenAt: timestamp({ mode: "string" }).notNull(),
     lastSeenAt: timestamp({ mode: "string" }).notNull(),
     nextReviewAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    labelsEs: boolean().notNull().default(false), // label/explanation already in Spanish
+    dismissedAt: timestamp({ withTimezone: true }), // user said "this isn't a mistake"
   },
   (t) => [
     uniqueIndex("struggles_user_key").on(t.userId, t.key),
@@ -80,7 +82,7 @@ export const struggleOccurrences = pgTable("struggle_occurrences", {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
-// Week 2: generated mini lessons
+// Generated mini lessons
 export const lessons = pgTable("lessons", {
   id: uuid().primaryKey().defaultRandom(),
   struggleId: uuid().notNull().references(() => struggles.id, { onDelete: "cascade" }),
@@ -88,4 +90,14 @@ export const lessons = pgTable("lessons", {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   completedAt: timestamp({ withTimezone: true }),
   score: real(),
+  flaggedAt: timestamp({ withTimezone: true }), // user reported an exercise; regenerate next time
+});
+
+// Exercises the user reported as wrong, fed back into the next lesson for that struggle
+export const lessonFeedback = pgTable("lesson_feedback", {
+  id: uuid().primaryKey().defaultRandom(),
+  struggleId: uuid().notNull().references(() => struggles.id, { onDelete: "cascade" }),
+  lessonId: uuid().references(() => lessons.id, { onDelete: "set null" }),
+  exercise: jsonb().notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });

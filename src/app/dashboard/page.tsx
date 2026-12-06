@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { after, connection } from "next/server";
-import { and, asc, count, desc, eq, isNotNull } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db, struggles, struggleOccurrences, messages, conversations } from "@/db";
 import { getDemoUser } from "@/lib/importChat";
 import { autoSyncIfDue } from "@/lib/imessageSync";
+import { relabelInSpanish } from "@/lib/relabel";
 import { clearDataAction } from "../actions";
 import { CATEGORY_INFO } from "@/lib/labels";
 
@@ -22,11 +23,12 @@ async function Dashboard() {
   await connection(); // always fresh per request
   after(autoSyncIfDue); // pull in new texts in the background
   const user = await getDemoUser();
+  await relabelInSpanish(user.id); // one-time: older labels were in English
 
   const items = await db
     .select()
     .from(struggles)
-    .where(eq(struggles.userId, user.id))
+    .where(and(eq(struggles.userId, user.id), isNull(struggles.dismissedAt)))
     .orderBy(desc(struggles.occurrences), asc(struggles.label));
 
   const evidence = await db

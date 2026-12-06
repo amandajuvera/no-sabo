@@ -20,7 +20,7 @@ async function LessonLoader({ params }: { params: Promise<{ id: string }> }) {
   const user = await getDemoUser();
   const data = await getOrCreateLesson(user.id, id);
   if (!data) notFound();
-  return <LessonPlayer lessonId={data.lessonId} lesson={data.lesson} mastery={data.struggle.mastery} />;
+  return <LessonPlayer lessonId={data.lessonId} struggleId={data.struggle.id} lesson={data.lesson} mastery={data.struggle.mastery} />;
 }
 
 function Writing() {

@@ -33,6 +33,12 @@ If unsure whether a switch is a gap, skip it.
   grammar:por_para, grammar:gender_agreement, grammar:other
 - register: wrong formality for the situation (e.g. tú with a professor). key = register:<short_slug>
 
+## Real spoken Spanish is not an error
+Only flag what a native speaker from the family's region would notice as wrong in casual texting.
+Do NOT flag forms natives commonly use in everyday speech, even if grammar books disapprove:
+"me acuerdo cuando…" (without "de"), queísmo/dequeísmo, leísmo, "habían muchos",
+indicative where casual speech commonly uses it, regional vocabulary and verb forms.
+
 ## Texting is casual: do NOT flag
 - missing ¿ ¡, capitalization, abbreviations (q, xq, tmb, np), emojis, slang,
   regional words or forms (checar, vos, regional vocabulary).

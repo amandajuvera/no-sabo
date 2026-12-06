@@ -15,6 +15,13 @@
       "when": 1796586381767,
       "tag": "0001_imessage_connect",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796587319177,
+      "tag": "0002_feedback_spanish_labels",
+      "breakpoints": true
     }
   ]
 }
