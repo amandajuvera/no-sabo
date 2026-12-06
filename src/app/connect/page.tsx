@@ -2,13 +2,15 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { checkAccess, listChats } from "@/lib/imessage";
 import { listConnections } from "@/lib/imessageSync";
+import { requireUser } from "@/lib/session";
+import { Initial } from "@/components/ui";
 import { ChatPicker } from "./chat-picker";
 import { FullDiskAccessHelp, NotOnMac } from "../access-help";
 import { syncNowAction, toggleAutoSyncAction, disconnectAction } from "./actions";
 
 export default function ConnectPage() {
   return (
-    <Suspense fallback={<p className="pt-10 text-stone-500">Buscando tus Mensajes…</p>}>
+    <Suspense fallback={<p className="pt-10 text-ink-soft">Buscando tus Mensajes…</p>}>
       <Connect />
     </Suspense>
   );
@@ -16,71 +18,68 @@ export default function ConnectPage() {
 
 async function Connect() {
   await connection();
-  const access = await checkAccess();
+  const user = await requireUser();
+  const [access, conns] = await Promise.all([checkAccess(), listConnections(user.id)]);
+  const firstName = user.displayName?.split(" ")[0];
 
   return (
-    <div className="space-y-10 pt-4">
-      <section className="space-y-2">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">Conecta tus mensajes</h1>
-        <p className="max-w-xl text-stone-600">
-          Elige a la persona con quien te escribes en español. No Sabo lee solo esa conversación de Mensajes en esta Mac
-          y la actualiza cada vez que abres la app. No lee nada más.
+    <div className="space-y-12 pt-6">
+      <header className="space-y-3">
+        <h1 className="display text-5xl font-extrabold">{conns.length ? "Tus chats" : `Hola${firstName ? `, ${firstName}` : ""}`}</h1>
+        <p className="max-w-lg text-ink-soft">
+          {conns.length
+            ? "No Sabo lee solo estos chats y los actualiza cada vez que abres la app."
+            : "¿Con quién te escribes en español? Elige ese chat y No Sabo aprende de lo que ya escribes."}
         </p>
-      </section>
+      </header>
+
+      {conns.length > 0 && (
+        <ul className="divide-y divide-line border-y border-line">
+          {conns.map((c) => (
+            <li key={c.id} className="flex flex-wrap items-center gap-4 py-4">
+              <Initial name={c.partnerLabel} />
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold">{c.partnerLabel}</div>
+                <div className="text-sm text-ink-soft">
+                  {c.lastSyncedAt ? `Actualizado ${timeAgo(c.lastSyncedAt)}` : "Sin actualizar"}
+                  {c.autoSync ? "" : ", actualización automática apagada"}
+                </div>
+              </div>
+              <div className="flex items-center gap-1 text-sm">
+                <form action={syncNowAction}>
+                  <input type="hidden" name="id" value={c.id} />
+                  <button className="btn btn-quiet px-4 py-2">Actualizar</button>
+                </form>
+                <form action={toggleAutoSyncAction}>
+                  <input type="hidden" name="id" value={c.id} />
+                  <button className="rounded-full px-3 py-2 text-ink-soft hover:text-ink">
+                    {c.autoSync ? "Apagar automático" : "Prender automático"}
+                  </button>
+                </form>
+                <form action={disconnectAction}>
+                  <input type="hidden" name="id" value={c.id} />
+                  <button className="rounded-full px-3 py-2 text-ink-soft hover:text-coral">Desconectar</button>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {access.status === "not_mac" && <NotOnMac />}
       {access.status === "no_permission" && <FullDiskAccessHelp />}
-      {access.status === "ok" && <Connected />}
-      {access.status === "ok" && <Picker />}
+      {access.status === "ok" && <Picker connected={conns} />}
     </div>
   );
 }
 
-async function Connected() {
-  const conns = await listConnections();
-  if (!conns.length) return null;
+async function Picker({ connected }: { connected: Awaited<ReturnType<typeof listConnections>> }) {
+  const chats = await listChats(25);
+  const taken = new Set(connected.flatMap((c) => c.chatIds ?? []));
   return (
-    <section className="space-y-3">
-      <h2 className="font-serif text-2xl font-semibold">Conectados</h2>
-      {conns.map((c) => (
-        <div key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
-          <div>
-            <div className="font-semibold">{c.partnerLabel}</div>
-            <div className="text-xs text-stone-500">
-              {c.lastSyncedAt ? `Sincronizado ${timeAgo(c.lastSyncedAt)}` : "Sin sincronizar"}
-              {" · "}
-              {c.autoSync ? "se sincroniza al abrir la app" : "sincronización automática apagada"}
-            </div>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <form action={syncNowAction}>
-              <input type="hidden" name="id" value={c.id} />
-              <button className="rounded-full bg-ink px-4 py-1.5 text-white hover:opacity-90">Sincronizar</button>
-            </form>
-            <form action={toggleAutoSyncAction}>
-              <input type="hidden" name="id" value={c.id} />
-              <button className="rounded-full px-3 py-1.5 text-stone-600 ring-1 ring-stone-300 hover:ring-stone-500">
-                {c.autoSync ? "Apagar automático" : "Prender automático"}
-              </button>
-            </form>
-            <form action={disconnectAction}>
-              <input type="hidden" name="id" value={c.id} />
-              <button className="px-2 py-1.5 text-stone-500 hover:text-red-700">Desconectar</button>
-            </form>
-          </div>
-        </div>
-      ))}
-    </section>
-  );
-}
-
-async function Picker() {
-  const [chats, conns] = await Promise.all([listChats(25), listConnections()]);
-  const connected = new Set(conns.flatMap((c) => c.chatIds ?? []));
-  return (
-    <section className="space-y-3">
-      <h2 className="font-serif text-2xl font-semibold">{connected.size ? "Agregar a alguien más" : "¿Con quién te escribes en español?"}</h2>
-      <ChatPicker chats={chats.filter((c) => !connected.has(c.id))} labels={conns.map((c) => c.partnerLabel)} />
+    <section className="space-y-4">
+      {connected.length > 0 && <h2 className="display text-2xl font-bold">Agregar a alguien más</h2>}
+      <ChatPicker chats={chats.filter((c) => !taken.has(c.id))} labels={connected.map((c) => c.partnerLabel)} />
     </section>
   );
 }

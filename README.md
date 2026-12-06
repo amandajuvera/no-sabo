@@ -18,9 +18,10 @@ The script installs Postgres and dependencies, asks for your Anthropic API key, 
 **One permission:** give **Terminal** Full Disk Access (System Settings → Privacy & Security → Full Disk Access) so the app can read Messages. Quit and reopen Terminal afterwards.
 
 Then, in the app:
-1. **Conectar:** pick the person you text in Spanish. Names come from your Contacts, with a preview of the last message. Choose how far back to start.
-2. **Lecciones:** up to 5 short lessons a day, weakest topics first, each built from a real message you sent.
-3. **Mi español:** everything it found, with your original message, the natural version, and how often it came up.
+1. **Create your account.** Your chats, lessons and progress belong to your account. The first account on a Mac takes over anything imported before accounts existed.
+2. **Chats:** pick the person you text in Spanish. Names come from your Contacts, with a preview of the last message. Choose how far back to start.
+3. **Lecciones:** up to 5 short lessons a day, weakest topics first, each built from a real message you sent.
+4. **Mi español:** everything it found, with your original message, the natural version, and how often it came up.
 
 New texts sync automatically whenever you open the app (or tap **Sincronizar**).
 
@@ -65,6 +66,8 @@ lessons ── written ahead of time in the background, from your real messages
 | `src/lib/importChat.ts` | Batched, time-ordered analysis and mastery updates |
 | `src/lib/lessons/` | Lesson writer (Claude / offline), pre-writing, spaced repetition, feedback |
 | `src/lib/relabel.ts` | One-time translation of labels saved before the app switched to Spanish |
+| `src/lib/auth.ts` · `src/lib/session.ts` · `src/proxy.ts` | Accounts (Better Auth), the signed-in user, sign-in redirect |
+| `src/components/ui.tsx` | Bubbles, the highlighter, logo |
 | `src/db/schema.ts` · `drizzle/` | Tables and migrations |
 | `src/app/` | Conectar, Lecciones, Mi español |
 | `setup-mac.sh` | One-command install and start |
@@ -73,13 +76,13 @@ lessons ── written ahead of time in the background, from your real messages
 | `scripts/eval.ts` | Scores the detector against the answer key |
 
 ## Stack
-Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Claude (structured outputs) · Tailwind · Node's built-in `node:sqlite` for reading Messages
+Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Better Auth · Claude (structured outputs) · Tailwind · Node's built-in `node:sqlite` for reading Messages
 
 ## Development
 
 ```bash
 npm install
-cp .env.example .env.local      # DATABASE_URL, DETECTOR, ANTHROPIC_API_KEY
+cp .env.example .env.local      # DATABASE_URL, DETECTOR, ANTHROPIC_API_KEY, BETTER_AUTH_SECRET
 npm run db:migrate              # create / update tables
 npm run dev                     # http://localhost:3000   (or: DEV=1 bash setup-mac.sh)
 ```
@@ -101,7 +104,7 @@ The traps are things a careless detector flags wrongly. Examples: "esta mañana"
 
 ## Hosted demo
 
-The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it offers a demo with the sample chat instead. `vercel.json` runs the database migrations before each build. There are no accounts yet, so don't put real conversations on the hosted site.
+The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it offers a demo with the sample chat instead. `vercel.json` runs the database migrations before each build. Everyone signs in with their own account. The hosted site needs `BETTER_AUTH_SECRET` set in Vercel's environment variables.
 
 ## Roadmap
 - [x] Find heritage-speaker struggles in real texts (detector + evals)
@@ -109,7 +112,8 @@ The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it of
 - [x] Spanish interface
 - [x] Mini lessons from your own sentences, spaced repetition, report / dismiss
 - [ ] Interests quiz so examples are about your life (sports, your major, music)
-- [ ] Accounts, so the hosted site can be used safely
+- [x] Accounts (email and password, via Better Auth), each person's data kept separate
+- [x] Redesign: the app speaks the language of a text thread
 - [ ] Mac menu bar app, so you don't need Terminal to start it
 - [ ] Speaking practice that steers toward your weak spots
 - [ ] Song and show recommendations at your level

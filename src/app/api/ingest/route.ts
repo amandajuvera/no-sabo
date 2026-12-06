@@ -3,6 +3,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { importMessages } from "@/lib/importChat";
+import { getOwnerUser } from "@/lib/session";
 
 export const maxDuration = 300; // analysis of a big first sync can take a while
 
@@ -40,8 +41,12 @@ export async function POST(req: Request) {
     return Response.json({ error: "Bad request", issues: parsed.error.issues.slice(0, 5) }, { status: 400 });
   }
 
+  // The CLI has no session: it imports into the first account on this install
+  const owner = await getOwnerUser();
+  if (!owner) return Response.json({ error: "Create an account in the app first." }, { status: 409 });
+
   try {
-    const summary = await importMessages(parsed.data);
+    const summary = await importMessages({ userId: owner.id, ...parsed.data });
     return Response.json(summary);
   } catch (e) {
     console.error("ingest failed", e);

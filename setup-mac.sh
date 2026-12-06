@@ -41,6 +41,8 @@ get_env() { grep "^$1=" .env.local | head -1 | cut -d= -f2- || true; }
 
 set_env DATABASE_URL "postgres://localhost:5432/nosabo"
 [ -n "$(get_env INGEST_TOKEN)" ] || set_env INGEST_TOKEN "$(openssl rand -hex 24)"
+[ -n "$(get_env BETTER_AUTH_SECRET)" ] || set_env BETTER_AUTH_SECRET "$(openssl rand -hex 32)"
+set_env BETTER_AUTH_URL "http://localhost:$PORT"
 
 if [ -z "$(get_env ANTHROPIC_API_KEY)" ]; then
   echo

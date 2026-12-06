@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import type { ChatSummary } from "@/lib/imessage";
+import { Initial } from "@/components/ui";
 import { connectAction, type ConnectState } from "./actions";
 
 export function ChatPicker({ chats, labels }: { chats: ChatSummary[]; labels: string[] }) {
@@ -10,76 +11,79 @@ export function ChatPicker({ chats, labels }: { chats: ChatSummary[]; labels: st
   const [chatId, setChatId] = useState("");
   const [label, setLabel] = useState("");
 
-  if (!chats.length) return <p className="text-sm text-stone-500">No encontramos más chats recientes.</p>;
+  if (!chats.length) return <p className="text-ink-soft">No encontramos más chats recientes.</p>;
 
   return (
-    <form action={action} className="space-y-5">
-      <div className="grid gap-2">
+    <form action={action} className="space-y-6">
+      <ul className="divide-y divide-line border-y border-line" aria-label="Chats recientes">
         {chats.map((c) => {
           const selected = c.id === chatId;
           return (
-            <button
-              type="button"
-              key={c.id}
-              onClick={() => {
-                setChatId(c.id);
-                setLabel(c.name ?? "");
-              }}
-              className={`flex w-full min-w-0 items-center gap-4 rounded-2xl p-4 text-left ring-1 transition ${
-                selected ? "bg-orange-50 ring-2 ring-terracotta" : "bg-white ring-stone-200 hover:ring-stone-400"
-              }`}
-            >
-              <Avatar name={c.name ?? c.id} />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="truncate font-semibold">{c.name ?? formatId(c.id)}</span>
-                  <span className="shrink-0 text-xs text-stone-400">{formatDate(c.lastAt)}</span>
+            <li key={c.id}>
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setChatId(c.id);
+                  setLabel(c.name ?? "");
+                }}
+                className={`my-1 flex w-full min-w-0 items-center gap-4 rounded-2xl px-3 py-3 text-left transition-colors ${
+                  selected ? "bg-blue text-white" : "hover:bg-cloud"
+                }`}
+              >
+                <Initial name={c.name ?? c.id} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate font-semibold">{c.name ?? formatId(c.id)}</span>
+                    <span className={`shrink-0 text-xs ${selected ? "text-white/75" : "text-ink-soft"}`}>{formatDate(c.lastAt)}</span>
+                  </div>
+                  <div className={`truncate text-sm ${selected ? "text-white/85" : "text-ink-soft"}`}>{c.preview || "…"}</div>
                 </div>
-                {c.name && <div className="text-xs text-stone-400">{formatId(c.id)}</div>}
-                <div className="truncate text-sm text-stone-600">{c.preview || "…"}</div>
-              </div>
-            </button>
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       {chatId && (
-        <div className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
+        <div className="reply-in space-y-5">
           <input type="hidden" name="chatId" value={chatId} />
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">¿Cómo le dices?</span>
+            <span className="mb-1.5 block font-medium">¿Cómo le dices?</span>
             <input
               name="label"
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder="Mamá"
               list="existing-labels"
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 outline-none focus:border-ink"
+              className="field max-w-xs"
             />
             <datalist id="existing-labels">
               {labels.map((l) => (
                 <option key={l} value={l} />
               ))}
             </datalist>
-            <span className="mt-1 block text-xs text-stone-500">
-              Si usas el mismo nombre que otra conexión, se juntan (por ejemplo, si tu mamá te escribe desde un teléfono y un correo).
+            <span className="mt-1.5 block text-sm text-ink-soft">
+              Con el mismo nombre que otro chat, se juntan (por ejemplo, si te escribe desde un teléfono y un correo).
             </span>
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">Empezar con los mensajes de…</span>
-            <select name="since" defaultValue="3m" className="rounded-lg border border-stone-300 px-3 py-2">
+            <span className="mb-1.5 block font-medium">Empezar con los mensajes de</span>
+            <select name="since" defaultValue="3m" className="field max-w-xs">
               <option value="1m">el último mes</option>
               <option value="3m">los últimos 3 meses</option>
               <option value="6m">los últimos 6 meses</option>
               <option value="1y">el último año</option>
-              <option value="all">todo</option>
+              <option value="all">siempre</option>
             </select>
           </label>
-          <p className="text-xs text-stone-500">
-            Solo se analizan tus mensajes; los suyos sirven nada más de contexto. Puedes desconectar cuando quieras.
-          </p>
+          <p className="text-sm text-ink-soft">Solo se analizan tus mensajes. Los suyos sirven de contexto. Puedes desconectar cuando quieras.</p>
           <Submit />
-          {state?.error && <p className="text-sm text-red-700">{state.error}</p>}
+          {state?.error && (
+            <p role="alert" className="font-medium text-coral">
+              {state.error}
+            </p>
+          )}
         </div>
       )}
     </form>
@@ -89,21 +93,12 @@ export function ChatPicker({ chats, labels }: { chats: ChatSummary[]; labels: st
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <button
-      disabled={pending}
-      className="w-full rounded-xl bg-terracotta px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
-    >
-      {pending ? "Leyendo tus mensajes… (la primera vez puede tardar unos minutos)" : "Conectar y analizar"}
-    </button>
-  );
-}
-
-function Avatar({ name }: { name: string }) {
-  const initial = name.replace(/^\+?\d+$/, "#").trim().charAt(0).toUpperCase() || "#";
-  return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-stone-100 font-serif text-lg font-semibold text-stone-600">
-      {initial}
-    </span>
+    <div className="space-y-2">
+      <button disabled={pending} className="btn btn-primary">
+        {pending ? "Leyendo tus mensajes…" : "Conectar y analizar"}
+      </button>
+      {pending && <p className="text-sm text-ink-soft">La primera vez puede tardar unos minutos.</p>}
+    </div>
   );
 }
 

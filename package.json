@@ -16,7 +16,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
-    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "geist": "^1.9.2",
     "next": "16.5.0",

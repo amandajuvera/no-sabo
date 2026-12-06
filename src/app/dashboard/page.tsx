@@ -3,28 +3,29 @@ import Link from "next/link";
 import { after, connection } from "next/server";
 import { and, asc, count, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { db, struggles, struggleOccurrences, messages, conversations } from "@/db";
-import { getDemoUser } from "@/lib/importChat";
+import { requireUser } from "@/lib/session";
 import { autoSyncIfDue } from "@/lib/imessageSync";
 import { relabelInSpanish } from "@/lib/relabel";
 import { prewriteLessons } from "@/lib/lessons";
-import { clearDataAction } from "../actions";
 import { CATEGORY_INFO } from "@/lib/labels";
+import { Marked, Meter } from "@/components/ui";
+import { clearDataAction } from "../actions";
 
 const ORDER = ["vocab_gap", "grammar", "spelling", "accent", "register"];
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<p className="pt-10 text-stone-500">Cargando tu español…</p>}>
+    <Suspense fallback={<p className="pt-10 text-ink-soft">Cargando tu español…</p>}>
       <Dashboard />
     </Suspense>
   );
 }
 
 async function Dashboard() {
-  await connection(); // always fresh per request
-  const user = await getDemoUser();
+  await connection();
+  const user = await requireUser();
   after(async () => {
-    await autoSyncIfDue(); // pull in new texts in the background
+    await autoSyncIfDue(user.id);
     await prewriteLessons(user.id);
   });
   await relabelInSpanish(user.id); // one-time: older labels were in English
@@ -58,13 +59,13 @@ async function Dashboard() {
 
   if (!items.length) {
     return (
-      <div className="space-y-3 pt-10">
-        <h1 className="font-serif text-3xl font-semibold">Todavía no hay nada</h1>
-        <p className="text-stone-600">
-          {analyzed ? "Leímos tus mensajes y no encontramos nada que corregir. ¡Qué bien!" : "Conecta un chat para ver tu español."}
+      <div className="space-y-5 pt-10">
+        <h1 className="display text-5xl font-extrabold">Mi español</h1>
+        <p className="max-w-md text-ink-soft">
+          {analyzed ? "Leímos tus mensajes y no encontramos nada que practicar. ¡Qué bien!" : "Conecta un chat para ver tu español."}
         </p>
-        <Link href="/connect" className="inline-block text-sm font-medium text-terracotta underline underline-offset-4">
-          Conectar iMessage
+        <Link href="/connect" className="btn btn-primary">
+          Conectar un chat
         </Link>
       </div>
     );
@@ -74,34 +75,39 @@ async function Dashboard() {
   const improving = items.filter((s) => s.correctUses > 0).length;
 
   return (
-    <div className="space-y-10 pt-4">
-      <section>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">Mi español</h1>
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <Stat value={analyzed} label="mensajes tuyos leídos" />
-          <Stat value={items.length} label="cosas por practicar" />
-          <Stat value={improving} label="ya vas mejorando" accent />
-        </div>
-      </section>
+    <div className="space-y-14 pt-6">
+      <header className="space-y-4">
+        <h1 className="display text-5xl font-extrabold">Mi español</h1>
+        <p className="max-w-lg text-xl leading-snug">
+          Leímos <strong>{analyzed}</strong> de tus mensajes. Hay <strong>{items.length}</strong>{" "}
+          {items.length === 1 ? "cosa" : "cosas"} por practicar
+          {improving ? (
+            <>
+              {" "}
+              y ya vas mejorando en <strong className="text-mint">{improving}</strong>.
+            </>
+          ) : (
+            "."
+          )}
+        </p>
+      </header>
 
       {ORDER.filter((c) => items.some((s) => s.category === c)).map((cat) => (
-        <section key={cat} className="space-y-3">
-          <div>
-            <h2 className="font-serif text-2xl font-semibold">{CATEGORY_INFO[cat].title}</h2>
-            <p className="text-sm text-stone-500">{CATEGORY_INFO[cat].blurb}</p>
+        <section key={cat} className="space-y-6">
+          <div className="border-b border-line pb-3">
+            <h2 className="display text-3xl font-bold">{CATEGORY_INFO[cat].title}</h2>
+            <p className="text-ink-soft">{CATEGORY_INFO[cat].blurb}</p>
           </div>
-          <div className="space-y-3">
-            {items
-              .filter((s) => s.category === cat)
-              .map((s) => (
-                <StruggleCard key={s.id} s={s} evidence={byStruggle.get(s.id) ?? []} />
-              ))}
-          </div>
+          {items
+            .filter((s) => s.category === cat)
+            .map((s) => (
+              <Struggle key={s.id} s={s} evidence={byStruggle.get(s.id) ?? []} />
+            ))}
         </section>
       ))}
 
-      <form action={clearDataAction} className="border-t border-stone-200 pt-6">
-        <button className="text-sm text-stone-500 underline underline-offset-4 hover:text-red-700">
+      <form action={clearDataAction} className="border-t border-line pt-6">
+        <button className="text-sm text-ink-soft underline underline-offset-4 hover:text-coral">
           Borrar todos mis mensajes importados y resultados
         </button>
       </form>
@@ -109,73 +115,50 @@ async function Dashboard() {
   );
 }
 
-function Stat({ value, label, accent }: { value: number; label: string; accent?: boolean }) {
-  return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
-      <div className={`font-serif text-3xl font-semibold ${accent ? "text-sage" : ""}`}>{value}</div>
-      <div className="text-xs text-stone-500">{label}</div>
-    </div>
-  );
-}
-
 type Evidence = { kind: string; span: string; suggestion: string | null; body: string; sentAt: string };
 
-function StruggleCard({ s, evidence }: { s: typeof struggles.$inferSelect; evidence: Evidence[] }) {
-  const pct = Math.round(s.mastery * 100);
+function Struggle({ s, evidence }: { s: typeof struggles.$inferSelect; evidence: Evidence[] }) {
+  const times = s.occurrences === 1 ? "1 vez" : `${s.occurrences} veces`;
   return (
-    <article className="rounded-2xl bg-white p-5 ring-1 ring-stone-200">
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-semibold">{s.label}</h3>
-          <p className="text-xs text-stone-500">
-            Salió {s.occurrences}× {s.correctUses > 0 && <span className="text-sage">· bien usado {s.correctUses}×</span>}
-          </p>
-        </div>
-        <div className="w-24 shrink-0 text-right">
-          <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
-            <div className="h-full rounded-full bg-sage" style={{ width: `${pct}%` }} />
-          </div>
-          <span className="text-[11px] text-stone-400">dominio {pct}%</span>
-          <Link href={`/lessons/${s.id}`} className="mt-1 block text-xs font-medium text-terracotta hover:underline">
-            Practicar →
+    <article className="space-y-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h3 className="text-lg font-semibold">{s.label}</h3>
+        <span className="text-sm text-ink-soft">
+          Salió {times}
+          {s.correctUses > 0 && <span className="text-mint">, y ya lo usaste bien {s.correctUses === 1 ? "1 vez" : `${s.correctUses} veces`}</span>}
+        </span>
+        <span className="ml-auto flex items-center gap-3">
+          <Meter value={s.mastery} label="Dominio" />
+          <Link href={`/lessons/${s.id}`} className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue">
+            Practicar
           </Link>
-        </div>
-      </header>
-
-      <ul className="mt-4 space-y-2.5">
-        {evidence.map((e, i) => (
-          <li key={i} className="text-sm">
-            <Quote body={e.body} span={e.span} correct={e.kind === "correct_use"} />
-            <div className="mt-0.5 flex gap-2 text-xs">
-              <span className="text-stone-400">{formatDate(e.sentAt)}</span>
-              {e.kind === "correct_use" ? (
-                <span className="text-sage">✓ ¡bien!</span>
-              ) : (
-                e.suggestion && (
-                  <span className="text-stone-600">
-                    → <span className="font-medium text-ink">{e.suggestion}</span>
-                  </span>
-                )
-              )}
-            </div>
-          </li>
-        ))}
+        </span>
+      </div>
+      <ul className="space-y-2">
+        {evidence.map((e, i) => {
+          const right = e.kind === "correct_use";
+          return (
+            <li key={i} className="flex flex-col items-end gap-1">
+              <p className="bubble bubble-me text-[0.95rem]">
+                <Marked body={e.body} span={e.span} right={right} />
+              </p>
+              <span className="pr-2 text-xs text-ink-soft">
+                {formatDate(e.sentAt)}
+                {right ? (
+                  <span className="text-mint">, ¡bien!</span>
+                ) : (
+                  e.suggestion && (
+                    <>
+                      , mejor: <span className="font-semibold text-ink">{e.suggestion}</span>
+                    </>
+                  )
+                )}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </article>
-  );
-}
-
-// Shows the message with the flagged part highlighted, so you see it in context
-function Quote({ body, span, correct }: { body: string; span: string; correct: boolean }) {
-  const i = body.indexOf(span);
-  const mark = correct ? "bg-green-100 text-green-900" : "bg-orange-100 text-orange-900";
-  if (i < 0) return <p className="text-stone-700">“{body}”</p>;
-  return (
-    <p className="text-stone-700">
-      “{body.slice(0, i)}
-      <mark className={`rounded px-0.5 ${mark}`}>{span}</mark>
-      {body.slice(i + span.length)}”
-    </p>
   );
 }
 

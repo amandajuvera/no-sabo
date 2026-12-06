@@ -148,7 +148,9 @@ function mockLessons(): LessonGenerator {
           ? `Le escribiste a ${i.partnerLabel}: “${first.body}”. ${first.suggestion ? `Un nativo escribiría “${first.suggestion}”.` : ""}`
           : `Esto salió en tus mensajes con ${i.partnerLabel}.`,
         rule: RULES[i.struggle.category] ?? RULES.grammar,
-        examples: ev.slice(0, 3).map((e) => ({ es: e.body.includes(e.span) ? e.body.replace(e.span, e.suggestion!) : e.suggestion! })),
+        // Suggestions can cover more than the flagged words ("el insurance" → "el seguro"),
+        // so splicing them into the message would garble it: show the natural phrase itself
+        examples: [...new Set(ev.map((e) => e.suggestion!))].slice(0, 3).map((es) => ({ es })),
         exercises,
         try_it: first?.suggestion
           ? `La próxima vez que le escribas a ${i.partnerLabel}, intenta usar “${first.suggestion}”.`

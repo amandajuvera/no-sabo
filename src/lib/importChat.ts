@@ -1,22 +1,11 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { and, asc, eq, sql } from "drizzle-orm";
-import { db, users, conversations, messages, struggles, struggleOccurrences } from "@/db";
+import { db, conversations, messages, struggles, struggleOccurrences } from "@/db";
 import { parseWhatsApp } from "./whatsapp";
 import { getDetector, cleanFindings, type ChatLine, type Finding } from "./detect";
 
-// No auth yet: everything belongs to one demo user. Swap for Supabase Auth / Clerk later.
-const DEMO_EMAIL = "demo@nosabo.local";
 const BATCH_SIZE = 60; // messages per detector call (both senders, for context)
-
-export async function getDemoUser() {
-  const [u] = await db
-    .insert(users)
-    .values({ email: DEMO_EMAIL, displayName: "Demo" })
-    .onConflictDoUpdate({ target: users.email, set: { email: DEMO_EMAIL } })
-    .returning();
-  return u;
-}
 
 export type ImportSummary = {
   parsed: number;
@@ -26,12 +15,13 @@ export type ImportSummary = {
   detector: string;
 };
 
-export async function importChat(opts: { text: string; selfName: string; partnerLabel: string }): Promise<ImportSummary> {
+export async function importChat(opts: { userId: string; text: string; selfName: string; partnerLabel: string }): Promise<ImportSummary> {
   const { messages: parsed } = parseWhatsApp(opts.text);
   if (!parsed.length) throw new Error("No messages found. Is this a WhatsApp export (.txt)?");
   if (!parsed.some((m) => m.sender === opts.selfName)) throw new Error(`No messages from "${opts.selfName}" in this file.`);
 
   return importMessages({
+    userId: opts.userId,
     partnerLabel: opts.partnerLabel,
     selfName: opts.selfName,
     source: "whatsapp",
@@ -48,12 +38,13 @@ export type IncomingMessage = { sender: "self" | "partner"; sentAt: string; body
 // Shared by WhatsApp upload and the Mac iMessage sync. Safe to call repeatedly with
 // overlapping messages: duplicates are ignored and only new messages are analyzed.
 export async function importMessages(opts: {
+  userId: string;
   partnerLabel: string;
   selfName?: string;
   source: "whatsapp" | "imessage";
   messages: IncomingMessage[];
 }): Promise<ImportSummary> {
-  const user = await getDemoUser();
+  const user = { id: opts.userId };
 
   let [conv] = await db
     .select()

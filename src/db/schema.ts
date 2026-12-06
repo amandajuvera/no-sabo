@@ -2,8 +2,60 @@ import {
   pgTable, uuid, text, timestamp, integer, real, jsonb, boolean, uniqueIndex, index,
 } from "drizzle-orm/pg-core";
 
+// ---------- accounts (managed by Better Auth) ----------
+
+export const authUser = pgTable("auth_user", {
+  id: text().primaryKey(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  emailVerified: boolean().notNull().default(false),
+  image: text(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const authSession = pgTable("auth_session", {
+  id: text().primaryKey(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+  token: text().notNull().unique(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  ipAddress: text(),
+  userAgent: text(),
+  userId: text().notNull().references(() => authUser.id, { onDelete: "cascade" }),
+});
+
+export const authAccount = pgTable("auth_account", {
+  id: text().primaryKey(),
+  accountId: text().notNull(),
+  providerId: text().notNull(),
+  userId: text().notNull().references(() => authUser.id, { onDelete: "cascade" }),
+  accessToken: text(),
+  refreshToken: text(),
+  idToken: text(),
+  accessTokenExpiresAt: timestamp({ withTimezone: true }),
+  refreshTokenExpiresAt: timestamp({ withTimezone: true }),
+  scope: text(),
+  password: text(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+export const authVerification = pgTable("auth_verification", {
+  id: text().primaryKey(),
+  identifier: text().notNull(),
+  value: text().notNull(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
+
+// ---------- app data ----------
+
+// One row per person using No Sabo, linked to their account
 export const users = pgTable("users", {
   id: uuid().primaryKey().defaultRandom(),
+  authUserId: text().unique().references(() => authUser.id, { onDelete: "cascade" }),
   email: text().notNull().unique(),
   displayName: text(),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

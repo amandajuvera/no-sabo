@@ -1,15 +1,170 @@
 @import "tailwindcss";
 
+/* No Sabo: a text thread, marked up.
+   Your messages are blue bubbles; mistakes get a highlighter swipe. */
 @theme inline {
-  --color-paper: #fbf8f3;
-  --color-ink: #1f1b16;
-  --color-terracotta: #c2410c;
-  --color-sage: #4d7c5a;
+  --color-paper: #fbfbfe;
+  --color-ink: #1c1b3a;
+  --color-ink-soft: #5b5a7a;
+  --color-line: #e3e4f0;
+  --color-cloud: #eef0fa; /* incoming bubbles, quiet surfaces */
+  --color-blue: #2e4bdb; /* your bubbles, main actions */
+  --color-marker: #ffd84d; /* the highlighter */
+  --color-mint: #15a47a; /* right */
+  --color-coral: #e5483d; /* not quite */
   --font-sans: var(--font-geist-sans);
-  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), sans-serif;
 }
 
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-marker);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-marker);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Display type: tight, a little wide, never shouting */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100, "opsz" 96;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+/* ---------- bubbles ---------- */
+.bubble {
+  display: inline-block;
+  max-width: min(32rem, 85%);
+  padding: 0.6rem 0.95rem;
+  border-radius: 1.35rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.bubble-me {
+  background: var(--color-blue);
+  color: white;
+  border-bottom-right-radius: 0.4rem;
+}
+.bubble-them {
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  border-bottom-left-radius: 0.4rem;
+}
+/* An answer you can tap: an unsent reply */
+.bubble-option {
+  background: white;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-line);
+  border-bottom-right-radius: 0.4rem;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.bubble-option:hover:not(:disabled) {
+  border-color: var(--color-blue);
+}
+.bubble-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---------- the highlighter ---------- */
+.marker {
+  color: var(--color-ink);
+  background-image: linear-gradient(100deg, transparent 0.15em, var(--color-marker) 0.25em, var(--color-marker) calc(100% - 0.2em), transparent calc(100% - 0.1em));
+  background-repeat: no-repeat;
+  background-size: 100% 78%;
+  background-position: 0 60%;
+  padding: 0 0.18em;
+  margin: 0 -0.05em;
+  border-radius: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.marker-right {
+  background-image: linear-gradient(100deg, transparent 0.15em, #b8f0da 0.25em, #b8f0da calc(100% - 0.2em), transparent calc(100% - 0.1em));
+}
+
+/* The one orchestrated moment: the highlighter sweeps across a word on the home page */
+@keyframes sweep {
+  from { background-size: 0% 78%; }
+  to { background-size: 100% 78%; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.demo-step { opacity: 0; animation: pop-in 0.4s ease-out forwards; }
+.demo-sweep { background-size: 0% 78%; animation: sweep 0.6s ease-in-out forwards; }
+
+/* Feedback that answers your action */
+.reply-in { animation: pop-in 0.25s ease-out; }
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.nudge { animation: nudge 0.25s ease-in-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-step, .reply-in { animation: none; opacity: 1; }
+  .demo-sweep { animation: none; background-size: 100% 78%; }
+  .nudge { animation: none; }
+}
+
+/* ---------- controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; }
+.btn-primary { background: var(--color-blue); color: white; }
+.btn-primary:hover:not(:disabled) { background: #2440c4; }
+.btn-ink { background: var(--color-ink); color: white; }
+.btn-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.btn-quiet:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--color-ink-soft); }
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1.5px solid var(--color-line);
+  background: white;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus { border-color: var(--color-blue); }
+
+/* Message composer, used for typed answers */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  border-radius: 1.5rem;
+  border: 1.5px solid var(--color-line);
+  background: white;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+}
+.composer:focus-within { border-color: var(--color-blue); }
+.composer textarea, .composer input {
+  flex: 1;
+  outline: none;
+  background: transparent;
+  padding: 0.45rem 0;
+  resize: none;
 }
