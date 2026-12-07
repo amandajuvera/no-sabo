@@ -82,8 +82,19 @@ step "Preparando la versión rápida"
 step "Instalando la app Sí Sé (barra de menú)"
 ./mac-app/build-app.sh
 
-if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 && ! pgrep -x NoSabo >/dev/null; then
-  die "Ya hay algo corriendo en el puerto $PORT (¿una ventana vieja de Sí Sé en Terminal?). Ciérrala con Ctrl+C y vuelve a correr esto."
+# Something already on the port? If it's an old Sí Sé server from this folder (an old Terminal
+# window, or one left behind by an earlier version of the app), stop it. Otherwise, say what it is.
+if ! pgrep -x NoSabo >/dev/null; then
+  for pid in $(lsof -tiTCP:$PORT -sTCP:LISTEN 2>/dev/null); do
+    cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')"
+    if [ "$cwd" = "$(pwd)" ]; then
+      echo "Cerrando un servidor viejo de Sí Sé…"
+      kill "$pid" 2>/dev/null || true
+    else
+      die "El puerto $PORT lo está usando otro programa: $(ps -p "$pid" -o comm= 2>/dev/null) (en ${cwd:-otra carpeta}). Ciérralo y vuelve a correr esto."
+    fi
+  done
+  for _ in $(seq 1 10); do lsof -tiTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 || break; sleep 1; done
 fi
 open "$HOME/Applications/Sí Sé.app"
 
