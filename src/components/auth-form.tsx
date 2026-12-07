@@ -13,7 +13,10 @@ const ERRORS: Record<string, string> = {
   PASSWORD_TOO_SHORT: "La contraseña necesita al menos 8 caracteres.",
 };
 
-export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
+// Only same-site paths, so a link can't send people elsewhere after signing in
+const safeNext = (n?: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : undefined);
+
+export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next?: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -34,7 +37,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
       setError(ERRORS[error.code ?? ""] ?? "Algo falló. Inténtalo otra vez.");
       return;
     }
-    router.push(signup ? "/connect" : "/lessons");
+    router.push(safeNext(next) ?? (signup ? "/connect" : "/lessons"));
     router.refresh();
   }
 
@@ -74,14 +77,14 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
         {signup ? (
           <>
             ¿Ya tienes cuenta?{" "}
-            <Link href="/entrar" className="font-medium text-blue underline underline-offset-4">
+            <Link href={next ? `/entrar?next=${encodeURIComponent(next)}` : "/entrar"} className="font-medium text-blue underline underline-offset-4">
               Entra
             </Link>
           </>
         ) : (
           <>
             ¿Primera vez?{" "}
-            <Link href="/crear-cuenta" className="font-medium text-blue underline underline-offset-4">
+            <Link href={next ? `/crear-cuenta?next=${encodeURIComponent(next)}` : "/crear-cuenta"} className="font-medium text-blue underline underline-offset-4">
               Crea tu cuenta
             </Link>
           </>

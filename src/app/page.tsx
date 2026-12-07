@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { getCurrentUser } from "@/lib/session";
 import { listConnections } from "@/lib/imessageSync";
 import { Logo } from "@/components/ui";
+import { DOWNLOAD_URL } from "./access-help";
 
 export default function Home() {
   return (
@@ -23,9 +24,9 @@ export default function Home() {
             con tus propias frases.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/crear-cuenta" className="btn btn-primary">
-              Crear cuenta
-            </Link>
+            <a href={DOWNLOAD_URL} className="btn btn-primary">
+              Descargar para Mac
+            </a>
             <Link href="/entrar" className="btn btn-quiet">
               Ya tengo cuenta
             </Link>

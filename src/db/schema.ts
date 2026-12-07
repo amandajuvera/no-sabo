@@ -153,3 +153,27 @@ export const lessonFeedback = pgTable("lesson_feedback", {
   exercise: jsonb().notNull(),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
+
+// ---------- Macs linked to an account (the Sí Sé Mac app) ----------
+
+// A Mac that can send messages for this person. The app holds the token; we keep only its hash.
+export const devices = pgTable("devices", {
+  id: uuid().primaryKey().defaultRandom(),
+  userId: uuid().notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: text().notNull(),
+  tokenHash: text().notNull().unique(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  lastSeenAt: timestamp({ withTimezone: true }),
+  revokedAt: timestamp({ withTimezone: true }),
+});
+
+// A pending "link this Mac" request: the app shows a code, the person approves it on the website
+export const deviceLinks = pgTable("device_links", {
+  code: text().primaryKey(),
+  pollSecretHash: text().notNull(),
+  deviceName: text().notNull(),
+  approvedBy: uuid().references(() => users.id, { onDelete: "cascade" }),
+  token: text(), // handed to the app once, then cleared
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp({ withTimezone: true }).notNull(),
+});

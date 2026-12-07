@@ -9,6 +9,8 @@ import { db, conversations, struggles } from "@/db";
 import { importChat } from "@/lib/importChat";
 import { requireUser } from "@/lib/session";
 import { auth } from "@/lib/auth";
+import { revokeDevice } from "@/lib/devices";
+import { refresh } from "next/cache";
 
 // Demo: loads the bundled sample chat into your account (works anywhere, including the hosted site)
 export async function importSampleAction() {
@@ -29,4 +31,11 @@ export async function clearDataAction() {
 export async function signOutAction() {
   await auth.api.signOut({ headers: await headers() });
   redirect("/");
+}
+
+// Stops a Mac from sending messages to this account
+export async function revokeDeviceAction(form: FormData) {
+  const user = await requireUser();
+  await revokeDevice(user.id, String(form.get("id")));
+  refresh();
 }
