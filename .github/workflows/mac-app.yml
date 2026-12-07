@@ -1,0 +1,27 @@
+# Compiles Sí Sé for Mac on every change to mac-app/, so build errors show up right away.
+# (Signing and notarizing happen on your Mac with mac-app/release.sh.)
+name: Mac app
+on:
+  push:
+    paths: ["mac-app/**", ".github/workflows/mac-app.yml"]
+  pull_request:
+    paths: ["mac-app/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (Apple Silicon + Intel, unsigned)
+        run: bash mac-app/build.sh --universal 0.0 ${{ github.run_number }}
+      - name: Check the bundle
+        run: |
+          plutil -lint "mac-app/build/Sí Sé.app/Contents/Info.plist"
+          lipo -archs "mac-app/build/Sí Sé.app/Contents/MacOS/SiSe"
+      - name: Zip
+        run: ditto -c -k --keepParent "mac-app/build/Sí Sé.app" SiSe-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SiSe-unsigned
+          path: SiSe-unsigned.zip

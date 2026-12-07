@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .nosabo-dev.log
+
+# Mac app build output
+mac-app/build/

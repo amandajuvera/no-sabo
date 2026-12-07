@@ -1,11 +1,12 @@
 #!/bin/bash
-# One-command setup and update for Sí Sé on a Mac. Installs everything and puts the
-# Sí Sé app in ~/Applications; it lives in the menu bar and starts Sí Sé for you.
+# FOR DEVELOPERS: runs the Sí Sé website on this Mac (database, settings, dev server).
+# People who just want to use Sí Sé download the Mac app from the website instead.
 #
-#   bash setup-mac.sh          # install or update, then open the menu bar app
-#   DEV=1 bash setup-mac.sh    # developers: run in this Terminal window with live reload
+#   bash setup-mac.sh
 #
-# Safe to run again: every step skips what's already done.
+# To point the Mac app at this local copy:
+#   defaults write app.sise.mac ServerURL http://localhost:3000 && bash mac-app/build.sh && open "mac-app/build/Sí Sé.app"
+# (and back to the real site: defaults delete app.sise.mac ServerURL)
 
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -66,41 +67,9 @@ step "Creando las tablas"
 npm run db:migrate
 
 # ---- start the app ----
-if [ "${DEV:-}" = "1" ]; then
-  # Development mode: runs here, reloads on code changes, slower pages
-  step "Iniciando Sí Sé (modo desarrollo) en http://localhost:$PORT"
-  if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
-    die "Ya hay algo corriendo en el puerto $PORT. Sal de Sí Sé en la barra de menú y vuelve a correr esto."
-  fi
-  ( sleep 6 && open "http://localhost:$PORT" ) &
-  exec npx next dev -p $PORT
+step "Iniciando Sí Sé (modo desarrollo) en http://localhost:$PORT"
+if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
+  die "Ya hay algo corriendo en el puerto $PORT. Ciérralo y vuelve a correr esto."
 fi
-
-step "Preparando la versión rápida"
-./mac-app/build-web.sh
-
-step "Instalando la app Sí Sé (barra de menú)"
-./mac-app/build-app.sh
-
-# Something already on the port? If it's an old Sí Sé server from this folder (an old Terminal
-# window, or one left behind by an earlier version of the app), stop it. Otherwise, say what it is.
-if ! pgrep -x NoSabo >/dev/null; then
-  for pid in $(lsof -tiTCP:$PORT -sTCP:LISTEN 2>/dev/null); do
-    cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')"
-    if [ "$cwd" = "$(pwd)" ]; then
-      echo "Cerrando un servidor viejo de Sí Sé…"
-      kill "$pid" 2>/dev/null || true
-    else
-      die "El puerto $PORT lo está usando otro programa: $(ps -p "$pid" -o comm= 2>/dev/null) (en ${cwd:-otra carpeta}). Ciérralo y vuelve a correr esto."
-    fi
-  done
-  for _ in $(seq 1 10); do lsof -tiTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 || break; sleep 1; done
-fi
-open "$HOME/Applications/Sí Sé.app"
-
-printf "\n\033[1;32m✓ ¡Listo! Sí Sé está en tu barra de menú (el globito de arriba a la derecha).\033[0m\n"
-echo "Se abre solo en tu navegador en unos segundos. Ya puedes cerrar Terminal."
-echo
-echo "• Para abrirlo después: busca “Sí Sé” en Spotlight (⌘ espacio), o activa “Abrir al iniciar sesión” en su menú."
-echo "• La primera vez, macOS te va a pedir activar “Sí Sé” en Acceso total al disco, para leer el chat que elijas."
-echo "• Para actualizar: cd ~/no-sabo && git pull && bash setup-mac.sh"
+( sleep 6 && open "http://localhost:$PORT" ) &
+exec npx next dev -p $PORT
