@@ -68,6 +68,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stopServer()
     }
 
+    // Opening the app again (Spotlight, Applications, Dock) while it's running: open the website,
+    // since the menu bar icon can be hidden (for example, behind the notch)
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if state == .ready {
+            openApp()
+        } else {
+            openWhenReady = true // pollUntilReady opens it as soon as it's up
+            if server == nil {
+                checkServing { up in
+                    if up {
+                        self.state = .ready
+                        self.openApp()
+                    } else {
+                        self.startServer()
+                    }
+                }
+            }
+        }
+        return false
+    }
+
     // MARK: server
 
     func startServer() {
