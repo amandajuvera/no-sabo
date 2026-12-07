@@ -1,6 +1,6 @@
 import "server-only";
-// Reads iMessages straight from the Mac's Messages database when No Sabo runs locally on a Mac.
-// Requires Full Disk Access for the app that runs No Sabo (usually Terminal).
+// Reads iMessages straight from the Mac's Messages database when Sí Sabo runs locally on a Mac.
+// Requires Full Disk Access for the app that runs Sí Sabo (usually Terminal).
 // Same logic as mac-sync/sync.mjs, kept in sync by hand.
 import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";

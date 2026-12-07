@@ -1,6 +1,6 @@
-# No Sabo
+# Sí Sabo
 
-**Aprende del español que ya hablas.** No Sabo is a Spanish coach for heritage speakers: people who grew up with Spanish at home, understand it well, and text family in it, but have gaps.
+**Aprende del español que ya hablas.** Sí Sabo is a Spanish coach for heritage speakers: people who grew up with Spanish at home, understand it well, and text family in it, but have gaps.
 
 It reads your iMessages with the person you text in Spanish (say, your mom), finds the words you reach for in English, the spellings that trip you up and the grammar you avoid, and turns them into two-minute lessons built from your own sentences. The whole app is in Spanish, for immersion.
 
@@ -13,13 +13,13 @@ git clone https://github.com/amandajuvera/no-sabo.git && cd no-sabo
 bash setup-mac.sh
 ```
 
-The script installs Postgres and dependencies, asks for your Anthropic API key, and installs **No Sabo.app** in your Applications folder. It's a menu bar app (a speech bubble at the top right of your screen): it starts No Sabo in the background and opens it in your browser. After setup you can close Terminal.
+The script installs Postgres and dependencies, asks for your Anthropic API key, and installs **Sí Sabo.app** in your Applications folder. It's a menu bar app (a speech bubble at the top right of your screen): it starts Sí Sabo in the background and opens it in your browser. After setup you can close Terminal.
 
-- **Open it later:** search "No Sabo" in Spotlight, or turn on **Abrir al iniciar sesión** in its menu so it starts when you log in.
-- **The menu:** Abrir No Sabo, Reiniciar, Abrir al iniciar sesión, Ver registro (log at `~/Library/Logs/NoSabo.log`), Salir de No Sabo.
+- **Open it later:** search "Sí Sabo" in Spotlight, or turn on **Abrir al iniciar sesión** in its menu so it starts when you log in.
+- **The menu:** Abrir Sí Sabo, Reiniciar, Abrir al iniciar sesión, Ver registro (log at `~/Library/Logs/NoSabo.log`), Salir de Sí Sabo.
 - **Update:** `cd ~/no-sabo && git pull && bash setup-mac.sh`
 
-**One permission:** the first time, macOS asks you to turn on **No Sabo** in Privacy & Security, under Full Disk Access, so the app can read Messages. Then choose **Reiniciar** in its menu. (The app is only rebuilt when its own code changes, because a rebuild makes macOS ask again.)
+**One permission:** the first time, macOS asks you to turn on **Sí Sabo** in Privacy & Security, under Full Disk Access, so the app can read Messages. Then choose **Reiniciar** in its menu. (The app is only rebuilt when its own code changes, because a rebuild makes macOS ask again.)
 
 Then, in the app:
 1. **Create your account.** Your chats, lessons and progress belong to your account. The first account on a Mac takes over anything imported before accounts existed.

@@ -19,7 +19,7 @@ export default function Home() {
             Aprende del español que ya hablas.
           </h1>
           <p className="max-w-md text-lg text-ink-soft">
-            No Sabo lee tus mensajes con tu familia, marca lo que se te complica y te da lecciones de dos minutos hechas
+            Sí Sabo lee tus mensajes con tu familia, marca lo que se te complica y te da lecciones de dos minutos hechas
             con tus propias frases.
           </p>
           <div className="flex flex-wrap gap-3">

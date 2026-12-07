@@ -1,5 +1,5 @@
-// No Sabo menu bar app.
-// Lives in the menu bar (no Dock icon), starts the No Sabo server in the background,
+// Sí Sabo menu bar app.
+// Lives in the menu bar (no Dock icon), starts the Sí Sabo server in the background,
 // opens it in the browser, and can start automatically when you log in.
 // Built by mac-app/build-app.sh with `swiftc`; no Xcode project needed.
 
@@ -42,10 +42,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "text.bubble.fill", accessibilityDescription: "No Sabo")
+            let image = NSImage(systemSymbolName: "text.bubble.fill", accessibilityDescription: "Sí Sabo")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "No Sabo"
+            button.toolTip = "Sí Sabo"
         }
         refreshMenu()
 
@@ -53,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             askForFullDiskAccess()
         }
 
-        // If No Sabo is already running (for example, started from Terminal), just use it
+        // If Sí Sabo is already running (for example, started from Terminal), just use it
         checkServing { up in
             if up {
                 self.state = .ready
@@ -174,8 +174,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func askForFullDiskAccess() {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "No Sabo necesita un permiso"
-        alert.informativeText = "Para leer el chat que elijas en Mensajes, activa “No Sabo” en Acceso total al disco. Después, cierra No Sabo desde la barra de menú y ábrelo otra vez."
+        alert.messageText = "Sí Sabo necesita un permiso"
+        alert.informativeText = "Para leer el chat que elijas en Mensajes, activa “Sí Sabo” en Acceso total al disco. Después, cierra Sí Sabo desde la barra de menú y ábrelo otra vez."
         alert.addButton(withTitle: "Abrir Configuración")
         alert.addButton(withTitle: "Ahora no")
         if alert.runModal() == .alertFirstButtonReturn {
@@ -188,7 +188,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var statusText: String {
         switch state {
         case .starting: return "Iniciando… (la primera vez tarda un poco)"
-        case .ready: return "No Sabo está corriendo"
+        case .ready: return "Sí Sabo está corriendo"
         case .stopped: return "Detenido"
         case .failed(let message): return message
         }
@@ -202,7 +202,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(status)
         menu.addItem(.separator())
 
-        let open = NSMenuItem(title: "Abrir No Sabo", action: #selector(openApp), keyEquivalent: "o")
+        let open = NSMenuItem(title: "Abrir Sí Sabo", action: #selector(openApp), keyEquivalent: "o")
         open.target = self
         open.isEnabled = state == .ready
         menu.addItem(open)
@@ -230,7 +230,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let quit = NSMenuItem(title: "Salir de No Sabo", action: #selector(quit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Salir de Sí Sabo", action: #selector(quit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "No Sabo.app" (the menu bar app) into ~/Applications.
+# Builds "Sí Sabo.app" (the menu bar app) into ~/Applications.
 #   bash mac-app/build-app.sh            # skips the build if nothing changed
 #   bash mac-app/build-app.sh --force    # always rebuild
 #
@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 HERE="$(pwd)"
 REPO="$(cd .. && pwd)"
-APP="$HOME/Applications/No Sabo.app"
+APP="$HOME/Applications/Sí Sabo.app"
 PLIST="$APP/Contents/Info.plist"
 
 [ "$(uname)" = "Darwin" ] || { echo "La app de la barra de menú solo funciona en macOS."; exit 1; }
@@ -39,12 +39,15 @@ iconutil -c icns "$BUILD/AppIcon.iconset" -o "$BUILD/AppIcon.icns"
 
 # Quit the running copy (it stops its server) before replacing it
 if pgrep -x NoSabo >/dev/null; then
-  osascript -e 'quit app "No Sabo"' >/dev/null 2>&1 || pkill -x NoSabo || true
+  osascript -e 'quit app "Sí Sabo"' >/dev/null 2>&1 || osascript -e 'quit app "No Sabo"' >/dev/null 2>&1 || true
   sleep 2
+  pkill -x NoSabo || true
 fi
 
 mkdir -p "$HOME/Applications"
 rm -rf "$APP"
+# The app used to be called "No Sabo": remove the old copy so there's only one
+rm -rf "$HOME/Applications/No Sabo.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BUILD/NoSabo" "$APP/Contents/MacOS/NoSabo"
 cp "$BUILD/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
@@ -54,8 +57,8 @@ cat > "$PLIST" << 'PLISTEOF'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>No Sabo</string>
-  <key>CFBundleDisplayName</key><string>No Sabo</string>
+  <key>CFBundleName</key><string>Sí Sabo</string>
+  <key>CFBundleDisplayName</key><string>Sí Sabo</string>
   <key>CFBundleIdentifier</key><string>app.nosabo.menubar</string>
   <key>CFBundleExecutable</key><string>NoSabo</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>

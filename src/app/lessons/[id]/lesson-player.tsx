@@ -14,7 +14,7 @@ const normalize = (s: string) =>
   s.toLowerCase().replace(/[¿?¡!.,;:"“”'’]/g, "").replace(/\s+/g, " ").trim();
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-// No Sabo's side of the conversation
+// Sí Sabo's side of the conversation
 function Coach({ children, tone, className = "" }: { children: React.ReactNode; tone?: "right" | "wrong" | "almost"; className?: string }) {
   const accent = tone === "right" ? "ring-2 ring-mint/50" : tone === "wrong" ? "ring-2 ring-coral/40" : tone === "almost" ? "ring-2 ring-marker" : "";
   return (
@@ -240,7 +240,7 @@ function ExerciseTurn({
 
       {sent !== null && <Mine className={verdict === "wrong" ? "nudge" : ""}>{sent}</Mine>}
 
-      {/* No Sabo answers */}
+      {/* Sí Sabo answers */}
       {verdict === "right" && (
         <Coach tone="right">
           <strong>¡Bien!</strong> {ex.explanation}

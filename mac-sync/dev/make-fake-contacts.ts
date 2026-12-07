@@ -1,4 +1,4 @@
-// Builds a fake macOS Contacts database (AddressBook-v22.abcddb) with the tables No Sabo reads,
+// Builds a fake macOS Contacts database (AddressBook-v22.abcddb) with the tables Sí Sabo reads,
 // matching the fake numbers in make-fake-chatdb.ts.
 //   npx tsx mac-sync/dev/make-fake-contacts.ts /tmp/contacts.abcddb
 import { DatabaseSync } from "node:sqlite";
