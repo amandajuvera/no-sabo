@@ -52,7 +52,7 @@ export const authVerification = pgTable("auth_verification", {
 
 // ---------- app data ----------
 
-// One row per person using Sí Sabo, linked to their account
+// One row per person using Sí Sé, linked to their account
 export const users = pgTable("users", {
   id: uuid().primaryKey().defaultRandom(),
   authUserId: text().unique().references(() => authUser.id, { onDelete: "cascade" }),

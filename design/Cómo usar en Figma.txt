@@ -1,0 +1,23 @@
+Sí Sé: design files for Figma
+
+HOW TO OPEN THEM IN FIGMA
+1. Open Figma and make a new design file.
+2. Drag the .svg files from this folder onto the canvas (or use File > Place image).
+   Each one becomes an editable frame: text stays real text, bubbles and buttons are shapes.
+3. Fonts: Bricolage Grotesque (headings) and Geist (body) are both built into Figma
+   (they're Google Fonts), so the text appears in the right fonts automatically.
+
+WHAT'S HERE
+- Pantallas/   Every screen of the app, from the real pages: Escritorio (1280 px wide) and Celular (390 px).
+               01 Inicio · 02 Crear cuenta · 03 Entrar · 04 Lecciones de hoy · 05 Chats · 06 Mi español
+               07-10 A lesson: the intro, a question, the answer, and the result.
+- Marca/       Logo (two versions) and the app icon (SVG to edit, PNG to look at).
+- Sistema de diseño.svg   Colors with hex codes, the type scale, and the building blocks
+               (bubbles, highlighter, buttons, fields, message box, tab bar).
+
+TIPS
+- Shapes and text come in as separate layers. Select a bubble and its text and press
+  Cmd+Option+G (Frame selection) to group them, or turn repeated pieces into components.
+- The text on the screens is sample content (the demo chat with "Mamá").
+- When you've changed something, send me a screenshot or the exported SVG/PNG and I'll
+  update the real app to match.

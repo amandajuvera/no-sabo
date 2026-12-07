@@ -1,0 +1,443 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="5325" viewBox="0 0 390 5325">
+<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2e4bdb" flood-opacity="0.18"/></filter></defs>
+<rect id="Fondo" width="390" height="5325" fill="#fbfbfe"/>
+<g id="Icono"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" x="20" y="24"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="div" d="M0,5276 H390 Q390,5276 390,5276 V5325 Q390,5325 390,5325 H0 Q0,5325 0,5325 V5276 Q0,5276 0,5276 Z" fill="oklab(0.999994 0.0000455678 0.0000200868 / 0.95)" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="summary" d="M352,20 H352 Q370,20 370,38 V38 Q370,56 352,56 H352 Q334,56 334,38 V38 Q334,20 352,20 Z" fill="rgb(28, 27, 58)"/>
+<line id="Línea" x1="20" y1="391.42" x2="370" y2="391.42" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="div" d="M175.45,462.92 H249.45 Q252.45,462.92 252.45,465.92 V465.92 Q252.45,468.92 249.45,468.92 H175.45 Q172.45,468.92 172.45,465.92 V465.92 Q172.45,462.92 175.45,462.92 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,451.92 H356 Q370,451.92 370,465.92 V465.92 Q370,479.92 356,479.92 H303.28 Q289.28,479.92 289.28,465.92 V465.92 Q289.28,451.92 303.28,451.92 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,491.92 H348.4 Q370,491.92 370,513.52 V547.27 Q370,553.67 363.6,553.67 H94.1 Q72.5,553.67 72.5,532.07 V513.52 Q72.5,491.92 94.1,491.92 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="526.3" width="73.16" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M94.1,581.67 H348.4 Q370,581.67 370,603.27 V637.02 Q370,643.42 363.6,643.42 H94.1 Q72.5,643.42 72.5,621.82 V603.27 Q72.5,581.67 94.1,581.67 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="225.88" y="594.77" width="73.16" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M168.25,762.42 H242.25 Q245.25,762.42 245.25,765.42 V765.42 Q245.25,768.42 242.25,768.42 H168.25 Q165.25,768.42 165.25,765.42 V765.42 Q165.25,762.42 168.25,762.42 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,762.42 H174.25 Q177.25,762.42 177.25,765.42 V765.42 Q177.25,768.42 174.25,768.42 H168.25 Q165.25,768.42 165.25,765.42 V765.42 Q165.25,762.42 168.25,762.42 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,751.42 H356 Q370,751.42 370,765.42 V765.42 Q370,779.42 356,779.42 H303.28 Q289.28,779.42 289.28,765.42 V765.42 Q289.28,751.42 303.28,751.42 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M138.56,791.42 H349.77 Q370,791.42 370,811.66 V825.49 Q370,831.89 363.6,831.89 H138.56 Q118.33,831.89 118.33,811.66 V811.66 Q118.33,791.42 138.56,791.42 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="253.23" y="804.52" width="93.83" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M94.1,859.89 H348.4 Q370,859.89 370,881.49 V915.24 Q370,921.64 363.6,921.64 H94.1 Q72.5,921.64 72.5,900.04 V881.49 Q72.5,859.89 94.1,859.89 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="160.61" y="872.99" width="30.89" height="14.82" rx="4.75" fill="#b8f0da"/>
+<path id="div" d="M175.45,1012.64 H249.45 Q252.45,1012.64 252.45,1015.64 V1015.64 Q252.45,1018.64 249.45,1018.64 H175.45 Q172.45,1018.64 172.45,1015.64 V1015.64 Q172.45,1012.64 175.45,1012.64 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,1001.64 H356 Q370,1001.64 370,1015.64 V1015.64 Q370,1029.64 356,1029.64 H303.28 Q289.28,1029.64 289.28,1015.64 V1015.64 Q289.28,1001.64 303.28,1001.64 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,1041.64 H348.4 Q370,1041.64 370,1063.24 V1096.99 Q370,1103.39 363.6,1103.39 H94.1 Q72.5,1103.39 72.5,1081.79 V1063.24 Q72.5,1041.64 94.1,1041.64 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="301.84" y="1054.74" width="41.67" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,1194.39 H249.45 Q252.45,1194.39 252.45,1197.39 V1197.39 Q252.45,1200.39 249.45,1200.39 H175.45 Q172.45,1200.39 172.45,1197.39 V1197.39 Q172.45,1194.39 175.45,1194.39 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,1183.39 H356 Q370,1183.39 370,1197.39 V1197.39 Q370,1211.39 356,1211.39 H303.28 Q289.28,1211.39 289.28,1197.39 V1197.39 Q289.28,1183.39 303.28,1183.39 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,1223.39 H348.4 Q370,1223.39 370,1244.99 V1278.74 Q370,1285.14 363.6,1285.14 H94.1 Q72.5,1285.14 72.5,1263.54 V1244.99 Q72.5,1223.39 94.1,1223.39 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="167.64" y="1236.49" width="65" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,1376.14 H249.45 Q252.45,1376.14 252.45,1379.14 V1379.14 Q252.45,1382.14 249.45,1382.14 H175.45 Q172.45,1382.14 172.45,1379.14 V1379.14 Q172.45,1376.14 175.45,1376.14 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,1365.14 H356 Q370,1365.14 370,1379.14 V1379.14 Q370,1393.14 356,1393.14 H303.28 Q289.28,1393.14 289.28,1379.14 V1379.14 Q289.28,1365.14 303.28,1365.14 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,1405.14 H348.4 Q370,1405.14 370,1426.74 V1481.77 Q370,1488.17 363.6,1488.17 H94.1 Q72.5,1488.17 72.5,1466.57 V1426.74 Q72.5,1405.14 94.1,1405.14 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="1439.52" width="205.94" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,1579.17 H249.45 Q252.45,1579.17 252.45,1582.17 V1582.17 Q252.45,1585.17 249.45,1585.17 H175.45 Q172.45,1585.17 172.45,1582.17 V1582.17 Q172.45,1579.17 175.45,1579.17 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,1568.17 H356 Q370,1568.17 370,1582.17 V1582.17 Q370,1596.17 356,1596.17 H303.28 Q289.28,1596.17 289.28,1582.17 V1582.17 Q289.28,1568.17 303.28,1568.17 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,1608.17 H348.4 Q370,1608.17 370,1629.77 V1663.52 Q370,1669.92 363.6,1669.92 H94.1 Q72.5,1669.92 72.5,1648.32 V1629.77 Q72.5,1608.17 94.1,1608.17 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="213.52" y="1621.27" width="76.64" height="14.82" rx="4.75" fill="#ffd84d"/>
+<line id="Línea" x1="20" y1="1835.81" x2="370" y2="1835.81" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="div" d="M168.25,1935.31 H242.25 Q245.25,1935.31 245.25,1938.31 V1938.31 Q245.25,1941.31 242.25,1941.31 H168.25 Q165.25,1941.31 165.25,1938.31 V1938.31 Q165.25,1935.31 168.25,1935.31 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,1935.31 H174.25 Q177.25,1935.31 177.25,1938.31 V1938.31 Q177.25,1941.31 174.25,1941.31 H168.25 Q165.25,1941.31 165.25,1938.31 V1938.31 Q165.25,1935.31 168.25,1935.31 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,1924.31 H356 Q370,1924.31 370,1938.31 V1938.31 Q370,1952.31 356,1952.31 H303.28 Q289.28,1952.31 289.28,1938.31 V1938.31 Q289.28,1924.31 303.28,1924.31 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M144.52,1964.31 H349.77 Q370,1964.31 370,1984.55 V1998.38 Q370,2004.78 363.6,2004.78 H144.52 Q124.28,2004.78 124.28,1984.55 V1984.55 Q124.28,1964.31 144.52,1964.31 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="153.97" y="1977.41" width="143.41" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M94.1,2032.78 H348.4 Q370,2032.78 370,2054.38 V2088.13 Q370,2094.53 363.6,2094.53 H94.1 Q72.5,2094.53 72.5,2072.93 V2054.38 Q72.5,2032.78 94.1,2032.78 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="275.09" y="2045.88" width="56.89" height="14.82" rx="4.75" fill="#ffd84d"/>
+<rect id="Marcador" x="86.94" y="2067.16" width="71.81" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M175.28,2122.53 H349.77 Q370,2122.53 370,2142.77 V2156.6 Q370,2163 363.6,2163 H175.28 Q155.05,2163 155.05,2142.77 V2142.77 Q155.05,2122.53 175.28,2122.53 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="184.73" y="2135.63" width="113" height="14.82" rx="4.75" fill="#b8f0da"/>
+<path id="div" d="M175.45,2254 H249.45 Q252.45,2254 252.45,2257 V2257 Q252.45,2260 249.45,2260 H175.45 Q172.45,2260 172.45,2257 V2257 Q172.45,2254 175.45,2254 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,2243 H356 Q370,2243 370,2257 V2257 Q370,2271 356,2271 H303.28 Q289.28,2271 289.28,2257 V2257 Q289.28,2243 303.28,2243 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,2283 H348.4 Q370,2283 370,2304.6 V2338.35 Q370,2344.75 363.6,2344.75 H94.1 Q72.5,2344.75 72.5,2323.15 V2304.6 Q72.5,2283 94.1,2283 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="2296.1" width="87.11" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M168.25,2463.75 H242.25 Q245.25,2463.75 245.25,2466.75 V2466.75 Q245.25,2469.75 242.25,2469.75 H168.25 Q165.25,2469.75 165.25,2466.75 V2466.75 Q165.25,2463.75 168.25,2463.75 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,2463.75 H174.25 Q177.25,2463.75 177.25,2466.75 V2466.75 Q177.25,2469.75 174.25,2469.75 H168.25 Q165.25,2469.75 165.25,2466.75 V2466.75 Q165.25,2463.75 168.25,2463.75 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,2452.75 H356 Q370,2452.75 370,2466.75 V2466.75 Q370,2480.75 356,2480.75 H303.28 Q289.28,2480.75 289.28,2466.75 V2466.75 Q289.28,2452.75 303.28,2452.75 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,2492.75 H348.4 Q370,2492.75 370,2514.35 V2548.1 Q370,2554.5 363.6,2554.5 H94.1 Q72.5,2554.5 72.5,2532.9 V2514.35 Q72.5,2492.75 94.1,2492.75 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="2505.85" width="112.27" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M236.06,2582.5 H349.77 Q370,2582.5 370,2602.73 V2616.57 Q370,2622.97 363.6,2622.97 H236.06 Q215.83,2622.97 215.83,2602.73 V2602.73 Q215.83,2582.5 236.06,2582.5 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="273.7" y="2595.6" width="81.86" height="14.82" rx="4.75" fill="#b8f0da"/>
+<path id="div" d="M175.45,2713.97 H249.45 Q252.45,2713.97 252.45,2716.97 V2716.97 Q252.45,2719.97 249.45,2719.97 H175.45 Q172.45,2719.97 172.45,2716.97 V2716.97 Q172.45,2713.97 175.45,2713.97 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,2702.97 H356 Q370,2702.97 370,2716.97 V2716.97 Q370,2730.97 356,2730.97 H303.28 Q289.28,2730.97 289.28,2716.97 V2716.97 Q289.28,2702.97 303.28,2702.97 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M137.25,2742.97 H349.77 Q370,2742.97 370,2763.2 V2777.04 Q370,2783.44 363.6,2783.44 H137.25 Q117.02,2783.44 117.02,2763.2 V2763.2 Q117.02,2742.97 137.25,2742.97 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="201.59" y="2756.07" width="125.77" height="14.82" rx="4.75" fill="#ffd84d"/>
+<line id="Línea" x1="20" y1="2949.33" x2="370" y2="2949.33" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="div" d="M168.25,3020.83 H242.25 Q245.25,3020.83 245.25,3023.83 V3023.83 Q245.25,3026.83 242.25,3026.83 H168.25 Q165.25,3026.83 165.25,3023.83 V3023.83 Q165.25,3020.83 168.25,3020.83 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,3020.83 H174.25 Q177.25,3020.83 177.25,3023.83 V3023.83 Q177.25,3026.83 174.25,3026.83 H168.25 Q165.25,3026.83 165.25,3023.83 V3023.83 Q165.25,3020.83 168.25,3020.83 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,3009.83 H356 Q370,3009.83 370,3023.83 V3023.83 Q370,3037.83 356,3037.83 H303.28 Q289.28,3037.83 289.28,3023.83 V3023.83 Q289.28,3009.83 303.28,3009.83 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,3049.83 H348.4 Q370,3049.83 370,3071.43 V3105.18 Q370,3111.58 363.6,3111.58 H94.1 Q72.5,3111.58 72.5,3089.98 V3071.43 Q72.5,3049.83 94.1,3049.83 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="132.47" y="3062.93" width="48.06" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M94.1,3139.58 H348.4 Q370,3139.58 370,3161.18 V3194.93 Q370,3201.33 363.6,3201.33 H94.1 Q72.5,3201.33 72.5,3179.73 V3161.18 Q72.5,3139.58 94.1,3139.58 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="98.89" y="3173.96" width="37.25" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M212.61,3229.33 H349.77 Q370,3229.33 370,3249.56 V3263.4 Q370,3269.8 363.6,3269.8 H212.61 Q192.38,3269.8 192.38,3249.56 V3249.56 Q192.38,3229.33 212.61,3229.33 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="206.81" y="3242.43" width="30.84" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M139.59,3297.8 H349.77 Q370,3297.8 370,3318.03 V3331.87 Q370,3338.27 363.6,3338.27 H139.59 Q119.36,3338.27 119.36,3318.03 V3318.03 Q119.36,3297.8 139.59,3297.8 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="252.64" y="3310.9" width="29.7" height="14.82" rx="4.75" fill="#b8f0da"/>
+<path id="div" d="M168.25,3457.27 H242.25 Q245.25,3457.27 245.25,3460.27 V3460.27 Q245.25,3463.27 242.25,3463.27 H168.25 Q165.25,3463.27 165.25,3460.27 V3460.27 Q165.25,3457.27 168.25,3457.27 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,3457.27 H174.25 Q177.25,3457.27 177.25,3460.27 V3460.27 Q177.25,3463.27 174.25,3463.27 H168.25 Q165.25,3463.27 165.25,3460.27 V3460.27 Q165.25,3457.27 168.25,3457.27 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,3446.27 H356 Q370,3446.27 370,3460.27 V3460.27 Q370,3474.27 356,3474.27 H303.28 Q289.28,3474.27 289.28,3460.27 V3460.27 Q289.28,3446.27 303.28,3446.27 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,3486.27 H348.4 Q370,3486.27 370,3507.87 V3541.62 Q370,3548.02 363.6,3548.02 H94.1 Q72.5,3548.02 72.5,3526.42 V3507.87 Q72.5,3486.27 94.1,3486.27 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="136.83" y="3499.37" width="35.63" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M94.1,3576.02 H348.4 Q370,3576.02 370,3597.62 V3631.37 Q370,3637.77 363.6,3637.77 H94.1 Q72.5,3637.77 72.5,3616.17 V3597.62 Q72.5,3576.02 94.1,3576.02 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="3610.4" width="35.63" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M139.61,3665.77 H349.77 Q370,3665.77 370,3686 V3699.83 Q370,3706.23 363.6,3706.23 H139.61 Q119.38,3706.23 119.38,3686 V3686 Q119.38,3665.77 139.61,3665.77 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="292.84" y="3678.87" width="44.69" height="14.82" rx="4.75" fill="#b8f0da"/>
+<path id="div" d="M175.45,3797.23 H249.45 Q252.45,3797.23 252.45,3800.23 V3800.23 Q252.45,3803.23 249.45,3803.23 H175.45 Q172.45,3803.23 172.45,3800.23 V3800.23 Q172.45,3797.23 175.45,3797.23 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,3786.23 H356 Q370,3786.23 370,3800.23 V3800.23 Q370,3814.23 356,3814.23 H303.28 Q289.28,3814.23 289.28,3800.23 V3800.23 Q289.28,3786.23 303.28,3786.23 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,3826.23 H348.4 Q370,3826.23 370,3847.83 V3881.58 Q370,3887.98 363.6,3887.98 H94.1 Q72.5,3887.98 72.5,3866.38 V3847.83 Q72.5,3826.23 94.1,3826.23 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="86.94" y="3839.34" width="51.56" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,3942.98 H249.45 Q252.45,3942.98 252.45,3945.98 V3945.98 Q252.45,3948.98 249.45,3948.98 H175.45 Q172.45,3948.98 172.45,3945.98 V3945.98 Q172.45,3942.98 175.45,3942.98 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,3931.98 H356 Q370,3931.98 370,3945.98 V3945.98 Q370,3959.98 356,3959.98 H303.28 Q289.28,3959.98 289.28,3945.98 V3945.98 Q289.28,3931.98 303.28,3931.98 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M186.72,3971.98 H349.77 Q370,3971.98 370,3992.22 V4006.05 Q370,4012.45 363.6,4012.45 H186.72 Q166.48,4012.45 166.48,3992.22 V3992.22 Q166.48,3971.98 186.72,3971.98 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="180.92" y="3985.09" width="64.73" height="14.82" rx="4.75" fill="#ffd84d"/>
+<line id="Línea" x1="20" y1="4207.73" x2="370" y2="4207.73" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="div" d="M168.25,4279.23 H242.25 Q245.25,4279.23 245.25,4282.23 V4282.23 Q245.25,4285.23 242.25,4285.23 H168.25 Q165.25,4285.23 165.25,4282.23 V4282.23 Q165.25,4279.23 168.25,4279.23 Z" fill="rgb(227, 228, 240)"/>
+<path id="div" d="M168.25,4279.23 H178.25 Q181.25,4279.23 181.25,4282.23 V4282.23 Q181.25,4285.23 178.25,4285.23 H168.25 Q165.25,4285.23 165.25,4282.23 V4282.23 Q165.25,4279.23 168.25,4279.23 Z" fill="rgb(21, 164, 122)"/>
+<path id="a" d="M303.28,4268.23 H356 Q370,4268.23 370,4282.23 V4282.23 Q370,4296.23 356,4296.23 H303.28 Q289.28,4296.23 289.28,4282.23 V4282.23 Q289.28,4268.23 303.28,4268.23 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,4308.23 H348.4 Q370,4308.23 370,4329.83 V4363.58 Q370,4369.98 363.6,4369.98 H94.1 Q72.5,4369.98 72.5,4348.38 V4329.83 Q72.5,4308.23 94.1,4308.23 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="122.64" y="4321.34" width="68.89" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="Burbuja (tuya)" d="M217.31,4397.98 H349.77 Q370,4397.98 370,4418.22 V4432.05 Q370,4438.45 363.6,4438.45 H217.31 Q197.08,4438.45 197.08,4418.22 V4418.22 Q197.08,4397.98 217.31,4397.98 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="286.67" y="4411.09" width="68.89" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,4529.45 H249.45 Q252.45,4529.45 252.45,4532.45 V4532.45 Q252.45,4535.45 249.45,4535.45 H175.45 Q172.45,4535.45 172.45,4532.45 V4532.45 Q172.45,4529.45 175.45,4529.45 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,4518.45 H356 Q370,4518.45 370,4532.45 V4532.45 Q370,4546.45 356,4546.45 H303.28 Q289.28,4546.45 289.28,4532.45 V4532.45 Q289.28,4518.45 303.28,4518.45 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M131.05,4558.45 H349.77 Q370,4558.45 370,4578.69 V4592.52 Q370,4598.92 363.6,4598.92 H131.05 Q110.81,4598.92 110.81,4578.69 V4578.69 Q110.81,4558.45 131.05,4558.45 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="150.59" y="4571.55" width="67.83" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="div" d="M175.45,4689.92 H249.45 Q252.45,4689.92 252.45,4692.92 V4692.92 Q252.45,4695.92 249.45,4695.92 H175.45 Q172.45,4695.92 172.45,4692.92 V4692.92 Q172.45,4689.92 175.45,4689.92 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,4678.92 H356 Q370,4678.92 370,4692.92 V4692.92 Q370,4706.92 356,4706.92 H303.28 Q289.28,4706.92 289.28,4692.92 V4692.92 Q289.28,4678.92 303.28,4678.92 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M204.89,4718.92 H349.77 Q370,4718.92 370,4739.16 V4752.99 Q370,4759.39 363.6,4759.39 H204.89 Q184.66,4759.39 184.66,4739.16 V4739.16 Q184.66,4718.92 204.89,4718.92 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="214.34" y="4732.02" width="75.28" height="14.82" rx="4.75" fill="#ffd84d"/>
+<line id="Línea" x1="20" y1="4925.28" x2="370" y2="4925.28" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="div" d="M175.45,4996.78 H249.45 Q252.45,4996.78 252.45,4999.78 V4999.78 Q252.45,5002.78 249.45,5002.78 H175.45 Q172.45,5002.78 172.45,4999.78 V4999.78 Q172.45,4996.78 175.45,4996.78 Z" fill="rgb(227, 228, 240)"/>
+<path id="a" d="M303.28,4985.78 H356 Q370,4985.78 370,4999.78 V4999.78 Q370,5013.78 356,5013.78 H303.28 Q289.28,5013.78 289.28,4999.78 V4999.78 Q289.28,4985.78 303.28,4985.78 Z" fill="rgb(28, 27, 58)"/>
+<path id="Burbuja (tuya)" d="M94.1,5025.78 H348.4 Q370,5025.78 370,5047.38 V5081.13 Q370,5087.53 363.6,5087.53 H94.1 Q72.5,5087.53 72.5,5065.93 V5047.38 Q72.5,5025.78 94.1,5025.78 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="162.83" y="5038.88" width="162.55" height="14.82" rx="4.75" fill="#ffd84d"/>
+<rect id="Marcador" x="86.94" y="5060.16" width="61.59" height="14.82" rx="4.75" fill="#ffd84d"/>
+<path id="form" d="M20,5179.53 H370 Q370,5179.53 370,5179.53 V5228.53 Q370,5228.53 370,5228.53 H20 Q20,5228.53 20,5228.53 V5179.53 Q20,5179.53 20,5179.53 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<text font-family="Bricolage Grotesque" font-size="23.2" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.7" x="56" y="46.03" xml:space="preserve">sí sé</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="31.92" y="5306.22" xml:space="preserve">Lecciones</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="159.44" y="5306.22" xml:space="preserve">Mi español</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="305.81" y="5306.22" xml:space="preserve">Chats</text>
+<text font-family="Bricolage Grotesque" font-size="14" font-weight="700" fill="rgb(255, 255, 255)" letter-spacing="-0.42" x="347.69" y="42.74" xml:space="preserve">A</text>
+<text font-family="Bricolage Grotesque" font-size="48" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-1.44" x="20" y="140.4" xml:space="preserve">Mi español</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="20" y="183.57" xml:space="preserve">Leímos</text>
+<text font-family="Geist" font-size="20" font-weight="700" fill="rgb(28, 27, 58)" x="90.81" y="183.57" xml:space="preserve">57</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="114.13" y="183.57" xml:space="preserve">de tus mensajes. Hay</text>
+<text font-family="Geist" font-size="20" font-weight="700" fill="rgb(28, 27, 58)" x="318.53" y="183.57" xml:space="preserve">18</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="20" y="211.07" xml:space="preserve">cosas</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="73.77" y="211.07" xml:space="preserve">por practicar</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="200.73" y="211.07" xml:space="preserve">y ya vas</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="20" y="238.57" xml:space="preserve">mejorando en</text>
+<text font-family="Geist" font-size="20" font-weight="700" fill="rgb(21, 164, 122)" x="149.48" y="238.57" xml:space="preserve">5</text>
+<text font-family="Geist" font-size="20" font-weight="400" fill="rgb(28, 27, 58)" x="162.91" y="238.57" xml:space="preserve">.</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="326.33" xml:space="preserve">Palabras que te faltaron</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="348.51" xml:space="preserve">Cuando cambiaste al inglés porque no te salía</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="372.51" xml:space="preserve">la palabra en español.</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="436.09" xml:space="preserve">Cómo decir “insurance”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="238.94" y="435.14" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="274.05" y="435.14" xml:space="preserve">2 veces</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="470.56" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="470.56" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="470.56" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="517.53" xml:space="preserve">creo q si, tengo que llamar el</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="538.81" xml:space="preserve">insurance</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="159.34" y="538.81" xml:space="preserve">para checar</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="194.36" y="570.31" xml:space="preserve">17 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="227.14" y="570.31" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="269.83" y="570.31" xml:space="preserve">llamar al seguro</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="607.28" xml:space="preserve">siii un empaste. y el</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="228.61" y="607.28" xml:space="preserve">insurance</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="298.28" y="607.28" xml:space="preserve">lo</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="628.56" xml:space="preserve">cubre casi todo</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="228.61" y="660.06" xml:space="preserve">20 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="266.13" y="660.06" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="308.81" y="660.06" xml:space="preserve">el seguro</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="707.59" xml:space="preserve">Cómo decir “appointment”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="738.64" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="55.11" y="738.64" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="86.17" y="738.64" xml:space="preserve">, y ya lo usaste bien</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="214.28" y="738.64" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="770.06" xml:space="preserve">15</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="770.06" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="770.06" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="133.52" y="817.03" xml:space="preserve">ma como se dice</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="255.97" y="817.03" xml:space="preserve">appointment</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="346.31" y="817.03" xml:space="preserve">?</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="264.86" y="848.53" xml:space="preserve">17 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="297.64" y="848.53" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="340.33" y="848.53" xml:space="preserve">cita</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="885.49" xml:space="preserve">tengo una</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="163.34" y="885.49" xml:space="preserve">cita</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="190.75" y="885.49" xml:space="preserve">con el dentista el</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="906.78" xml:space="preserve">jueves</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="295.28" y="938.28" xml:space="preserve">17 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(21, 164, 122)" x="328.06" y="938.28" xml:space="preserve">, ¡bien!</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="985.81" xml:space="preserve">Cómo decir “chills”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="200.28" y="984.86" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="235.39" y="984.86" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="1020.28" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="1020.28" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="1020.28" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1067.24" xml:space="preserve">me duele la garganta y tengo...</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="304.58" y="1067.24" xml:space="preserve">chills</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="342.77" y="1067.24" xml:space="preserve">?</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1088.53" xml:space="preserve">no se como decir</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="218.73" y="1120.03" xml:space="preserve">29 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="255.41" y="1120.03" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="298.09" y="1120.03" xml:space="preserve">escalofríos</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="1167.56" xml:space="preserve">Cómo decir “deadline”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="228.61" y="1166.61" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="263.72" y="1166.61" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="1202.03" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="1202.03" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="1202.03" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1248.99" xml:space="preserve">si tengo un</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="170.38" y="1248.99" xml:space="preserve">deadline</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="231.89" y="1248.99" xml:space="preserve">el viernes para</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1270.28" xml:space="preserve">mi proyecto</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="188.25" y="1301.78" xml:space="preserve">16 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="221.98" y="1301.78" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="264.67" y="1301.78" xml:space="preserve">fecha de entrega</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="1349.31" xml:space="preserve">Cómo decir “filling”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="203.23" y="1348.36" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="238.34" y="1348.36" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="1383.78" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="1383.78" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="1383.78" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1430.74" xml:space="preserve">ma el dentista dijo que necesito un...</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="1452.03" xml:space="preserve">the thing, o sea el... whatever</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="292.13" y="1452.03" xml:space="preserve">, para los</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1473.31" xml:space="preserve">dientes de atras</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="214.45" y="1504.81" xml:space="preserve">20 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="251.97" y="1504.81" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="294.66" y="1504.81" xml:space="preserve">un empaste</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="1552.34" xml:space="preserve">Cómo decir “front desk”</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="243.47" y="1551.39" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="278.58" y="1551.39" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="1586.81" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="1586.81" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="1586.81" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1633.78" xml:space="preserve">si alguien la dio al</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="216.25" y="1633.78" xml:space="preserve">front desk</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="289.41" y="1633.78" xml:space="preserve">gracias</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="1655.06" xml:space="preserve">a dios</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="215.41" y="1686.56" xml:space="preserve">18 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="249.14" y="1686.56" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="291.83" y="1686.56" xml:space="preserve">la recepción</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="1770.72" xml:space="preserve">Gramática</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="1792.9" xml:space="preserve">Construcciones que salieron un poquito</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="1816.9" xml:space="preserve">chuecas.</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="1880.48" xml:space="preserve">Subjuntivo después de cuando</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="1911.53" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="55.11" y="1911.53" xml:space="preserve">2 veces</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="104.64" y="1911.53" xml:space="preserve">, y ya lo usaste bien</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="232.75" y="1911.53" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="1942.95" xml:space="preserve">15</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="1942.95" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="1942.95" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="139.47" y="1989.92" xml:space="preserve">si</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="156.7" y="1989.92" xml:space="preserve">cuando llego a casa</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="296.63" y="1989.92" xml:space="preserve">le llamo</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="164.59" y="2021.42" xml:space="preserve">19 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="198.44" y="2021.42" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="241.13" y="2021.42" xml:space="preserve">cuando llegue a casa</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="2058.39" xml:space="preserve">tmb quiero ver a mi abuela</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="277.83" y="2058.39" xml:space="preserve">cuando</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="2079.67" xml:space="preserve">estoy alla</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="190.91" y="2111.17" xml:space="preserve">21 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="224.95" y="2111.17" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="267.64" y="2111.17" xml:space="preserve">cuando esté allá</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="170.23" y="2148.14" xml:space="preserve">si</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="187.47" y="2148.14" xml:space="preserve">cuando regrese</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="296.98" y="2148.14" xml:space="preserve">te aviso</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="291.27" y="2179.64" xml:space="preserve">28 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(21, 164, 122)" x="328.06" y="2179.64" xml:space="preserve">, ¡bien!</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="2227.17" xml:space="preserve">Género (el problema)</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="215" y="2226.22" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="250.11" y="2226.22" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="2261.64" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="2261.64" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="2261.64" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="2308.6" xml:space="preserve">la problema</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="173.3" y="2308.6" xml:space="preserve">es que hace mucho frio</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="2329.89" xml:space="preserve">en mi cuarto</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="217.81" y="2361.39" xml:space="preserve">19 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="251.66" y="2361.39" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="294.34" y="2361.39" xml:space="preserve">el problema</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="2408.92" xml:space="preserve">Pretérito vs. imperfecto</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="2439.97" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="55.11" y="2439.97" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="86.17" y="2439.97" xml:space="preserve">, y ya lo usaste bien</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="214.28" y="2439.97" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="2471.39" xml:space="preserve">15</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="2471.39" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="2471.39" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="2518.35" xml:space="preserve">cuando fui niña</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="198.45" y="2518.35" xml:space="preserve">siempre me gustaba</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="2539.64" xml:space="preserve">ir al aeropuerto con papa</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="191.2" y="2571.14" xml:space="preserve">22 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="228.19" y="2571.14" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="270.88" y="2571.14" xml:space="preserve">cuando era niña</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="231.02" y="2608.1" xml:space="preserve">si jaja</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="276.44" y="2608.1" xml:space="preserve">ya era hora</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="291.61" y="2639.61" xml:space="preserve">24 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(21, 164, 122)" x="328.06" y="2639.61" xml:space="preserve">, ¡bien!</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="2687.14" xml:space="preserve">Ser vs. estar</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="143.75" y="2686.19" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="178.86" y="2686.19" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="2721.61" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="2721.61" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="2721.61" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="132.2" y="2768.57" xml:space="preserve">si ya pero</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="204.33" y="2768.57" xml:space="preserve">soy muy cansada</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="326.61" y="2768.57" xml:space="preserve">jaja</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="174.92" y="2800.08" xml:space="preserve">16 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="208.66" y="2800.08" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="251.34" y="2800.08" xml:space="preserve">estoy muy cansada</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="2884.24" xml:space="preserve">Ortografía</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="2906.42" xml:space="preserve">Letras que suenan igual pero no se escriben</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="2930.42" xml:space="preserve">igual.</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="2994" xml:space="preserve">b vs. v</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="90.22" y="2993.05" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="125.33" y="2993.05" xml:space="preserve">3 veces</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="174.77" y="2993.05" xml:space="preserve">, y ya lo usaste bien</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="302.88" y="2993.05" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="3028.47" xml:space="preserve">15</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="3028.47" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="3028.47" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3075.43" xml:space="preserve">se me</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="135.2" y="3075.43" xml:space="preserve">olbido</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="179.78" y="3075.43" xml:space="preserve">mi laptop en la</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3096.71" xml:space="preserve">biblioteca y tube que regresar</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="250.63" y="3128.22" xml:space="preserve">18 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="284.36" y="3128.22" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="327.05" y="3128.22" xml:space="preserve">olvidó</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3165.18" xml:space="preserve">se me olbido mi laptop en la biblioteca</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3186.46" xml:space="preserve">y</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="101.63" y="3186.46" xml:space="preserve">tube</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="135.39" y="3186.46" xml:space="preserve">que regresar</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="259.78" y="3217.97" xml:space="preserve">18 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="293.52" y="3217.97" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="336.2" y="3217.97" xml:space="preserve">tuve</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="209.55" y="3254.93" xml:space="preserve">boy</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="236.91" y="3254.93" xml:space="preserve">a ver esta noche</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="264.84" y="3286.44" xml:space="preserve">21 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="298.89" y="3286.44" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="341.58" y="3286.44" xml:space="preserve">voy</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="134.55" y="3323.4" xml:space="preserve">escalofrios ok. si</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="255.38" y="3323.4" xml:space="preserve">voy</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="281.59" y="3323.4" xml:space="preserve">a hacer te</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="291.39" y="3354.91" xml:space="preserve">29 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(21, 164, 122)" x="328.06" y="3354.91" xml:space="preserve">, ¡bien!</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="3402.44" xml:space="preserve">s vs. c vs. z</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="3433.49" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="55.11" y="3433.49" xml:space="preserve">2 veces</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="104.64" y="3433.49" xml:space="preserve">, y ya lo usaste bien</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(21, 164, 122)" x="232.75" y="3433.49" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="3464.91" xml:space="preserve">15</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="3464.91" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="3464.91" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3511.87" xml:space="preserve">ay que</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="139.56" y="3511.87" xml:space="preserve">aser</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="171.7" y="3511.87" xml:space="preserve">una lista de cosas antes</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3533.15" xml:space="preserve">de salir</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="252.92" y="3564.66" xml:space="preserve">18 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="286.66" y="3564.66" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="329.34" y="3564.66" xml:space="preserve">hacer</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3601.62" xml:space="preserve">ma tienes la receta del pozole? quiero</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="3622.9" xml:space="preserve">aser</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="121.81" y="3622.9" xml:space="preserve">para mis amigas</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="249.59" y="3654.41" xml:space="preserve">25 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="286.66" y="3654.41" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="329.34" y="3654.41" xml:space="preserve">hacer</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="134.56" y="3691.37" xml:space="preserve">escalofrios ok. si voy a</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="295.58" y="3691.37" xml:space="preserve">hacer</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="336.78" y="3691.37" xml:space="preserve">te</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="291.39" y="3722.87" xml:space="preserve">29 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(21, 164, 122)" x="328.06" y="3722.87" xml:space="preserve">, ¡bien!</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="3770.4" xml:space="preserve">La h muda</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="124.13" y="3769.45" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="159.23" y="3769.45" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="3804.87" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="3804.87" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="3804.87" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="3851.84" xml:space="preserve">ay que</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="137.75" y="3851.84" xml:space="preserve">aser una lista de cosas antes</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="3873.12" xml:space="preserve">de salir</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="240.64" y="3904.62" xml:space="preserve">18 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="274.38" y="3904.62" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="317.06" y="3904.62" xml:space="preserve">hay que</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="3952.15" xml:space="preserve">ll vs. y</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="89.3" y="3951.2" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="124.41" y="3951.2" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="3950.62" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="3950.62" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="3950.62" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="183.66" y="3997.59" xml:space="preserve">yamame</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="244.91" y="3997.59" xml:space="preserve">cuando puedas</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="233.56" y="4029.09" xml:space="preserve">23 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="270.23" y="4029.09" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="312.92" y="4029.09" xml:space="preserve">llámame</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="4113.25" xml:space="preserve">Acentos que cambian la</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="4142.64" xml:space="preserve">palabra</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="4164.82" xml:space="preserve">Solo los que la convierten en otra palabra,</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="4188.82" xml:space="preserve">como esta / está.</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="4252.4" xml:space="preserve">esta vs. está</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="144.3" y="4251.45" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="179.41" y="4251.45" xml:space="preserve">2 veces</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="253.25" y="4286.87" xml:space="preserve">20</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="4286.87" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="4286.87" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="4333.84" xml:space="preserve">si lol</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="125.38" y="4333.84" xml:space="preserve">esta bien</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="190.78" y="4333.84" xml:space="preserve">pero no como tu</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="4355.12" xml:space="preserve">comida</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="232.86" y="4386.62" xml:space="preserve">16 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="266.59" y="4386.62" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="309.28" y="4386.62" xml:space="preserve">está bien</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="212.27" y="4423.59" xml:space="preserve">no mucho,</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="289.41" y="4423.59" xml:space="preserve">esta bien</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="229.08" y="4455.09" xml:space="preserve">20 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="266.59" y="4455.09" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="309.28" y="4455.09" xml:space="preserve">está bien</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="4502.62" xml:space="preserve">Acentos del pasado (llegue vs. llegué)</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="4537.67" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="55.11" y="4537.67" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="4537.09" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="4537.09" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="4537.09" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="126" y="4584.06" xml:space="preserve">ma</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="153.33" y="4584.06" xml:space="preserve">ya llegue</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="217.67" y="4584.06" xml:space="preserve">a casa de mi amiga</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="230.73" y="4615.56" xml:space="preserve">28 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.53" y="4615.56" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="310.22" y="4615.56" xml:space="preserve">ya llegué</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="4663.09" xml:space="preserve">mas vs. más</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="140.69" y="4662.14" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="175.8" y="4662.14" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="4697.56" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="4697.56" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="4697.56" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="199.84" y="4744.53" xml:space="preserve">si</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="217.08" y="4744.53" xml:space="preserve">mas tarde</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="288.88" y="4744.53" xml:space="preserve">les llamo</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="228.81" y="4776.03" xml:space="preserve">17 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="261.59" y="4776.03" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="304.28" y="4776.03" xml:space="preserve">más tarde</text>
+<text font-family="Bricolage Grotesque" font-size="30" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.9" x="20" y="4860.19" xml:space="preserve">Formalidad</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="4882.37" xml:space="preserve">Tú vs. usted, y sonar bien según con quién</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="4906.37" xml:space="preserve">hablas.</text>
+<text font-family="Geist" font-size="18" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="4969.95" xml:space="preserve">Escribirle a un profe (usted)</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="271.63" y="4969" xml:space="preserve">Salió</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="306.73" y="4969" xml:space="preserve">1 vez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="260.45" y="5004.42" xml:space="preserve">0</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="267.66" y="5004.42" xml:space="preserve">%</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(255, 255, 255)" x="303.28" y="5004.42" xml:space="preserve">Practicar</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="87.69" y="5051.39" xml:space="preserve">le escribo &quot;</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="165.56" y="5051.39" xml:space="preserve">hola profe me das mas</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(28, 27, 58)" x="89.67" y="5072.67" xml:space="preserve">tiempo?</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(255, 255, 255)" x="147.78" y="5072.67" xml:space="preserve">&quot;</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="5104.17" xml:space="preserve">27 nov</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="55.48" y="5104.17" xml:space="preserve">, mejor:</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="98.17" y="5104.17" xml:space="preserve">Estimada profesora, ¿sería posible tener más</text>
+<text font-family="Geist" font-size="12" font-weight="600" fill="rgb(28, 27, 58)" x="20" y="5120.17" xml:space="preserve">tiempo?</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="5221.75" xml:space="preserve">Borrar todos mis mensajes importados y resultados</text>
+</svg>

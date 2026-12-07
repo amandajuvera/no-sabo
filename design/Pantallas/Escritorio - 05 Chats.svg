@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2e4bdb" flood-opacity="0.18"/></filter></defs>
+<rect id="Fondo" width="1280" height="900" fill="#fbfbfe"/>
+<g id="Icono"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" x="324" y="24"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="summary" d="M938,20 H938 Q956,20 956,38 V38 Q956,56 938,56 H938 Q920,56 920,38 V38 Q920,20 938,20 Z" fill="rgb(28, 27, 58)"/>
+<path id="ul" d="M324,231.03 H956 Q956,231.03 956,231.03 V389.47 Q956,389.47 956,389.47 H324 Q324,389.47 324,389.47 V231.03 Q324,231.03 324,231.03 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<line id="Línea" x1="324" y1="310.25" x2="956" y2="310.25" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="span" d="M344,250.89 H344 Q364,250.89 364,270.89 V270.89 Q364,290.89 344,290.89 H344 Q324,290.89 324,270.89 V270.89 Q324,250.89 344,250.89 Z" fill="rgb(238, 240, 250)"/>
+<path id="Botón" d="M600.58,248.03 H674.3 Q697.16,248.03 697.16,270.89 V270.89 Q697.16,293.75 674.3,293.75 H600.58 Q577.72,293.75 577.72,270.89 V270.89 Q577.72,248.03 600.58,248.03 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1.5"/>
+<path id="span" d="M344,329.61 H344 Q364,329.61 364,349.61 V349.61 Q364,369.61 344,369.61 H344 Q324,369.61 324,349.61 V349.61 Q324,329.61 344,329.61 Z" fill="rgb(238, 240, 250)"/>
+<path id="Botón" d="M600.58,326.75 H674.3 Q697.16,326.75 697.16,349.61 V349.61 Q697.16,372.47 674.3,372.47 H600.58 Q577.72,372.47 577.72,349.61 V349.61 Q577.72,326.75 600.58,326.75 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1.5"/>
+<path id="ul" d="M324,476.98 H956 Q956,476.98 956,476.98 V554.98 Q956,554.98 956,554.98 H324 Q324,554.98 324,554.98 V476.98 Q324,476.98 324,476.98 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="span" d="M356,495.98 H356 Q376,495.98 376,515.98 V515.98 Q376,535.98 356,535.98 H356 Q336,535.98 336,515.98 V515.98 Q336,495.98 356,495.98 Z" fill="rgb(238, 240, 250)"/>
+<text font-family="Bricolage Grotesque" font-size="23.2" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.7" x="360" y="46.03" xml:space="preserve">sí sé</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="668.69" y="43.22" xml:space="preserve">Lecciones</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="761.11" y="43.22" xml:space="preserve">Mi español</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="858.58" y="43.22" xml:space="preserve">Chats</text>
+<text font-family="Bricolage Grotesque" font-size="14" font-weight="700" fill="rgb(255, 255, 255)" letter-spacing="-0.42" x="933.69" y="42.74" xml:space="preserve">A</text>
+<text font-family="Bricolage Grotesque" font-size="48" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-1.44" x="324" y="140.4" xml:space="preserve">Tus chats</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="176.62" xml:space="preserve">Sí Sé lee solo estos chats y los actualiza cada vez que abres la app.</text>
+<text font-family="Bricolage Grotesque" font-size="18" font-weight="700" fill="rgb(46, 75, 219)" letter-spacing="-0.54" x="336.98" y="276.68" xml:space="preserve">M</text>
+<text font-family="Geist" font-size="16" font-weight="600" fill="rgb(28, 27, 58)" x="380" y="266.48" xml:space="preserve">Mamá</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="380" y="288.11" xml:space="preserve">Actualizado hace 1 min</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(28, 27, 58)" x="600.11" y="276.04" xml:space="preserve">Actualizar</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="713.16" y="276.11" xml:space="preserve">Apagar automático</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="862.63" y="276.11" xml:space="preserve">Desconectar</text>
+<text font-family="Bricolage Grotesque" font-size="18" font-weight="700" fill="rgb(46, 75, 219)" letter-spacing="-0.54" x="339.05" y="355.4" xml:space="preserve">P</text>
+<text font-family="Geist" font-size="16" font-weight="600" fill="rgb(28, 27, 58)" x="380" y="345.2" xml:space="preserve">Prima Lupe</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="380" y="366.83" xml:space="preserve">Actualizado hace 1 min</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(28, 27, 58)" x="600.11" y="354.76" xml:space="preserve">Actualizar</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="713.16" y="354.83" xml:space="preserve">Apagar automático</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="862.63" y="354.83" xml:space="preserve">Desconectar</text>
+<text font-family="Bricolage Grotesque" font-size="24" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.72" x="324" y="456.87" xml:space="preserve">Agregar a alguien más</text>
+<text font-family="Bricolage Grotesque" font-size="18" font-weight="700" fill="rgb(46, 75, 219)" letter-spacing="-0.54" x="351.03" y="521.77" xml:space="preserve">S</text>
+<text font-family="Geist" font-size="16" font-weight="600" fill="rgb(28, 27, 58)" x="392" y="511.57" xml:space="preserve">Sofía Ramírez</text>
+<text font-family="Geist" font-size="12" font-weight="400" fill="rgb(91, 90, 122)" x="906.61" y="511.62" xml:space="preserve">29 nov</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="392" y="533.2" xml:space="preserve">this is a different chat, it must not be synced</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a58ea"/><stop offset="1" stop-color="#2440c4"/></linearGradient></defs>
+  <rect id="Fondo" x="100" y="100" width="824" height="824" rx="185" fill="url(#fondo)"/>
+  <path id="Globo" transform="translate(512 500) scale(17) translate(-16 -15.5)" d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#ffffff"/>
+  <rect id="Marcador" x="370" y="470" width="284" height="120" rx="26" fill="#ffd84d" transform="rotate(-4 512 530)"/>
+  <text id="Ñ" x="512" y="600" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="330" fill="#1c1b3a">ñ</text>
+</svg>

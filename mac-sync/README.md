@@ -1,8 +1,8 @@
-# Sí Sabo: Mac iMessage sync
+# Sí Sé: Mac iMessage sync
 
-Syncs **one chat you choose** (say, with your mom) from Messages on your Mac to Sí Sabo, automatically, every day. You set it up once, and after that you just keep texting.
+Syncs **one chat you choose** (say, with your mom) from Messages on your Mac to Sí Sé, automatically, every day. You set it up once, and after that you just keep texting.
 
-Your Mac already keeps every iMessage in a local database (`~/Library/Messages/chat.db`). This tool reads that file, picks out only the chat you chose, and sends new messages to Sí Sabo's `/api/ingest` endpoint.
+Your Mac already keeps every iMessage in a local database (`~/Library/Messages/chat.db`). This tool reads that file, picks out only the chat you chose, and sends new messages to Sí Sé's `/api/ingest` endpoint.
 
 ## Privacy
 - **Only the chat you pick leaves your Mac.** The `list` command shows your other chats' phone numbers locally so you can choose; nothing about them is sent.
@@ -19,7 +19,7 @@ Your Mac already keeps every iMessage in a local database (`~/Library/Messages/c
 **1. Give your terminal Full Disk Access.** Apple protects the Messages database, so no app can read it without your permission.
 System Settings → Privacy & Security → **Full Disk Access** → turn on **Terminal** (or iTerm, or the VS Code terminal you use). Restart the terminal afterwards.
 
-**2. Start Sí Sabo locally with a sync token.** In the project folder:
+**2. Start Sí Sé locally with a sync token.** In the project folder:
 ```bash
 echo "INGEST_TOKEN=$(openssl rand -hex 24)" >> .env.local
 npm run dev
@@ -64,7 +64,7 @@ This runs the sync every day at 9:07pm and logs to `~/.nosabo/sync.log`. Because
 | `Can't open the Messages database` | Full Disk Access is missing for your terminal (step 1). Restart the terminal after turning it on. |
 | `Server said 401` | The token doesn't match `INGEST_TOKEN` on the server. |
 | `Server said 503` | That server has no `INGEST_TOKEN`, so sync is turned off there. |
-| `Couldn't reach …` | Sí Sabo isn't running at that URL (`npm run dev`). |
+| `Couldn't reach …` | Sí Sé isn't running at that URL (`npm run dev`). |
 | Daily sync does nothing | Check `~/.nosabo/sync.log`. Usually `node` needs Full Disk Access (step 6). Your Mac also has to be awake at that time. |
 
 ## How it works

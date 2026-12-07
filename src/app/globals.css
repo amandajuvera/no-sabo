@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Sí Sabo: a text thread, marked up.
+/* Sí Sé: a text thread, marked up.
    Your messages are blue bubbles; mistakes get a highlighter swipe. */
 @theme inline {
   --color-paper: #fbfbfe;

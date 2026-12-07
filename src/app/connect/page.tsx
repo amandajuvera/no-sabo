@@ -28,8 +28,8 @@ async function Connect() {
         <h1 className="display text-5xl font-extrabold">{conns.length ? "Tus chats" : `Hola${firstName ? `, ${firstName}` : ""}`}</h1>
         <p className="max-w-lg text-ink-soft">
           {conns.length
-            ? "Sí Sabo lee solo estos chats y los actualiza cada vez que abres la app."
-            : "¿Con quién te escribes en español? Elige ese chat y Sí Sabo aprende de lo que ya escribes."}
+            ? "Sí Sé lee solo estos chats y los actualiza cada vez que abres la app."
+            : "¿Con quién te escribes en español? Elige ese chat y Sí Sé aprende de lo que ya escribes."}
         </p>
       </header>
 

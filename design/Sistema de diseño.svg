@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1560" viewBox="0 0 1200 1560">
+  <rect id="Fondo" width="1200" height="1560" fill="#fbfbfe"/>
+
+  <text x="80" y="110" font-family="Bricolage Grotesque" font-size="64" font-weight="800" letter-spacing="-1.9" fill="#1c1b3a">Sí Sé: sistema de diseño</text>
+  <text x="80" y="150" font-family="Geist" font-size="18" fill="#5b5a7a">Un hilo de mensajes, marcado con resaltador. Tus mensajes son burbujas azules; los errores llevan marcador amarillo.</text>
+
+  <!-- Colors -->
+  <text x="80" y="230" font-family="Bricolage Grotesque" font-size="30" font-weight="700" letter-spacing="-0.9" fill="#1c1b3a">Colores</text>
+  <g id="Colores" font-family="Geist">
+    <g id="Tinta"><rect x="80" y="255" width="160" height="110" rx="20" fill="#1c1b3a"/><text x="80" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Tinta</text><text x="80" y="414" font-size="14" fill="#5b5a7a">#1C1B3A · texto</text></g>
+    <g id="Azul mensaje"><rect x="260" y="255" width="160" height="110" rx="20" fill="#2e4bdb"/><text x="260" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Azul mensaje</text><text x="260" y="414" font-size="14" fill="#5b5a7a">#2E4BDB · tus burbujas</text></g>
+    <g id="Marcador"><rect x="440" y="255" width="160" height="110" rx="20" fill="#ffd84d"/><text x="440" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Marcador</text><text x="440" y="414" font-size="14" fill="#5b5a7a">#FFD84D · errores</text></g>
+    <g id="Menta"><rect x="620" y="255" width="160" height="110" rx="20" fill="#15a47a"/><text x="620" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Menta</text><text x="620" y="414" font-size="14" fill="#5b5a7a">#15A47A · correcto</text></g>
+    <g id="Coral"><rect x="800" y="255" width="160" height="110" rx="20" fill="#e5483d"/><text x="800" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Coral</text><text x="800" y="414" font-size="14" fill="#5b5a7a">#E5483D · casi</text></g>
+    <g id="Nube"><rect x="980" y="255" width="140" height="110" rx="20" fill="#eef0fa" stroke="#e3e4f0"/><text x="980" y="392" font-size="16" font-weight="600" fill="#1c1b3a">Nube</text><text x="980" y="414" font-size="14" fill="#5b5a7a">#EEF0FA · Sí Sé</text></g>
+    <text x="80" y="450" font-size="14" fill="#5b5a7a">Fondo #FBFBFE · Línea #E3E4F0 · Tinta suave #5B5A7A · Marcador correcto #B8F0DA</text>
+  </g>
+
+  <!-- Type -->
+  <text x="80" y="540" font-family="Bricolage Grotesque" font-size="30" font-weight="700" letter-spacing="-0.9" fill="#1c1b3a">Tipografía</text>
+  <g id="Tipografía" fill="#1c1b3a">
+    <text x="80" y="630" font-family="Bricolage Grotesque" font-size="76" font-weight="800" letter-spacing="-2.3">Aprende del español</text>
+    <text x="80" y="660" font-family="Geist" font-size="14" fill="#5b5a7a">Bricolage Grotesque ExtraBold · 76 / 56 / 48 px · interlineado 0.98 · espaciado −3%</text>
+    <text x="80" y="720" font-family="Bricolage Grotesque" font-size="30" font-weight="700" letter-spacing="-0.9">Palabras que te faltaron</text>
+    <text x="80" y="748" font-family="Geist" font-size="14" fill="#5b5a7a">Bricolage Grotesque Bold · 30 / 24 / 20 px · subtítulos</text>
+    <text x="80" y="800" font-family="Geist" font-size="18">Sí Sé lee tus mensajes con tu familia y te da lecciones de dos minutos.</text>
+    <text x="80" y="828" font-family="Geist" font-size="14" fill="#5b5a7a">Geist Regular · 18 / 16 / 14 / 12 px · texto · semibold 600 para botones y nombres</text>
+  </g>
+
+  <!-- Components -->
+  <text x="80" y="920" font-family="Bricolage Grotesque" font-size="30" font-weight="700" letter-spacing="-0.9" fill="#1c1b3a">Componentes</text>
+
+  <g id="Burbuja (Sí Sé)">
+    <path d="M102,960 H440 Q462,960 462,982 V1004 Q462,1026 440,1026 H86 Q80,1026 80,1020 V982 Q80,960 102,960 Z" fill="#eef0fa"/>
+    <text x="96" y="999" font-family="Geist" font-size="16" fill="#1c1b3a">¿Cómo se dice “deadline” en español?</text>
+  </g>
+  <text x="80" y="1050" font-family="Geist" font-size="13" fill="#5b5a7a">Burbuja de Sí Sé · radio 22, esquina inferior izquierda 6</text>
+
+  <g id="Burbuja (tuya) con marcador">
+    <path d="M622,960 H1088 Q1110,960 1110,982 V1020 Q1110,1026 1104,1026 H622 Q600,1026 600,1004 V982 Q600,960 622,960 Z" fill="#2e4bdb"/>
+    <text x="616" y="999" font-family="Geist" font-size="16" fill="#ffffff">si tengo un</text>
+    <rect id="Marcador" x="703" y="983" width="80" height="22" rx="5" fill="#ffd84d"/>
+    <text x="707" y="999" font-family="Geist" font-size="16" fill="#1c1b3a">deadline</text>
+    <text x="789" y="999" font-family="Geist" font-size="16" fill="#ffffff">el viernes para mi proyecto</text>
+  </g>
+  <text x="600" y="1050" font-family="Geist" font-size="13" fill="#5b5a7a">Tu burbuja · esquina inferior derecha 6 · marcador: 78% de alto, radio 0.25em</text>
+
+  <g id="Respuesta (opción)">
+    <path d="M102,1090 H300 Q322,1090 322,1112 V1150 Q322,1156 316,1156 H102 Q80,1156 80,1134 V1112 Q80,1090 102,1090 Z" fill="#ffffff" stroke="#e3e4f0" stroke-width="1.5"/>
+    <text x="98" y="1129" font-family="Geist" font-size="16" fill="#1c1b3a">fecha de entrega</text>
+  </g>
+  <text x="80" y="1180" font-family="Geist" font-size="13" fill="#5b5a7a">Respuesta que puedes tocar</text>
+
+  <g id="Botón principal"><rect x="380" y="1090" width="150" height="48" rx="24" fill="#2e4bdb"/><text x="455" y="1120" text-anchor="middle" font-family="Geist" font-size="15" font-weight="600" fill="#ffffff">Practicar</text></g>
+  <g id="Botón secundario"><rect x="550" y="1090" width="170" height="48" rx="24" fill="#ffffff" stroke="#e3e4f0" stroke-width="1.5"/><text x="635" y="1120" text-anchor="middle" font-family="Geist" font-size="15" font-weight="600" fill="#1c1b3a">Ya tengo cuenta</text></g>
+  <g id="Píldora"><rect x="740" y="1100" width="92" height="28" rx="14" fill="#1c1b3a"/><text x="786" y="1119" text-anchor="middle" font-family="Geist" font-size="12" font-weight="600" fill="#ffffff">Empezar</text></g>
+  <text x="380" y="1180" font-family="Geist" font-size="13" fill="#5b5a7a">Botones: píldora completa · 15px semibold</text>
+
+  <g id="Campo"><rect x="80" y="1220" width="320" height="50" rx="16" fill="#ffffff" stroke="#e3e4f0" stroke-width="1.5"/><text x="96" y="1250" font-family="Geist" font-size="16" fill="#9a99b5">Correo</text></g>
+  <g id="Caja de mensaje">
+    <rect x="430" y="1220" width="420" height="50" rx="25" fill="#ffffff" stroke="#2e4bdb" stroke-width="1.5"/>
+    <text x="450" y="1250" font-family="Geist" font-size="16" fill="#9a99b5">Escribe la respuesta</text>
+    <rect x="760" y="1226" width="84" height="38" rx="19" fill="#2e4bdb"/><text x="802" y="1250" text-anchor="middle" font-family="Geist" font-size="14" font-weight="600" fill="#ffffff">Enviar</text>
+  </g>
+  <g id="Dominio">
+    <rect x="880" y="1240" width="80" height="6" rx="3" fill="#e3e4f0"/><rect x="880" y="1240" width="28" height="6" rx="3" fill="#15a47a"/>
+    <text x="970" y="1248" font-family="Geist" font-size="12" fill="#5b5a7a">35%</text>
+  </g>
+  <text x="80" y="1300" font-family="Geist" font-size="13" fill="#5b5a7a">Campo · caja de mensaje (respuestas escritas) · barra de dominio</text>
+
+  <g id="Avatar"><circle cx="100" cy="1360" r="20" fill="#eef0fa"/><text x="100" y="1367" text-anchor="middle" font-family="Bricolage Grotesque" font-size="18" font-weight="700" fill="#2e4bdb">M</text></g>
+  <g id="Progreso de la lección">
+    <circle cx="160" cy="1360" r="5" fill="#15a47a"/><circle cx="176" cy="1360" r="5" fill="#15a47a"/><circle cx="192" cy="1360" r="5" fill="#e3e4f0"/><circle cx="208" cy="1360" r="5" fill="#e3e4f0"/>
+  </g>
+  <g id="Barra de pestañas (celular)">
+    <rect x="260" y="1330" width="390" height="56" fill="#ffffff" stroke="#e3e4f0"/>
+    <text x="325" y="1363" text-anchor="middle" font-family="Geist" font-size="14" font-weight="500" fill="#5b5a7a">Lecciones</text>
+    <text x="455" y="1363" text-anchor="middle" font-family="Geist" font-size="14" font-weight="500" fill="#5b5a7a">Mi español</text>
+    <text x="585" y="1363" text-anchor="middle" font-family="Geist" font-size="14" font-weight="500" fill="#5b5a7a">Chats</text>
+  </g>
+  <text x="80" y="1420" font-family="Geist" font-size="13" fill="#5b5a7a">Avatar · progreso de la lección · barra de pestañas en el celular</text>
+
+  <text x="80" y="1500" font-family="Geist" font-size="14" fill="#5b5a7a">Principios: lo memorable es el marcador; todo lo demás, tranquilo. Columna angosta (máx. 672 px), alineada a la izquierda. Sin mayúsculas en etiquetas.</text>
+</svg>

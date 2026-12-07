@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="120" viewBox="0 0 420 120">
+  <g id="Símbolo" transform="translate(10 12) scale(3)">
+    <path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"/>
+    <text x="16" y="19.6" text-anchor="middle" font-family="Bricolage Grotesque" font-size="15" font-weight="800" fill="#ffffff">ñ</text>
+  </g>
+  <text id="Nombre" x="120" y="86" font-family="Bricolage Grotesque" font-size="72" font-weight="800" letter-spacing="-2.16" fill="#1c1b3a">sí sé</text>
+</svg>

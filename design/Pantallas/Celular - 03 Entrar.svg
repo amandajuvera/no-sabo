@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2e4bdb" flood-opacity="0.18"/></filter></defs>
+<rect id="Fondo" width="390" height="844" fill="#fbfbfe"/>
+<g id="Icono"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" x="20" y="20"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="Campo" d="M36,245.03 H354 Q370,245.03 370,261.03 V279.03 Q370,295.03 354,295.03 H36 Q20,295.03 20,279.03 V261.03 Q20,245.03 36,245.03 Z" fill="rgb(255, 255, 255)" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="Campo" d="M36,337.03 H354 Q370,337.03 370,353.03 V371.03 Q370,387.03 354,387.03 H36 Q20,387.03 20,371.03 V353.03 Q20,337.03 36,337.03 Z" fill="rgb(255, 255, 255)" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="Botón" d="M43.4,403.03 H346.6 Q370,403.03 370,426.43 V426.43 Q370,449.83 346.6,449.83 H43.4 Q20,449.83 20,426.43 V426.43 Q20,403.03 43.4,403.03 Z" fill="rgb(46, 75, 219)"/>
+<text font-family="Bricolage Grotesque" font-size="23.2" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.7" x="56" y="42.03" xml:space="preserve">sí sé</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="329.55" y="39.22" xml:space="preserve">Entrar</text>
+<text font-family="Bricolage Grotesque" font-size="48" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-1.44" x="20" y="148.4" xml:space="preserve">Qué gusto verte</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(91, 90, 122)" x="20" y="180.62" xml:space="preserve">Entra para seguir con tus lecciones.</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(28, 27, 58)" x="20" y="234.25" xml:space="preserve">Correo</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(28, 27, 58)" x="20" y="326.25" xml:space="preserve">Contraseña</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(255, 255, 255)" x="172.42" y="431.04" xml:space="preserve">Entrar</text>
+<text font-family="Geist" font-size="14" font-weight="400" fill="rgb(91, 90, 122)" x="99.72" y="481.05" xml:space="preserve">¿Primera vez?</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(46, 75, 219)" x="193.77" y="481.05" xml:space="preserve">Crea tu cuenta</text>
+</svg>

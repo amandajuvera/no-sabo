@@ -16,12 +16,12 @@ export function Wordmark() {
   return (
     <span className="flex items-center gap-2">
       <Logo />
-      <span className="display text-[1.45rem] font-extrabold whitespace-nowrap">sí sabo</span>
+      <span className="display text-[1.45rem] font-extrabold whitespace-nowrap">sí sé</span>
     </span>
   );
 }
 
-// A message with one part highlighted, the way Sí Sabo marks up your texts
+// A message with one part highlighted, the way Sí Sé marks up your texts
 export function Marked({ body, span, right }: { body: string; span: string; right?: boolean }) {
   const i = span ? body.indexOf(span) : -1;
   if (i < 0) return <>{body}</>;

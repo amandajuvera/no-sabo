@@ -1,6 +1,6 @@
 #!/bin/bash
-# One-command setup and update for Sí Sabo on a Mac. Installs everything and puts the
-# Sí Sabo app in ~/Applications; it lives in the menu bar and starts Sí Sabo for you.
+# One-command setup and update for Sí Sé on a Mac. Installs everything and puts the
+# Sí Sé app in ~/Applications; it lives in the menu bar and starts Sí Sé for you.
 #
 #   bash setup-mac.sh          # install or update, then open the menu bar app
 #   DEV=1 bash setup-mac.sh    # developers: run in this Terminal window with live reload
@@ -68,9 +68,9 @@ npm run db:migrate
 # ---- start the app ----
 if [ "${DEV:-}" = "1" ]; then
   # Development mode: runs here, reloads on code changes, slower pages
-  step "Iniciando Sí Sabo (modo desarrollo) en http://localhost:$PORT"
+  step "Iniciando Sí Sé (modo desarrollo) en http://localhost:$PORT"
   if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
-    die "Ya hay algo corriendo en el puerto $PORT. Sal de Sí Sabo en la barra de menú y vuelve a correr esto."
+    die "Ya hay algo corriendo en el puerto $PORT. Sal de Sí Sé en la barra de menú y vuelve a correr esto."
   fi
   ( sleep 6 && open "http://localhost:$PORT" ) &
   exec npx next dev -p $PORT
@@ -79,17 +79,17 @@ fi
 step "Preparando la versión rápida"
 ./mac-app/build-web.sh
 
-step "Instalando la app Sí Sabo (barra de menú)"
+step "Instalando la app Sí Sé (barra de menú)"
 ./mac-app/build-app.sh
 
 if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1 && ! pgrep -x NoSabo >/dev/null; then
-  die "Ya hay algo corriendo en el puerto $PORT (¿una ventana vieja de Sí Sabo en Terminal?). Ciérrala con Ctrl+C y vuelve a correr esto."
+  die "Ya hay algo corriendo en el puerto $PORT (¿una ventana vieja de Sí Sé en Terminal?). Ciérrala con Ctrl+C y vuelve a correr esto."
 fi
-open "$HOME/Applications/Sí Sabo.app"
+open "$HOME/Applications/Sí Sé.app"
 
-printf "\n\033[1;32m✓ ¡Listo! Sí Sabo está en tu barra de menú (el globito de arriba a la derecha).\033[0m\n"
+printf "\n\033[1;32m✓ ¡Listo! Sí Sé está en tu barra de menú (el globito de arriba a la derecha).\033[0m\n"
 echo "Se abre solo en tu navegador en unos segundos. Ya puedes cerrar Terminal."
 echo
-echo "• Para abrirlo después: busca “Sí Sabo” en Spotlight (⌘ espacio), o activa “Abrir al iniciar sesión” en su menú."
-echo "• La primera vez, macOS te va a pedir activar “Sí Sabo” en Acceso total al disco, para leer el chat que elijas."
+echo "• Para abrirlo después: busca “Sí Sé” en Spotlight (⌘ espacio), o activa “Abrir al iniciar sesión” en su menú."
+echo "• La primera vez, macOS te va a pedir activar “Sí Sé” en Acceso total al disco, para leer el chat que elijas."
 echo "• Para actualizar: cd ~/no-sabo && git pull && bash setup-mac.sh"

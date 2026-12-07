@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2e4bdb" flood-opacity="0.18"/></filter></defs>
+<rect id="Fondo" width="390" height="844" fill="#fbfbfe"/>
+<g id="Icono"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" x="20" y="24"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="div" d="M0,795 H390 Q390,795 390,795 V844 Q390,844 390,844 H0 Q0,844 0,844 V795 Q0,795 0,795 Z" fill="oklab(0.999994 0.0000455678 0.0000200868 / 0.95)" stroke="rgb(227, 228, 240)" stroke-width="1"/>
+<path id="summary" d="M352,20 H352 Q370,20 370,38 V38 Q370,56 352,56 H352 Q334,56 334,38 V38 Q334,20 352,20 Z" fill="rgb(28, 27, 58)"/>
+<g id="Icono"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" x="28" y="100"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="rgb(91, 90, 122)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></g>
+<path id="span" d="M337,105 H337 Q342,105 342,110 V110 Q342,115 337,115 H337 Q332,115 332,110 V110 Q332,105 337,105 Z" fill="rgb(21, 164, 122)"/>
+<path id="span" d="M351,105 H351 Q356,105 356,110 V110 Q356,115 351,115 H351 Q346,115 346,110 V110 Q346,105 351,105 Z" fill="rgb(21, 164, 122)"/>
+<path id="span" d="M365,105 H365 Q370,105 370,110 V110 Q370,115 365,115 H365 Q360,115 360,110 V110 Q360,105 365,105 Z" fill="rgb(21, 164, 122)"/>
+<g id="Icono"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" x="20" y="247"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="Burbuja (Sí Sé)" d="M75.6,160 H329.9 Q351.5,160 351.5,181.6 V253.4 Q351.5,275 329.9,275 H60.4 Q54,275 54,268.6 V181.6 Q54,160 75.6,160 Z" fill="rgb(238, 240, 250)"/>
+<g id="Icono"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" x="20" y="322.97"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="Burbuja (Sí Sé)" d="M75.6,287 H329.9 Q351.5,287 351.5,308.6 V329.37 Q351.5,350.97 329.9,350.97 H60.4 Q54,350.97 54,344.57 V308.6 Q54,287 75.6,287 Z" fill="rgb(238, 240, 250)"/>
+<path id="Botón" d="M223.34,378.97 H346.6 Q370,378.97 370,402.37 V402.37 Q370,425.77 346.6,425.77 H223.34 Q199.94,425.77 199.94,402.37 V402.37 Q199.94,378.97 223.34,378.97 Z" fill="rgb(36, 64, 196)"/>
+<text font-family="Bricolage Grotesque" font-size="23.2" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.7" x="56" y="46.03" xml:space="preserve">sí sé</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="31.92" y="825.22" xml:space="preserve">Lecciones</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="159.44" y="825.22" xml:space="preserve">Mi español</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="305.81" y="825.22" xml:space="preserve">Chats</text>
+<text font-family="Bricolage Grotesque" font-size="14" font-weight="700" fill="rgb(255, 255, 255)" letter-spacing="-0.42" x="347.69" y="42.74" xml:space="preserve">A</text>
+<text font-family="Bricolage Grotesque" font-size="24" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.72" x="72" y="117.63" xml:space="preserve">mas vs. más</text>
+<text font-family="Bricolage Grotesque" font-size="24" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.72" x="69.19" y="188.99" xml:space="preserve">Casi. Lo repasamos</text>
+<text font-family="Bricolage Grotesque" font-size="24" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.72" x="69.19" y="212.51" xml:space="preserve">pronto.</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="69.19" y="237.22" xml:space="preserve">1</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="75.34" y="237.22" xml:space="preserve">de</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="101.69" y="237.22" xml:space="preserve">3</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="111.5" y="237.22" xml:space="preserve">bien.</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="149.94" y="237.22" xml:space="preserve">Dominio: de 0% a 0%. Lo</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="69.19" y="259.61" xml:space="preserve">repasamos mañana.</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="69.19" y="313.18" xml:space="preserve">La próxima vez que le escribas a</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="69.19" y="335.57" xml:space="preserve">Mamá, intenta usar “más tarde”.</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(255, 255, 255)" x="222.33" y="406.98" xml:space="preserve">Siguiente lección</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1026" viewBox="0 0 1280 1026">
+<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#2e4bdb" flood-opacity="0.18"/></filter></defs>
+<rect id="Fondo" width="1280" height="1026" fill="#fbfbfe"/>
+<g id="Icono"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" x="324" y="20"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="Botón" d="M347.4,400.22 H439.52 Q462.92,400.22 462.92,423.62 V423.62 Q462.92,447.02 439.52,447.02 H347.4 Q324,447.02 324,423.62 V423.62 Q324,400.22 347.4,400.22 Z" fill="rgb(46, 75, 219)"/>
+<path id="Botón" d="M498.32,400.22 H613.15 Q636.55,400.22 636.55,423.62 V423.62 Q636.55,447.02 613.15,447.02 H498.32 Q474.92,447.02 474.92,423.62 V423.62 Q474.92,400.22 498.32,400.22 Z" fill="none" stroke="rgb(227, 228, 240)" stroke-width="1.5"/>
+<path id="div" d="M356,495.02 H924 Q956,495.02 956,527.02 V725.75 Q956,757.75 924,757.75 H356 Q324,757.75 324,725.75 V527.02 Q324,495.02 356,495.02 Z" fill="rgb(255, 255, 255)" filter="url(#sombra)"/>
+<path id="span" d="M368,523.02 H368 Q384,523.02 384,539.02 V539.02 Q384,555.02 368,555.02 H368 Q352,555.02 352,539.02 V539.02 Q352,523.02 368,523.02 Z" fill="rgb(238, 240, 250)"/>
+<path id="Burbuja (Sí Sé)" d="M372.79,573.02 H492.88 Q513.67,573.02 513.67,593.8 V593.8 Q513.67,614.59 492.88,614.59 H358.4 Q352,614.59 352,608.19 V593.8 Q352,573.02 372.79,573.02 Z" fill="rgb(238, 240, 250)"/>
+<path id="Burbuja (tuya)" d="M733.62,624.59 H907.21 Q928,624.59 928,645.38 V659.77 Q928,666.17 921.6,666.17 H733.62 Q712.83,666.17 712.83,645.38 V645.38 Q712.83,624.59 733.62,624.59 Z" fill="rgb(46, 75, 219)"/>
+<rect id="Marcador" x="794.59" y="636.96" width="50.38" height="16.38" rx="5.25" fill="#ffd84d"/>
+<g id="Icono"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" x="352" y="703.75"><path d="M16 3C8.8 3 3 8 3 14.3c0 3.6 1.9 6.8 4.9 8.9L6.6 28.4c-.2.6.5 1.1 1 .7l5.4-3.4c1 .2 2 .3 3 .3 7.2 0 13-5 13-11.7S23.2 3 16 3z" fill="#2e4bdb"></path><text x="16" y="19.6" text-anchor="middle" font-size="15" font-weight="800" fill="white" font-family="Bricolage Grotesque">ñ</text></svg></g>
+<path id="Burbuja (Sí Sé)" d="M406.79,688.17 H813.6 Q834.39,688.17 834.39,708.96 V708.96 Q834.39,729.75 813.6,729.75 H392.4 Q386,729.75 386,723.35 V708.96 Q386,688.17 406.79,688.17 Z" fill="rgb(238, 240, 250)"/>
+<text font-family="Bricolage Grotesque" font-size="23.2" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-0.7" x="360" y="42.03" xml:space="preserve">sí sé</text>
+<text font-family="Geist" font-size="14" font-weight="500" fill="rgb(91, 90, 122)" x="915.55" y="39.22" xml:space="preserve">Entrar</text>
+<text font-family="Bricolage Grotesque" font-size="73.6" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-2.21" x="324" y="186.4" xml:space="preserve">Aprende del español</text>
+<text font-family="Bricolage Grotesque" font-size="73.6" font-weight="800" fill="rgb(28, 27, 58)" letter-spacing="-2.21" x="324" y="258.51" xml:space="preserve">que ya hablas.</text>
+<text font-family="Geist" font-size="18" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="312.39" xml:space="preserve">Sí Sé lee tus mensajes con tu familia, marca lo que se</text>
+<text font-family="Geist" font-size="18" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="340.39" xml:space="preserve">te complica y te da lecciones de dos minutos hechas</text>
+<text font-family="Geist" font-size="18" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="368.39" xml:space="preserve">con tus propias frases.</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(255, 255, 255)" x="346.39" y="428.23" xml:space="preserve">Crear cuenta</text>
+<text font-family="Geist" font-size="15.2" font-weight="600" fill="rgb(28, 27, 58)" x="497.31" y="428.23" xml:space="preserve">Ya tengo cuenta</text>
+<text font-family="Bricolage Grotesque" font-size="14" font-weight="700" fill="rgb(46, 75, 219)" letter-spacing="-0.42" x="362.55" y="543.76" xml:space="preserve">M</text>
+<text font-family="Geist" font-size="14" font-weight="600" fill="rgb(28, 27, 58)" x="392" y="544.24" xml:space="preserve">Mamá</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="367.19" y="599.2" xml:space="preserve">¿Ya llegaste mija?</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(255, 255, 255)" x="728.02" y="650.78" xml:space="preserve">sí ma, ya</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="797.47" y="650.78" xml:space="preserve">llegue</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(255, 255, 255)" x="848.19" y="650.78" xml:space="preserve">a la casa</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="401.19" y="714.36" xml:space="preserve">Casi:</text>
+<text font-family="Geist" font-size="16" font-weight="700" fill="rgb(28, 27, 58)" x="441.92" y="714.36" xml:space="preserve">llegué</text>
+<text font-family="Geist" font-size="16" font-weight="400" fill="rgb(28, 27, 58)" x="490.53" y="714.36" xml:space="preserve">. Sin acento es otra palabra (“cuando llegue”).</text>
+<text font-family="Bricolage Grotesque" font-size="20" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.6" x="324" y="853.95" xml:space="preserve">Tu español de verdad</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="877.35" xml:space="preserve">Las lecciones salen de lo</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="900.15" xml:space="preserve">que escribiste, no de un</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="324" y="922.95" xml:space="preserve">libro de texto.</text>
+<text font-family="Bricolage Grotesque" font-size="20" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.6" x="545.33" y="853.95" xml:space="preserve">El spanglish está bien</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="545.33" y="877.35" xml:space="preserve">Solo marcamos el inglés</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="545.33" y="900.15" xml:space="preserve">cuando te faltó la palabra</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="545.33" y="922.95" xml:space="preserve">en español.</text>
+<text font-family="Bricolage Grotesque" font-size="20" font-weight="700" fill="rgb(28, 27, 58)" letter-spacing="-0.6" x="766.66" y="853.95" xml:space="preserve">Privado</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="766.66" y="877.35" xml:space="preserve">Lee un solo chat que tú</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="766.66" y="900.15" xml:space="preserve">eliges. Solo se analizan tus</text>
+<text font-family="Geist" font-size="15.2" font-weight="400" fill="rgb(91, 90, 122)" x="766.66" y="922.95" xml:space="preserve">mensajes.</text>
+</svg>

@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/lib/session";
 import { signOutAction } from "./actions";
 
 export const metadata: Metadata = {
-  title: "Sí Sabo: español para hablantes de herencia",
+  title: "Sí Sé: español para hablantes de herencia",
   description: "Aprende del español que ya hablas con tu familia.",
 };
 
@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="es" className={`${GeistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <header className="mx-auto flex w-full max-w-2xl items-center justify-between gap-4 px-5 py-5">
-          <Link href="/" aria-label="Sí Sabo, inicio">
+          <Link href="/" aria-label="Sí Sé, inicio">
             <Wordmark />
           </Link>
           <Suspense fallback={null}>

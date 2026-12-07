@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Sí Sabo: Mac iMessage sync
+// Sí Sé: Mac iMessage sync
 //
 // Reads ONE chat you choose from the Messages database on your Mac and sends it to
-// Sí Sabo for analysis. Nothing else leaves your Mac. No dependencies: needs Node 22.13+.
+// Sí Sé for analysis. Nothing else leaves your Mac. No dependencies: needs Node 22.13+.
 //
 //   node sync.mjs list                       # find your chat (phone number / email)
 //   node sync.mjs setup --chat +15551234567 --label "Mamá" --url http://localhost:3000 --token XXX
@@ -169,7 +169,7 @@ async function cmdList() {
     const label = c.name ? `${c.id} (${c.name})` : c.id;
     console.log("  " + label.padEnd(32).slice(0, 32) + String(c.n).padStart(9) + "   " + appleDateToLocalIso(c.last).slice(0, 10));
   }
-  console.log('\nNext: node sync.mjs setup --chat <chat id> --label "Mamá" --url <Sí Sabo URL> --token <token>');
+  console.log('\nNext: node sync.mjs setup --chat <chat id> --label "Mamá" --url <Sí Sé URL> --token <token>');
   console.log("Tip: if your mom has two entries (phone and email), pass both: --chat +1555...,mom@icloud.com\n");
 }
 
@@ -186,7 +186,7 @@ function cmdSetup() {
     lastRowId: prev.chats?.join() === chats?.join() ? prev.lastRowId ?? 0 : 0,
   };
   if (!c.chats?.length) fail("Missing --chat. Run `node sync.mjs list` to find it.");
-  if (!c.token) fail("Missing --token (the INGEST_TOKEN from your Sí Sabo server).");
+  if (!c.token) fail("Missing --token (the INGEST_TOKEN from your Sí Sé server).");
   if (c.since !== "all" && !/^\d{4}-\d{2}-\d{2}$/.test(c.since)) fail("--since must be YYYY-MM-DD or 'all'.");
 
   // Check the database and chat before saving
