@@ -6,43 +6,30 @@ It reads your iMessages with the person you text in Spanish (say, your mom), fin
 
 **Spanglish isn't a mistake.** English is only flagged when it looks like the Spanish word was missing ("¿cómo se dice appointment?"), not when you switch for style. Everyday spoken Spanish ("me acuerdo cuando…", regional words) isn't "corrected" either.
 
-## Run it on your Mac
+## Using it
 
-```bash
-git clone https://github.com/amandajuvera/no-sabo.git && cd no-sabo
-bash setup-mac.sh
-```
-
-The script installs Postgres and dependencies, asks for your Anthropic API key, and installs **Sí Sé.app** in your Applications folder. It's a menu bar app (a speech bubble at the top right of your screen): it starts Sí Sé in the background and opens it in your browser. After setup you can close Terminal.
-
-- **Open it later:** search "Sí Sé" in Spotlight, or turn on **Abrir al iniciar sesión** in its menu so it starts when you log in.
-- **The menu:** Abrir Sí Sé, Reiniciar, Abrir al iniciar sesión, Ver registro (log at `~/Library/Logs/NoSabo.log`), Salir de Sí Sé.
-- **Update:** `cd ~/no-sabo && git pull && bash setup-mac.sh`
-
-**One permission:** the first time, macOS asks you to turn on **Sí Sé** in Privacy & Security, under Full Disk Access, so the app can read Messages. Then choose **Reiniciar** in its menu. (The app is only rebuilt when its own code changes, because a rebuild makes macOS ask again.)
-
-Then, in the app:
-1. **Create your account.** Your chats, lessons and progress belong to your account. The first account on a Mac takes over anything imported before accounts existed.
-2. **Chats:** pick the person you text in Spanish. Names come from your Contacts, with a preview of the last message. Choose how far back to start.
-3. **Lecciones:** up to 5 short lessons a day, weakest topics first, each built from a real message you sent.
-4. **Mi español:** everything it found, with your original message, the natural version, and how often it came up.
-
-New texts sync automatically whenever you open the app (or tap **Actualizar** on the Chats page).
+1. **Download Sí Sé for Mac** from the website (Descargar para Mac) and drag it to Applications.
+2. **Open it.** A short setup window walks you through:
+   - **Connect your account:** it opens the website, you sign in or create an account and confirm a code.
+   - **Messages permission:** one button opens the right Settings page; the app notices when you turn it on.
+   - **Pick who you text in Spanish:** your recent chats, with names from Contacts.
+3. **That's it.** Sí Sé stays in the menu bar and sends new messages every 15 minutes. Lessons are on the website, on any device: **Lecciones** (up to 5 short lessons a day from your own messages), **Mi español** (everything it found), **Chats** (your linked Mac and chats).
 
 ## Privacy
-- It reads **only the chat you pick**, on your Mac. Other chats are listed by name in the picker (locally) and never read.
+- The Mac app reads **only the chats you pick**. Other chats appear by name in the picker on your Mac and are never read or sent.
 - Only **your** messages are analyzed. The other person's messages are used as context; that's how it knows "landlord" is family vocabulary when your mom uses it too.
-- Your messages are stored in a local Postgres database. They leave your Mac only to be analyzed by Claude.
-- **Desconectar** stops syncing. "Borrar todos mis mensajes" on Mi español deletes everything.
+- The chats you pick are sent to your Sí Sé account (stored in Postgres) and analyzed by Claude.
+- **Dejar de enviar** in the app stops a chat; **Desconectar** on the Chats page cuts off a Mac; "Borrar todos mis mensajes" on Mi español deletes everything.
 
 ## How it works
 
 ```
-Messages (~/Library/Messages/chat.db, read-only)
-  │  one chosen chat; names from Contacts; decodes newer macOS "attributedBody" text;
-  │  skips tapbacks, attachments, group events
+Sí Sé for Mac (Swift): reads ~/Library/Messages/chat.db read-only
+  │  only the chosen chats; names from Contacts; decodes newer macOS "attributedBody" text;
+  │  skips tapbacks, attachments, group events; remembers the last row it sent
+  │  POST /api/ingest in batches of 200, with the Mac's token (linked via /vincular)
   ▼
-messages table ── deduped, incremental by Messages row id
+messages table ── deduped per account
   ▼
 detector (Claude, structured outputs), in time order, 60 messages per batch
   • analyzes only your messages; theirs are context
@@ -63,8 +50,9 @@ lessons ── written ahead of time in the background, from your real messages
 
 | Path | What |
 |---|---|
-| `src/lib/imessage.ts` | Reads one chosen chat (+ Contacts names) from Messages on the Mac |
-| `src/lib/imessageSync.ts` | Connect, sync now, auto-sync when the app opens |
+| `mac-app/` | **Sí Sé for Mac** (Swift/SwiftUI): setup window, menu bar, sync; `build.sh`, `release.sh` |
+| `src/lib/devices.ts` · `src/app/vincular/` · `src/app/api/device/` | Linking a Mac to an account |
+| `src/lib/imessage.ts` · `src/lib/imessageSync.ts` | Local development: read Messages directly when the website runs on your own Mac |
 | `src/lib/detect/prompt.ts` | The detection prompt: heritage-speaker rules and the struggle taxonomy |
 | `src/lib/detect/` | Claude detector, offline mock detector, `cleanFindings` guardrails |
 | `src/lib/importChat.ts` | Batched, time-ordered analysis and mastery updates |
@@ -74,8 +62,7 @@ lessons ── written ahead of time in the background, from your real messages
 | `src/components/ui.tsx` | Bubbles, the highlighter, logo |
 | `src/db/schema.ts` · `drizzle/` | Tables and migrations |
 | `src/app/` | Conectar, Lecciones, Mi español |
-| `setup-mac.sh` | One-command install and update |
-| `mac-app/` | Menu bar app (`main.swift`, built with `swiftc` by `build-app.sh`), `serve.sh` that it runs, icon |
+| `setup-mac.sh` | Developers: run the website locally |
 | `mac-sync/` | Optional command-line sync, plus a fake `chat.db` and Contacts for testing without a Mac |
 | `fixtures/` | Sample chat + hand-labeled answer key (29 findings, 11 traps) for evals and the demo |
 | `scripts/eval.ts` | Scores the detector against the answer key |
@@ -89,7 +76,7 @@ Next.js 16 (App Router, TypeScript, React 19) · Postgres + Drizzle ORM · Bette
 npm install
 cp .env.example .env.local      # DATABASE_URL, DETECTOR, ANTHROPIC_API_KEY, BETTER_AUTH_SECRET
 npm run db:migrate              # create / update tables
-npm run dev                     # http://localhost:3000   (or: DEV=1 bash setup-mac.sh, which skips the menu bar app)
+npm run dev                     # http://localhost:3000   (or: bash setup-mac.sh, which also sets up Postgres)
 ```
 
 - `DETECTOR=claude` + `ANTHROPIC_API_KEY`: the real detector and lesson writer.
@@ -107,9 +94,19 @@ DETECTOR=claude npm run eval      # recall / precision / traps against the answe
 
 The traps are things a careless detector flags wrongly. Examples: "esta mañana" (correct, *esta* means "this"), "landlord" (Mamá uses it too, so it's family vocabulary), whole English sentences, "checar", "xq".
 
-## Hosted demo
+## Releasing the Mac app
 
-The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it offers a demo with the sample chat instead. `vercel.json` runs the database migrations before each build. Everyone signs in with their own account. The hosted site needs `BETTER_AUTH_SECRET` set in Vercel's environment variables.
+```bash
+bash mac-app/release.sh 1.0 1      # version, build number (raise it every release)
+git add public/download/SiSe.dmg && git commit -m "Sí Sé for Mac 1.0" && git push
+```
+`release.sh` builds for Apple Silicon and Intel, signs with your Developer ID, notarizes with Apple and writes `public/download/SiSe.dmg`, which the website serves. One-time setup is described at the top of the script. GitHub Actions also compiles the app on every change (`.github/workflows/mac-app.yml`).
+
+To test the Mac app against a local website: `defaults write app.sise.mac ServerURL http://localhost:3000`, then `bash mac-app/build.sh && open "mac-app/build/Sí Sé.app"`.
+
+## Hosted site
+
+The Vercel deploy (https://no-sabo.vercel.app) is where the Mac app sends messages and where lessons live. It needs `DETECTOR=claude` and `ANTHROPIC_API_KEY` for real analysis (with `DETECTOR=mock` it only understands the sample chat demo). `vercel.json` runs the database migrations before each build. Everyone signs in with their own account. The hosted site needs `BETTER_AUTH_SECRET` set in Vercel's environment variables.
 
 ## Roadmap
 - [x] Find heritage-speaker struggles in real texts (detector + evals)
@@ -119,7 +116,7 @@ The Vercel deploy (https://no-sabo.vercel.app) can't read anyone's Mac, so it of
 - [ ] Interests quiz so examples are about your life (sports, your major, music)
 - [x] Accounts (email and password, via Better Auth), each person's data kept separate
 - [x] Redesign: the app speaks the language of a text thread
-- [x] Mac menu bar app, so you don't need Terminal to start it
+- [x] Downloadable Mac app: sign in, pick a chat, done (no Terminal)
 - [ ] Speaking practice that steers toward your weak spots
 - [ ] Song and show recommendations at your level
 - [ ] Later: WhatsApp, and other ways in for people who don't use a Mac
